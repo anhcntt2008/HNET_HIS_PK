@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ReferenceGroup xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema" ID="01164c00-e9e6-4482-b694-843dc60c2fba" xmlns="urn:schemas-microsoft-com:xml-wcfservicemap">
+  <ClientOptions>
+    <GenerateAsynchronousMethods>false</GenerateAsynchronousMethods>
+    <EnableDataBinding>true</EnableDataBinding>
+    <ExcludedTypes />
+    <ImportXmlTypes>false</ImportXmlTypes>
+    <GenerateInternalTypes>false</GenerateInternalTypes>
+    <GenerateMessageContracts>false</GenerateMessageContracts>
+    <NamespaceMappings />
+    <CollectionMappings />
+    <GenerateSerializableTypes>true</GenerateSerializableTypes>
+    <Serializer>Auto</Serializer>
+    <UseSerializerForFaults>true</UseSerializerForFaults>
+    <ReferenceAllAssemblies>true</ReferenceAllAssemblies>
+    <ReferencedAssemblies />
+    <ReferencedDataContractTypes />
+    <ServiceContractMappings />
+  </ClientOptions>
+  <MetadataSources>
+    <MetadataSource Address="http://localhost:8077/Pharmacy.svc" Protocol="http" SourceId="1" />
+  </MetadataSources>
+  <Metadata>
+    <MetadataFile FileName="Pharmacy.wsdl" MetadataType="Wsdl" ID="3a43fbcb-4354-4a5e-911e-61c43d37a9f4" SourceId="1" SourceUrl="http://localhost:8077/Pharmacy.svc?wsdl" />
+    <MetadataFile FileName="Pharmacy.xsd" MetadataType="Schema" ID="5469fa11-d193-470d-9a32-8b169708c752" SourceId="1" SourceUrl="http://localhost:8077/Pharmacy.svc?xsd=xsd1" />
+    <MetadataFile FileName="Pharmacy1.xsd" MetadataType="Schema" ID="17cbf68e-4b22-4779-8968-910e03890821" SourceId="1" SourceUrl="http://localhost:8077/Pharmacy.svc?xsd=xsd0" />
+    <MetadataFile FileName="Pharmacy2.xsd" MetadataType="Schema" ID="ebf91e8d-d02c-4b80-9eba-b114c17fb415" SourceId="1" SourceUrl="http://localhost:8077/Pharmacy.svc?xsd=xsd2" />
+    <MetadataFile FileName="Pharmacy.disco" MetadataType="Disco" ID="3e4e1fb1-1f1c-45d5-a05d-07067ee67826" SourceId="1" SourceUrl="http://localhost:8077/Pharmacy.svc?disco" />
+  </Metadata>
+  <Extensions>
+    <ExtensionFile FileName="configuration91.svcinfo" Name="configuration91.svcinfo" />
+    <ExtensionFile FileName="configuration.svcinfo" Name="configuration.svcinfo" />
+  </Extensions>
+</ReferenceGroup>

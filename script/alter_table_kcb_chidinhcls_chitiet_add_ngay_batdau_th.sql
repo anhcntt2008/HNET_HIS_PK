@@ -1,0 +1,1 @@
+alter table kcb_chidinhcls_chitiet add ngay_batdau_th datetime 

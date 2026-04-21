@@ -1,0 +1,1 @@
+ALTER TABLE T_Patient_Exam DROP COLUMN chandoan_bv_chuyenden

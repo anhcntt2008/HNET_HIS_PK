@@ -1,0 +1,14 @@
+D:\VMS\Running\VMS.Invoices.Model.dll.config
+D:\VMS\Running\VMS.Invoices.Model.dll
+D:\VMS\Running\VMS.Invoices.Model.pdb
+D:\VMS\VMS_NEw\trunk\VMS.Invoices.Model\obj\Debug\VMS.Invoices.Model.dll
+D:\VMS\VMS_NEw\trunk\VMS.Invoices.Model\obj\Debug\VMS.Invoices.Model.pdb
+D:\VMS\VMS_NEw\Running\VMS.Invoices.Model.dll.config
+D:\VMS\VMS_NEw\Running\VMS.Invoices.Model.dll
+D:\VMS\VMS_NEw\Running\VMS.Invoices.Model.pdb
+D:\VMS\HISLink\Running\VMS.Invoices.Model.dll.config
+D:\VMS\HISLink\Running\VMS.Invoices.Model.dll
+D:\VMS\HISLink\Running\VMS.Invoices.Model.pdb
+D:\VMS\HISLink\SEAM_HIS\VMS.Invoices.Model\obj\Debug\VMS.Invoices.Model.dll
+D:\VMS\HISLink\SEAM_HIS\VMS.Invoices.Model\obj\Debug\VMS.Invoices.Model.pdb
+D:\VMS\HISLink\SEAM_HIS\VMS.Invoices.Model\obj\Debug\VMS.Invoices.Model.csprojResolveAssemblyReference.cache

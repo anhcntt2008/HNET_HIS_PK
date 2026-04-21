@@ -1,0 +1,17 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Windows.Forms;
+
+namespace VMS.HandyTools
+{
+    public class WindowsFormTweak
+    {
+        public static void PerformTweak(Form form, string assemblyFullName)
+        {
+            VMS.HandyTools.GridExColumnSorting.SetSortingMoveEvent(assemblyFullName, form);
+            VMS.HandyTools.GridExColumnSorting.PerformGridExColumnSorting(assemblyFullName, form);
+        }
+    }
+}

@@ -1,0 +1,1 @@
+alter table  kcb_luotkham add so_chuyentuyen nvarchar(50) 

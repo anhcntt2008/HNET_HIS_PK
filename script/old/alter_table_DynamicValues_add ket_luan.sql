@@ -1,0 +1,1 @@
+alter table DynamicValues add ket_luan nvarchar(255) 

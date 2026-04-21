@@ -1,0 +1,6 @@
+alter table kcb_phieukham_phukhoa alter column kham_amho nvarchar(512) 
+alter table kcb_phieukham_phukhoa alter column kham_amdao nvarchar(512)
+alter table kcb_phieukham_phukhoa alter column kham_tucung nvarchar(512)
+alter table kcb_phieukham_phukhoa alter column kham_kichthuoc nvarchar(512)
+alter table kcb_phieukham_phukhoa alter column kham_phanphutrai nvarchar(512)
+alter table kcb_phieukham_phukhoa alter column kham_phanphuphai nvarchar(512)

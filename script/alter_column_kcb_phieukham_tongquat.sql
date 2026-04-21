@@ -1,0 +1,5 @@
+alter table kcb_phieukham_tongquat alter column kham_timmach nvarchar(512) 
+alter table kcb_phieukham_tongquat alter column kham_hohap nvarchar(512) 
+alter table kcb_phieukham_tongquat alter column kham_tietnieu nvarchar(512) 
+alter table kcb_phieukham_tongquat alter column kham_tieuhoa nvarchar(512) 
+alter table kcb_phieukham_tongquat alter column kham_coquankhac nvarchar(512) 

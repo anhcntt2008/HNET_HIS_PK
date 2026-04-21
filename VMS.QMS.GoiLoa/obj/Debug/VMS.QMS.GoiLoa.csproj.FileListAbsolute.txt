@@ -1,0 +1,12 @@
+D:\Personal\SEAM.HIS\HISLink\VMS.QMS.GoiLoa\obj\Debug\VMS.QMS.GoiLoa.FrmMain.resources
+D:\Personal\SEAM.HIS\HISLink\VMS.QMS.GoiLoa\obj\Debug\VMS.QMS.GoiLoa.frm_Config.resources
+D:\Personal\SEAM.HIS\HISLink\VMS.QMS.GoiLoa\obj\Debug\VietbaIT.QMS.GoiLoa.Properties.Resources.resources
+D:\Personal\SEAM.HIS\HISLink\VMS.QMS.GoiLoa\obj\Debug\VMS.QMS.GoiLoa.Test.resources
+D:\Personal\SEAM.HIS\HISLink\VMS.QMS.GoiLoa\obj\Debug\VMS.QMS.GoiLoa.csproj.GenerateResource.Cache
+D:\Personal\SEAM.HIS\HISLink\VMS.QMS.GoiLoa\obj\Debug\VietbaIT.QMS.GoiLoa.exe.licenses
+D:\Personal\SEAM.HIS\HISLink\VMS.QMS.GoiLoa\obj\Debug\VietbaIT.QMS.GoiLoa.exe
+D:\Personal\SEAM.HIS\HISLink\VMS.QMS.GoiLoa\obj\Debug\VietbaIT.QMS.GoiLoa.pdb
+D:\Personal\SEAM.HIS\Running\VietbaIT.QMS.GoiLoa.exe.config
+D:\Personal\SEAM.HIS\Running\VietbaIT.QMS.GoiLoa.exe
+D:\Personal\SEAM.HIS\Running\VietbaIT.QMS.GoiLoa.pdb
+D:\Personal\SEAM.HIS\HISLink\VMS.QMS.GoiLoa\obj\Debug\VMS.QMS.GoiLoa.csprojResolveAssemblyReference.cache

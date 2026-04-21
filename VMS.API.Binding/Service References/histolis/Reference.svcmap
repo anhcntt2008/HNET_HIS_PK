@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ReferenceGroup xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema" ID="1d47bf8b-cd39-4ec0-895b-e34c9492e183" xmlns="urn:schemas-microsoft-com:xml-wcfservicemap">
+  <ClientOptions>
+    <GenerateAsynchronousMethods>false</GenerateAsynchronousMethods>
+    <EnableDataBinding>true</EnableDataBinding>
+    <ExcludedTypes />
+    <ImportXmlTypes>false</ImportXmlTypes>
+    <GenerateInternalTypes>false</GenerateInternalTypes>
+    <GenerateMessageContracts>false</GenerateMessageContracts>
+    <NamespaceMappings />
+    <CollectionMappings />
+    <GenerateSerializableTypes>true</GenerateSerializableTypes>
+    <Serializer>Auto</Serializer>
+    <UseSerializerForFaults>true</UseSerializerForFaults>
+    <ReferenceAllAssemblies>true</ReferenceAllAssemblies>
+    <ReferencedAssemblies />
+    <ReferencedDataContractTypes />
+    <ServiceContractMappings />
+  </ClientOptions>
+  <MetadataSources>
+    <MetadataSource Address="http://localhost:8027/KetNoiHisLis.svc" Protocol="http" SourceId="1" />
+  </MetadataSources>
+  <Metadata>
+    <MetadataFile FileName="KetNoiHisLis.xsd" MetadataType="Schema" ID="9983b2bf-2e2e-4bac-ae16-cf2d3becee7d" SourceId="1" SourceUrl="http://desktop-j81v689:8027/KetNoiHisLis.svc?xsd=xsd0" />
+    <MetadataFile FileName="KetNoiHisLis1.xsd" MetadataType="Schema" ID="6b8d7efb-def3-4a80-bcff-7bc2aa6a0bdd" SourceId="1" SourceUrl="http://desktop-j81v689:8027/KetNoiHisLis.svc?xsd=xsd1" />
+    <MetadataFile FileName="KetNoiHisLis6.xsd" MetadataType="Schema" ID="f16cfbfa-521e-417a-855d-e94f8a3ecffd" SourceId="1" SourceUrl="http://desktop-j81v689:8027/KetNoiHisLis.svc?xsd=xsd6" />
+    <MetadataFile FileName="KetNoiHisLis2.xsd" MetadataType="Schema" ID="71bc7fc5-3aef-4b13-92e8-425fd7fbe696" SourceId="1" SourceUrl="http://desktop-j81v689:8027/KetNoiHisLis.svc?xsd=xsd4" />
+    <MetadataFile FileName="KetNoiHisLis3.xsd" MetadataType="Schema" ID="b1ee669c-8d83-4b15-b795-8754dd8b4a7a" SourceId="1" SourceUrl="http://desktop-j81v689:8027/KetNoiHisLis.svc?xsd=xsd5" />
+    <MetadataFile FileName="KetNoiHisLis.disco" MetadataType="Disco" ID="cc564f49-41f4-455c-bb83-6392f5a6744a" SourceId="1" SourceUrl="http://desktop-j81v689:8027/KetNoiHisLis.svc?disco" />
+    <MetadataFile FileName="KetNoiHisLis.wsdl" MetadataType="Wsdl" ID="0644b1a3-aacf-420d-8578-6c356d9c640d" SourceId="1" SourceUrl="http://desktop-j81v689:8027/KetNoiHisLis.svc?wsdl" />
+    <MetadataFile FileName="KetNoiHisLis4.xsd" MetadataType="Schema" ID="117ae4ad-097a-4ee2-b5ef-c4b749476f51" SourceId="1" SourceUrl="http://desktop-j81v689:8027/KetNoiHisLis.svc?xsd=xsd2" />
+    <MetadataFile FileName="KetNoiHisLis5.xsd" MetadataType="Schema" ID="863db2b3-a272-45b2-8dae-6a308a28824a" SourceId="1" SourceUrl="http://desktop-j81v689:8027/KetNoiHisLis.svc?xsd=xsd3" />
+  </Metadata>
+  <Extensions>
+    <ExtensionFile FileName="configuration91.svcinfo" Name="configuration91.svcinfo" />
+    <ExtensionFile FileName="configuration.svcinfo" Name="configuration.svcinfo" />
+  </Extensions>
+</ReferenceGroup>

@@ -1,0 +1,1 @@
+ALTER TABLE T_Payment ADD id_nganhang SMALLINT DEFAULT(-1)

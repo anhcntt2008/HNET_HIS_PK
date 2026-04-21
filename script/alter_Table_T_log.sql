@@ -1,0 +1,1 @@
+alter table T_log alter column Log_Source nvarchar(50) 

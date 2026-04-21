@@ -1,0 +1,19 @@
+D:\Tom X1\VietBaIT.HISLink\Debug\VietBaIT.HISLink.MultiReport.exe
+D:\Tom X1\VietBaIT.HISLink\Debug\VietBaIT.HISLink.MultiReport.pdb
+D:\Tom X1\VietBaIT.HISLink\VietBaIT.HISLink.MultiReport\obj\Debug\VietBaIT.HISLink.MultiReport.csprojResolveAssemblyReference.cache
+D:\Tom X1\VietBaIT.HISLink\VietBaIT.HISLink.MultiReport\obj\Debug\VietBaIT.HISLink.MultiReport.frmMultiReport.resources
+D:\Tom X1\VietBaIT.HISLink\VietBaIT.HISLink.MultiReport\obj\Debug\VietBaIT.HISLink.MultiReport.Properties.Resources.resources
+D:\Tom X1\VietBaIT.HISLink\VietBaIT.HISLink.MultiReport\obj\Debug\VietBaIT.HISLink.MultiReport.csproj.GenerateResource.Cache
+D:\Tom X1\VietBaIT.HISLink\VietBaIT.HISLink.MultiReport\obj\Debug\VietBaIT.HISLink.MultiReport.exe.licenses
+D:\Tom X1\VietBaIT.HISLink\VietBaIT.HISLink.MultiReport\obj\Debug\VietBaIT.HISLink.MultiReport.exe
+D:\Tom X1\VietBaIT.HISLink\VietBaIT.HISLink.MultiReport\obj\Debug\VietBaIT.HISLink.MultiReport.pdb
+D:\Documents\VietBaIT.Products\MultiReport\VietBaIT.HISLink.MultiReport\obj\Debug\VietBaIT.HISLink.MultiReport.csprojResolveAssemblyReference.cache
+D:\Documents\VietBaIT.Products\MultiReport\VietBaIT.HISLink.MultiReport\obj\Debug\VietBaIT.HISLink.MultiReport.frmMultiReportQueryEditor_V2.resources
+D:\Documents\VietBaIT.Products\MultiReport\VietBaIT.HISLink.MultiReport\obj\Debug\VietBaIT.HISLink.MultiReport.frmMultiReport_V2.resources
+D:\Documents\VietBaIT.Products\MultiReport\VietBaIT.HISLink.MultiReport\obj\Debug\VietBaIT.HISLink.MultiReport.csproj.GenerateResource.Cache
+D:\Documents\VietBaIT.Products\MultiReport\Debug\VietBaIT.MultiReport.dll
+D:\Documents\VietBaIT.Products\MultiReport\Debug\VietBaIT.MultiReport.pdb
+D:\Documents\VietBaIT.Products\MultiReport\VietBaIT.HISLink.MultiReport\obj\Debug\VietBaIT.MultiReport.Properties.Resources.resources
+D:\Documents\VietBaIT.Products\MultiReport\VietBaIT.HISLink.MultiReport\obj\Debug\VietBaIT.MultiReport.dll.licenses
+D:\Documents\VietBaIT.Products\MultiReport\VietBaIT.HISLink.MultiReport\obj\Debug\VietBaIT.MultiReport.dll
+D:\Documents\VietBaIT.Products\MultiReport\VietBaIT.HISLink.MultiReport\obj\Debug\VietBaIT.MultiReport.pdb

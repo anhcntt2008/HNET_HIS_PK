@@ -1,0 +1,6 @@
+workstation id=;packet size=4096;data source=;persist security info=False;initial catalog=;uid=;pwd=
+16/07/2021 22:19:46-IP đăng nhập: -Đăng nhập thành công!
+workstation id=;packet size=4096;data source=;persist security info=False;initial catalog=;uid=;pwd=
+16/07/2021 22:19:55-IP đăng nhập: -Đăng nhập thành công!
+workstation id=;packet size=4096;data source=;persist security info=False;initial catalog=;uid=;pwd=
+16/07/2021 22:19:59-IP đăng nhập: -Đăng nhập thành công!

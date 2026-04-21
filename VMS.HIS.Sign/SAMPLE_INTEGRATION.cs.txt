@@ -1,0 +1,297 @@
+// ============================================================
+// SAMPLE INTEGRATION - Thay thế frmPrintPreview cũ
+// ============================================================
+// File này là mẫu để tham khảo, không build.
+// Copy đoạn code phù hợp vào màn hình của bạn.
+// ============================================================
+
+using System;
+using System.Drawing;
+using System.Windows.Forms;
+using CrystalDecisions.CrystalReports.Engine;
+using VNS.HIS.DAL;
+using VNS.Libs;
+
+namespace YourHisProject.Samples
+{
+    /// <summary>
+    /// MẪU 1: Thay thế tại chỗ trong 1 màn hình cụ thể
+    /// (ví dụ: frmDonThuoc, frmPhieuKham, frmPhieuCLS...)
+    /// </summary>
+    public class Sample1_InPlaceReplacement
+    {
+        // ----- CODE CŨ -----
+        private void btnInPhieu_Click_OLD(object sender, EventArgs e)
+        {
+            ReportDocument rptDoc = BuildReportDocument();
+            KcbLuotkham objLuotkham = GetCurrentLuotkham();
+            string soPhieu = GetSoPhieu();
+
+            var frm = new VNS.Libs.frmPrintPreview(
+                "Phiếu khám bệnh", rptDoc, true, true,
+                objLuotkham, soPhieu, isSignPdf: true);
+            frm.ShowDialog();
+        }
+
+        // ----- CODE MỚI -----
+        private void btnInPhieu_Click_NEW(object sender, EventArgs e)
+        {
+            ReportDocument rptDoc = BuildReportDocument();
+            KcbLuotkham objLuotkham = GetCurrentLuotkham();
+            SysReport objReport = SPs.SysGetReportByReportCode("BCMABAOCAO")
+                .ExecuteTypedList<SysReport>()
+                .FirstOrDefault();
+            string soPhieu = GetSoPhieu();
+
+            var frm = new VMS.HIS.Sign.frm_Preview_Sign(
+                rptDoc: rptDoc,
+                objLuotkham: objLuotkham,
+                objReport: objReport,
+                reportCode: "BCMABAOCAO",
+                soPhieu: soPhieu,
+                formTitle: "Phiếu khám bệnh"
+            );
+            frm.ShowDialog();
+        }
+
+        // Helper methods - implement theo project của bạn
+        private ReportDocument BuildReportDocument() { return null; }
+        private KcbLuotkham GetCurrentLuotkham() { return null; }
+        private string GetSoPhieu() { return "PK001"; }
+    }
+
+    // =========================================================
+    /// <summary>
+    /// MẪU 2: Wrapper method dùng chung cho toàn bộ project
+    /// Thay vì sửa từng màn hình, viết 1 helper và gọi ở mọi nơi
+    /// </summary>
+    public static class PrintPreviewHelper
+    {
+        /// <summary>
+        /// Hiển thị form xem trước + ký số (tương thích với frmPrintPreview cũ)
+        /// </summary>
+        public static void ShowPrintPreview(
+            string formTitle,
+            ReportDocument rptDoc,
+            KcbLuotkham objLuotkham,
+            string reportCode,
+            string soPhieu,
+            bool isSignPdf = true)
+        {
+            try
+            {
+                // Lấy SysReport nếu không được pass vào
+                SysReport objReport = SPs.SysGetReportByReportCode(reportCode)
+                    .ExecuteTypedList<SysReport>()
+                    .FirstOrDefault();
+
+                if (objReport == null)
+                {
+                    MessageBox.Show(string.Format(
+                        "Không tìm thấy cấu hình báo cáo với mã '{0}'.", reportCode),
+                        "Lỗi", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                    return;
+                }
+
+                // Tích hợp VMS HIS nếu cần ký số
+                if (isSignPdf && objReport.IsSign == 1 && objLuotkham != null)
+                {
+                    using (var frm = new VMS.HIS.Sign.frm_Preview_Sign(
+                        rptDoc, objLuotkham, objReport, reportCode, soPhieu, formTitle))
+                    {
+                        frm.ShowDialog();
+                    }
+                }
+                else
+                {
+                    // Không cần ký số → dùng Crystal Report preview thông thường
+                    ShowSimplePreview(formTitle, rptDoc);
+                }
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Lỗi mở xem trước báo cáo:\n" + ex.Message,
+                    "Lỗi", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+        }
+
+        private static void ShowSimplePreview(string title, ReportDocument rpt)
+        {
+            // Dùng form xem trước Crystal Report gốc (không ký số)
+            // hoặc dùng chính frm_Preview_Sign với constructor file path
+            // sau khi ExportToDisk
+        }
+    }
+
+    // =========================================================
+    /// <summary>
+    /// MẪU 3: Dùng trực tiếp PrintPreviewController (cho use case nâng cao)
+    /// Khi muốn tự kiểm soát UI, chỉ dùng logic load/ký/upload
+    /// </summary>
+    public class Sample3_DirectController
+    {
+        private VMS.HIS.Sign.PrintPreviewController _controller;
+        private string _localPdfPath;
+
+        public void OnFormLoad()
+        {
+            var rptDoc = BuildReport();
+            var luotkham = GetLuotkham();
+            var sysReport = SPs.SysGetReportByReportCode("XQ001")
+                .ExecuteTypedList<SysReport>()
+                .FirstOrDefault();
+
+            _controller = new VMS.HIS.Sign.PrintPreviewController(
+                rptDoc, luotkham, sysReport, "XQ001", "PHIEU001");
+
+            // EnsureLocalFile tự tìm file đã ký hoặc tạo mới từ Crystal
+            _localPdfPath = _controller.EnsureLocalFile();
+
+            if (_controller.IsAlreadySigned)
+                ShowMessage("File đã được ký số trước đó");
+            else
+                ShowMessage("File mới - chưa ký");
+
+            LoadPdfToMyViewer(_localPdfPath);
+        }
+
+        public void OnSignClick()
+        {
+            // Hiện dialog chọn phương thức
+            using (var dlg = new VMS.HIS.Sign.SignMethodDialog(currentSession: null))
+            {
+                if (dlg.ShowDialog() != DialogResult.OK) return;
+
+                // Chọn vị trí ký mặc định (không cần overlay UI)
+                var area = new VMS.HIS.Sign.SignatureAreaResult
+                {
+                    PageNumber = 0,  // trang cuối
+                    X = 380, Y = 40,
+                    Width = 180, Height = 70
+                };
+
+                // Ký + upload (tự động update DB + push file server)
+                string signedPath = _controller.SignAndUpload(dlg.Signer, area);
+                LoadPdfToMyViewer(signedPath);
+            }
+        }
+
+        public void OnResignClick()
+        {
+            // Xóa file cũ, tạo mới từ Crystal
+            string newPath = _controller.ResignFlow();
+            LoadPdfToMyViewer(newPath);
+        }
+
+        public void OnFormClosed()
+        {
+            _controller?.Cleanup();
+        }
+
+        // Helpers
+        private ReportDocument BuildReport() { return null; }
+        private KcbLuotkham GetLuotkham() { return null; }
+        private void LoadPdfToMyViewer(string p) { }
+        private void ShowMessage(string m) { }
+    }
+
+    // =========================================================
+    /// <summary>
+    /// MẪU 4: Ký hàng loạt - ký nhiều phiếu 1 lúc
+    /// Ví dụ: bác sĩ muốn ký tất cả phiếu của ca trực hôm nay
+    /// </summary>
+    public class Sample4_BatchSigning
+    {
+        public void SignAllPendingPhieu(DateTime ngay)
+        {
+            // 1. Query tất cả file chưa ký của ngày
+            var pendingFiles = new SubSonic.Select()
+                .From(KcbThongtinFile.Schema)
+                .Where(KcbThongtinFile.Columns.NgayTao).IsGreaterThanOrEqualTo(ngay.Date)
+                .And(KcbThongtinFile.Columns.NgayTao).IsLessThan(ngay.AddDays(1))
+                .And(KcbThongtinFile.Columns.DaKy).IsEqualTo(0)
+                .ExecuteTypedList<KcbThongtinFile>();
+
+            if (pendingFiles.Count == 0)
+            {
+                MessageBox.Show("Không có phiếu nào cần ký.");
+                return;
+            }
+
+            // 2. Chọn phương thức ký 1 lần duy nhất
+            VMS.HIS.Sign.IPdfSigner signer;
+            using (var dlg = new VMS.HIS.Sign.SignMethodDialog(null))
+            {
+                if (dlg.ShowDialog() != DialogResult.OK) return;
+                signer = dlg.Signer;
+            }
+
+            // 3. Ký từng file
+            int ok = 0, fail = 0;
+            using (var progress = new ProgressDialog(pendingFiles.Count))
+            {
+                foreach (var f in pendingFiles)
+                {
+                    try
+                    {
+                        // Download file từ server
+                        byte[] bytes = VMS.HIS.Sign.FileService.GetFileBytes(
+                            f.ReportName, f.DuongDan, f.MaPhieu);
+
+                        string tempIn = System.IO.Path.GetTempFileName() + ".pdf";
+                        string tempOut = tempIn.Replace(".pdf", "_signed.pdf");
+                        System.IO.File.WriteAllBytes(tempIn, bytes);
+
+                        // Ký
+                        var p = new VMS.HIS.Sign.SignParams
+                        {
+                            InputPdfPath = tempIn,
+                            OutputPdfPath = tempOut,
+                            Reason = "Ký phê duyệt hàng loạt",
+                            PageNumber = 0,
+                            X = 380, Y = 40, Width = 180, Height = 70,
+                            DisplayFullName = signer.SignerDisplayName
+                        };
+                        signer.SignPdf(p);
+
+                        // Upload lại
+                        byte[] signedBytes = System.IO.File.ReadAllBytes(tempOut);
+                        string remoteSignedPath = f.DuongDan.Replace(".pdf", "_signed.pdf");
+                        VMS.HIS.Sign.FileService.WriteFile(
+                            System.IO.Path.GetFileName(remoteSignedPath),
+                            remoteSignedPath, "FILE", signedBytes);
+
+                        // Update DB
+                        VMS.HIS.Sign.FileRepository.UpdateSignedFile(
+                            f.IdFile, remoteSignedPath, signer.SignerDisplayName);
+
+                        // Cleanup
+                        System.IO.File.Delete(tempIn);
+                        System.IO.File.Delete(tempOut);
+
+                        ok++;
+                        progress.Step(string.Format("Đã ký {0}/{1}", ok + fail, pendingFiles.Count));
+                    }
+                    catch (Exception ex)
+                    {
+                        fail++;
+                        System.Diagnostics.Debug.WriteLine(
+                            "Fail ký " + f.IdFile + ": " + ex.Message);
+                    }
+                }
+            }
+
+            MessageBox.Show(string.Format(
+                "Ký hàng loạt hoàn tất.\nThành công: {0}\nThất bại: {1}",
+                ok, fail),
+                "Kết quả", MessageBoxButtons.OK, MessageBoxIcon.Information);
+        }
+
+        private class ProgressDialog : IDisposable
+        {
+            public ProgressDialog(int total) { }
+            public void Step(string message) { }
+            public void Dispose() { }
+        }
+    }
+}

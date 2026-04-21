@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="utf-8"?>
+<wsdl:definitions xmlns:wsap="http://schemas.xmlsoap.org/ws/2004/08/addressing/policy" xmlns:wsa10="http://www.w3.org/2005/08/addressing" xmlns:tns="http://tempuri.org/" xmlns:msc="http://schemas.microsoft.com/ws/2005/12/wsdl/contract" xmlns:soapenc="http://schemas.xmlsoap.org/soap/encoding/" xmlns:wsx="http://schemas.xmlsoap.org/ws/2004/09/mex" xmlns:wsp="http://schemas.xmlsoap.org/ws/2004/09/policy" xmlns:wsam="http://www.w3.org/2007/05/addressing/metadata" xmlns:wsa="http://schemas.xmlsoap.org/ws/2004/08/addressing" xmlns:soap12="http://schemas.xmlsoap.org/wsdl/soap12/" xmlns:wsaw="http://www.w3.org/2006/05/addressing/wsdl" xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/" xmlns:wsu="http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-wssecurity-utility-1.0.xsd" xmlns:xsd="http://www.w3.org/2001/XMLSchema" name="KetNoiHisLis" targetNamespace="http://tempuri.org/" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">
+  <wsdl:types>
+    <xsd:schema targetNamespace="http://tempuri.org/Imports">
+      <xsd:import schemaLocation="http://desktop-j81v689:8027/KetNoiHisLis.svc?xsd=xsd0" namespace="http://tempuri.org/" />
+      <xsd:import schemaLocation="http://desktop-j81v689:8027/KetNoiHisLis.svc?xsd=xsd1" namespace="http://schemas.microsoft.com/2003/10/Serialization/" />
+      <xsd:import schemaLocation="http://desktop-j81v689:8027/KetNoiHisLis.svc?xsd=xsd2" namespace="http://schemas.datacontract.org/2004/07/VMS.LIS.Model" />
+      <xsd:import schemaLocation="http://desktop-j81v689:8027/KetNoiHisLis.svc?xsd=xsd3" namespace="http://schemas.datacontract.org/2004/07/SubSonic" />
+      <xsd:import schemaLocation="http://desktop-j81v689:8027/KetNoiHisLis.svc?xsd=xsd4" namespace="http://schemas.datacontract.org/2004/07/System.Data" />
+      <xsd:import schemaLocation="http://desktop-j81v689:8027/KetNoiHisLis.svc?xsd=xsd5" namespace="http://schemas.microsoft.com/2003/10/Serialization/Arrays" />
+      <xsd:import schemaLocation="http://desktop-j81v689:8027/KetNoiHisLis.svc?xsd=xsd6" />
+    </xsd:schema>
+  </wsdl:types>
+  <wsdl:message name="IKetNoiHisLis_DeletePatientToLabLink_InputMessage">
+    <wsdl:part name="parameters" element="tns:DeletePatientToLabLink" />
+  </wsdl:message>
+  <wsdl:message name="IKetNoiHisLis_DeletePatientToLabLink_OutputMessage">
+    <wsdl:part name="parameters" element="tns:DeletePatientToLabLinkResponse" />
+  </wsdl:message>
+  <wsdl:message name="IKetNoiHisLis_InsertPatientToLabLink_InputMessage">
+    <wsdl:part name="parameters" element="tns:InsertPatientToLabLink" />
+  </wsdl:message>
+  <wsdl:message name="IKetNoiHisLis_InsertPatientToLabLink_OutputMessage">
+    <wsdl:part name="parameters" element="tns:InsertPatientToLabLinkResponse" />
+  </wsdl:message>
+  <wsdl:message name="IKetNoiHisLis_CheckBarcodeAvailble_InputMessage">
+    <wsdl:part name="parameters" element="tns:CheckBarcodeAvailble" />
+  </wsdl:message>
+  <wsdl:message name="IKetNoiHisLis_CheckBarcodeAvailble_OutputMessage">
+    <wsdl:part name="parameters" element="tns:CheckBarcodeAvailbleResponse" />
+  </wsdl:message>
+  <wsdl:message name="IKetNoiHisLis_InsertTestOrderToLablink_InputMessage">
+    <wsdl:part name="parameters" element="tns:InsertTestOrderToLablink" />
+  </wsdl:message>
+  <wsdl:message name="IKetNoiHisLis_InsertTestOrderToLablink_OutputMessage">
+    <wsdl:part name="parameters" element="tns:InsertTestOrderToLablinkResponse" />
+  </wsdl:message>
+  <wsdl:portType name="IKetNoiHisLis">
+    <wsdl:operation name="DeletePatientToLabLink">
+      <wsdl:input wsaw:Action="http://tempuri.org/IKetNoiHisLis/DeletePatientToLabLink" message="tns:IKetNoiHisLis_DeletePatientToLabLink_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IKetNoiHisLis/DeletePatientToLabLinkResponse" message="tns:IKetNoiHisLis_DeletePatientToLabLink_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="InsertPatientToLabLink">
+      <wsdl:input wsaw:Action="http://tempuri.org/IKetNoiHisLis/InsertPatientToLabLink" message="tns:IKetNoiHisLis_InsertPatientToLabLink_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IKetNoiHisLis/InsertPatientToLabLinkResponse" message="tns:IKetNoiHisLis_InsertPatientToLabLink_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="CheckBarcodeAvailble">
+      <wsdl:input wsaw:Action="http://tempuri.org/IKetNoiHisLis/CheckBarcodeAvailble" message="tns:IKetNoiHisLis_CheckBarcodeAvailble_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IKetNoiHisLis/CheckBarcodeAvailbleResponse" message="tns:IKetNoiHisLis_CheckBarcodeAvailble_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="InsertTestOrderToLablink">
+      <wsdl:input wsaw:Action="http://tempuri.org/IKetNoiHisLis/InsertTestOrderToLablink" message="tns:IKetNoiHisLis_InsertTestOrderToLablink_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IKetNoiHisLis/InsertTestOrderToLablinkResponse" message="tns:IKetNoiHisLis_InsertTestOrderToLablink_OutputMessage" />
+    </wsdl:operation>
+  </wsdl:portType>
+  <wsdl:binding name="BasicHttpBinding_IKetNoiHisLis" type="tns:IKetNoiHisLis">
+    <soap:binding transport="http://schemas.xmlsoap.org/soap/http" />
+    <wsdl:operation name="DeletePatientToLabLink">
+      <soap:operation soapAction="http://tempuri.org/IKetNoiHisLis/DeletePatientToLabLink" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="InsertPatientToLabLink">
+      <soap:operation soapAction="http://tempuri.org/IKetNoiHisLis/InsertPatientToLabLink" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CheckBarcodeAvailble">
+      <soap:operation soapAction="http://tempuri.org/IKetNoiHisLis/CheckBarcodeAvailble" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="InsertTestOrderToLablink">
+      <soap:operation soapAction="http://tempuri.org/IKetNoiHisLis/InsertTestOrderToLablink" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:service name="KetNoiHisLis">
+    <wsdl:port name="BasicHttpBinding_IKetNoiHisLis" binding="tns:BasicHttpBinding_IKetNoiHisLis">
+      <soap:address location="http://desktop-j81v689:8027/KetNoiHisLis.svc" />
+    </wsdl:port>
+  </wsdl:service>
+</wsdl:definitions>

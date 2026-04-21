@@ -1,0 +1,211 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xs:schema xmlns:tns="http://tempuri.org/" elementFormDefault="qualified" targetNamespace="http://tempuri.org/" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+  <xs:import schemaLocation="http://localhost:8077/Pharmacy.svc?xsd=xsd2" namespace="http://schemas.datacontract.org/2004/07/VMS.Viettel.Pharmacy.Model" />
+  <xs:element name="GetToken">
+    <xs:complexType>
+      <xs:sequence />
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetTokenResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="GetTokenResult" nillable="true" type="xs:string" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="lienthong_themmoidonthuoc">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q1="http://schemas.datacontract.org/2004/07/VMS.Viettel.Pharmacy.Model" minOccurs="0" name="objDonThuoc" nillable="true" type="q1:don_thuoc" />
+        <xs:element minOccurs="0" name="eMesssge" nillable="true" type="xs:string" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="lienthong_themmoidonthuocResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="lienthong_themmoidonthuocResult" nillable="true" type="xs:string" />
+        <xs:element minOccurs="0" name="eMesssge" nillable="true" type="xs:string" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="lienthong_capnhatdonthuoc">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q2="http://schemas.datacontract.org/2004/07/VMS.Viettel.Pharmacy.Model" minOccurs="0" name="objDonThuoc" nillable="true" type="q2:don_thuoc" />
+        <xs:element minOccurs="0" name="eMessage" nillable="true" type="xs:string" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="lienthong_capnhatdonthuocResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="lienthong_capnhatdonthuocResult" nillable="true" type="xs:string" />
+        <xs:element minOccurs="0" name="eMessage" nillable="true" type="xs:string" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="lienthong_xoadonthuoc">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="ma_co_so" nillable="true" type="xs:string" />
+        <xs:element minOccurs="0" name="ma_don_thuoc" nillable="true" type="xs:string" />
+        <xs:element minOccurs="0" name="eMesssge" nillable="true" type="xs:string" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="lienthong_xoadonthuocResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="lienthong_xoadonthuocResult" nillable="true" type="xs:string" />
+        <xs:element minOccurs="0" name="eMesssge" nillable="true" type="xs:string" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="lienthong_themmoihoadon">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q3="http://schemas.datacontract.org/2004/07/VMS.Viettel.Pharmacy.Model" minOccurs="0" name="objHoaDon" nillable="true" type="q3:hoa_don" />
+        <xs:element minOccurs="0" name="eMesssge" nillable="true" type="xs:string" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="lienthong_themmoihoadonResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="lienthong_themmoihoadonResult" nillable="true" type="xs:string" />
+        <xs:element minOccurs="0" name="eMesssge" nillable="true" type="xs:string" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="lienthong_capnhathoadon">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q4="http://schemas.datacontract.org/2004/07/VMS.Viettel.Pharmacy.Model" minOccurs="0" name="objHoaDon" nillable="true" type="q4:hoa_don" />
+        <xs:element minOccurs="0" name="eMesssge" nillable="true" type="xs:string" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="lienthong_capnhathoadonResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="lienthong_capnhathoadonResult" nillable="true" type="xs:string" />
+        <xs:element minOccurs="0" name="eMesssge" nillable="true" type="xs:string" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="lienthong_xoahoadon">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="ma_co_so" nillable="true" type="xs:string" />
+        <xs:element minOccurs="0" name="ma_hoa_don_co_so" nillable="true" type="xs:string" />
+        <xs:element minOccurs="0" name="eMesssge" nillable="true" type="xs:string" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="lienthong_xoahoadonResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="lienthong_xoahoadonResult" nillable="true" type="xs:string" />
+        <xs:element minOccurs="0" name="eMesssge" nillable="true" type="xs:string" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="lienthong_themmoiphieunhap">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q5="http://schemas.datacontract.org/2004/07/VMS.Viettel.Pharmacy.Model" minOccurs="0" name="objPhieuNhap" nillable="true" type="q5:phieu_nhap" />
+        <xs:element minOccurs="0" name="eMessge" nillable="true" type="xs:string" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="lienthong_themmoiphieunhapResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="lienthong_themmoiphieunhapResult" nillable="true" type="xs:string" />
+        <xs:element minOccurs="0" name="eMessge" nillable="true" type="xs:string" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="lienthong_capnhatphieunhap">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q6="http://schemas.datacontract.org/2004/07/VMS.Viettel.Pharmacy.Model" minOccurs="0" name="method" type="q6:RequestMethod" />
+        <xs:element xmlns:q7="http://schemas.datacontract.org/2004/07/VMS.Viettel.Pharmacy.Model" minOccurs="0" name="objPhieuNhap" nillable="true" type="q7:phieu_nhap" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="lienthong_capnhatphieunhapResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="lienthong_capnhatphieunhapResult" nillable="true" type="xs:string" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="lienthong_xoaphieunhap">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="ma_co_so" nillable="true" type="xs:string" />
+        <xs:element minOccurs="0" name="ma_phieu_nhap" nillable="true" type="xs:string" />
+        <xs:element minOccurs="0" name="eMessge" nillable="true" type="xs:string" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="lienthong_xoaphieunhapResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="lienthong_xoaphieunhapResult" nillable="true" type="xs:string" />
+        <xs:element minOccurs="0" name="eMessge" nillable="true" type="xs:string" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="lienthong_themmoiphieuxuat">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q8="http://schemas.datacontract.org/2004/07/VMS.Viettel.Pharmacy.Model" minOccurs="0" name="objphieuXuat" nillable="true" type="q8:phieu_xuat" />
+        <xs:element minOccurs="0" name="eMessge" nillable="true" type="xs:string" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="lienthong_themmoiphieuxuatResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="lienthong_themmoiphieuxuatResult" nillable="true" type="xs:string" />
+        <xs:element minOccurs="0" name="eMessge" nillable="true" type="xs:string" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="lienthong_capnhatphieuxuat">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q9="http://schemas.datacontract.org/2004/07/VMS.Viettel.Pharmacy.Model" minOccurs="0" name="objphieuXuat" nillable="true" type="q9:phieu_xuat" />
+        <xs:element minOccurs="0" name="eMessge" nillable="true" type="xs:string" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="lienthong_capnhatphieuxuatResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="lienthong_capnhatphieuxuatResult" nillable="true" type="xs:string" />
+        <xs:element minOccurs="0" name="eMessge" nillable="true" type="xs:string" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="lienthong_xoaphieuxuat">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="ma_co_so" nillable="true" type="xs:string" />
+        <xs:element minOccurs="0" name="ma_phieu_xuat" nillable="true" type="xs:string" />
+        <xs:element minOccurs="0" name="eMessge" nillable="true" type="xs:string" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="lienthong_xoaphieuxuatResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="lienthong_xoaphieuxuatResult" nillable="true" type="xs:string" />
+        <xs:element minOccurs="0" name="eMessge" nillable="true" type="xs:string" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+</xs:schema>

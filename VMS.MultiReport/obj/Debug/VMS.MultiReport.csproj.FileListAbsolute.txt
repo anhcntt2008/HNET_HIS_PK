@@ -1,0 +1,12 @@
+D:\Personal\SEAM.HIS\Running\VMS.MultiReport.dll
+D:\Personal\SEAM.HIS\Running\VMS.MultiReport.pdb
+D:\Personal\SEAM.HIS\HISLink\VMS.MultiReport\obj\Debug\VMS.MultiReport.frmMultiReportQueryEditor_V2.resources
+D:\Personal\SEAM.HIS\HISLink\VMS.MultiReport\obj\Debug\VMS.MultiReport.frmMultiReport_V2.resources
+D:\Personal\SEAM.HIS\HISLink\VMS.MultiReport\obj\Debug\VMS.MultiReport.Properties.Resources.resources
+D:\Personal\SEAM.HIS\HISLink\VMS.MultiReport\obj\Debug\VMS.MultiReport.csproj.GenerateResource.Cache
+D:\Personal\SEAM.HIS\HISLink\VMS.MultiReport\obj\Debug\VMS.MultiReport.dll.licenses
+D:\Personal\SEAM.HIS\HISLink\VMS.MultiReport\obj\Debug\VMS.MultiReport.dll
+D:\Personal\SEAM.HIS\HISLink\VMS.MultiReport\obj\Debug\VMS.MultiReport.pdb
+D:\Personal\SEAM.HIS\HISLink\VMS.MultiReport\obj\Debug\VMS.MultiReport.csproj.AssemblyReference.cache
+D:\Personal\SEAM.HIS\HISLink\VMS.MultiReport\obj\Debug\VMS.MultiReport.csproj.CoreCompileInputs.cache
+D:\Personal\SEAM.HIS\HISLink\VMS.MultiReport\obj\Debug\VMS.MultiReport.csproj.CopyComplete

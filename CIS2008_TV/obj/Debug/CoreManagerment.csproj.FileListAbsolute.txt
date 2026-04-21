@@ -1,0 +1,13 @@
+E:\VMS_NEw\trunk\CIS2008_TV\obj\Debug\CIS.ControlPanel.resources
+E:\VMS_NEw\trunk\CIS2008_TV\obj\Debug\CIS.CoreApp.frm_ChuyenKhoaKCB.resources
+E:\VMS_NEw\trunk\CIS2008_TV\obj\Debug\CIS.CoreApp.frm_MainForm_new.resources
+E:\VMS_NEw\trunk\CIS2008_TV\obj\Debug\VietBaIT.CoreApp.FormScreen.resources
+E:\VMS_NEw\trunk\CIS2008_TV\obj\Debug\CIS.CoreApp.frm_ChangePass.resources
+E:\VMS_NEw\trunk\CIS2008_TV\obj\Debug\CIS.CoreApp.frm_DonVi_LamViec.resources
+E:\VMS_NEw\trunk\CIS2008_TV\obj\Debug\CIS.CoreApp.frm_Login.resources
+E:\VMS_NEw\trunk\CIS2008_TV\obj\Debug\CIS.CoreApp.frm_Profile.resources
+E:\VMS_NEw\trunk\CIS2008_TV\obj\Debug\CIS.CoreApp.frm_Settings.resources
+E:\VMS_NEw\trunk\CIS2008_TV\obj\Debug\CIS2008.frm_Sysparams.resources
+E:\VMS_NEw\trunk\CIS2008_TV\obj\Debug\VNSCore.Properties.Resources.resources
+E:\VMS_NEw\trunk\CIS2008_TV\obj\Debug\CoreManagerment.csproj.GenerateResource.Cache
+E:\VMS_NEw\trunk\CIS2008_TV\obj\Debug\Core.exe.licenses

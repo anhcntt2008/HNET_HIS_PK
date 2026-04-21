@@ -1,0 +1,132 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<!--
+This file is used by the publish/package process of your Web project. You can customize the behavior of this process
+by editing this MSBuild file. In order to learn more about this please visit http://go.microsoft.com/fwlink/?LinkID=208121. 
+-->
+<Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup>
+    <LastUsedBuildConfiguration>Release</LastUsedBuildConfiguration>
+    <LastUsedPlatform>Any CPU</LastUsedPlatform>
+    <TimeStampOfAssociatedLegacyPublishXmlFile />
+    <_PublishTargetUrl>E:\Publish\ConnectSQL</_PublishTargetUrl>
+  </PropertyGroup>
+  <ItemGroup>
+    <File Include="AdminWS.asmx">
+      <publishTime>06/20/2015 23:13:42</publishTime>
+    </File>
+    <File Include="bin/AdminWS.dll">
+      <publishTime>10/25/2018 22:28:11</publishTime>
+    </File>
+    <File Include="bin/Interop.SecureDongle.dll">
+      <publishTime>09/15/2013 22:21:46</publishTime>
+    </File>
+    <File Include="bin/Ionic.Zip.dll">
+      <publishTime>07/24/2010 14:32:18</publishTime>
+    </File>
+    <File Include="bin/Janus.Data.v3.dll">
+      <publishTime>08/08/2013 13:42:32</publishTime>
+    </File>
+    <File Include="bin/Janus.Windows.Common.v3.dll">
+      <publishTime>02/22/2013 10:13:16</publishTime>
+    </File>
+    <File Include="bin/Janus.Windows.GridEX.v3.dll">
+      <publishTime>08/08/2013 13:49:18</publishTime>
+    </File>
+    <File Include="bin/Janus.Windows.UI.v3.dll">
+      <publishTime>03/07/2013 09:36:46</publishTime>
+    </File>
+    <File Include="bin/Leadtools.Annotations.dll">
+      <publishTime>05/24/2012 03:05:34</publishTime>
+    </File>
+    <File Include="bin/Leadtools.Codecs.dll">
+      <publishTime>05/24/2012 02:57:22</publishTime>
+    </File>
+    <File Include="bin/Leadtools.dll">
+      <publishTime>05/24/2012 02:54:40</publishTime>
+    </File>
+    <File Include="bin/Leadtools.Drawing.dll">
+      <publishTime>05/24/2012 02:56:08</publishTime>
+    </File>
+    <File Include="bin/Leadtools.ImageProcessing.Core.dll">
+      <publishTime>05/31/2012 01:57:00</publishTime>
+    </File>
+    <File Include="bin/Leadtools.ImageProcessing.Utilities.dll">
+      <publishTime>05/24/2012 03:30:16</publishTime>
+    </File>
+    <File Include="bin/Leadtools.Kernel.Annotations.dll">
+      <publishTime>05/24/2012 03:02:42</publishTime>
+    </File>
+    <File Include="bin/Leadtools.MedicalViewer.dll">
+      <publishTime>05/24/2012 04:05:12</publishTime>
+    </File>
+    <File Include="bin/Leadtools.WinForms.dll">
+      <publishTime>05/24/2012 02:59:10</publishTime>
+    </File>
+    <File Include="bin/Mabry.Barcode.dll">
+      <publishTime>11/10/2004 12:43:00</publishTime>
+    </File>
+    <File Include="bin/Mabry.Core.dll">
+      <publishTime>11/09/2004 13:28:26</publishTime>
+    </File>
+    <File Include="bin/Microsoft.Practices.EnterpriseLibrary.Common.dll">
+      <publishTime>10/27/2008 17:11:50</publishTime>
+    </File>
+    <File Include="bin/Microsoft.Practices.EnterpriseLibrary.Data.dll">
+      <publishTime>10/27/2008 17:11:36</publishTime>
+    </File>
+    <File Include="bin/Microsoft.Practices.ObjectBuilder2.dll">
+      <publishTime>10/25/2008 00:03:22</publishTime>
+    </File>
+    <File Include="bin/Microsoft.Practices.Unity.dll">
+      <publishTime>10/25/2008 00:03:22</publishTime>
+    </File>
+    <File Include="bin/MySql.Data.dll">
+      <publishTime>03/23/2009 09:02:20</publishTime>
+    </File>
+    <File Include="bin/NLog.dll">
+      <publishTime>08/08/2013 13:42:32</publishTime>
+    </File>
+    <File Include="bin/NPOI.dll">
+      <publishTime>11/13/2010 14:53:16</publishTime>
+    </File>
+    <File Include="bin/RicherTextBox.dll">
+      <publishTime>08/08/2013 13:42:32</publishTime>
+    </File>
+    <File Include="bin/SubSonic.dll">
+      <publishTime>08/08/2013 13:42:32</publishTime>
+    </File>
+    <File Include="bin/System.Data.SQLite.dll">
+      <publishTime>03/23/2009 09:02:20</publishTime>
+    </File>
+    <File Include="bin/VNS.Dal.dll">
+      <publishTime>06/18/2015 14:40:58</publishTime>
+    </File>
+    <File Include="bin/VNS.Libs.dll">
+      <publishTime>06/20/2015 18:55:36</publishTime>
+    </File>
+    <File Include="bin/xvappchrk.dll">
+      <publishTime>03/15/2015 18:40:23</publishTime>
+    </File>
+    <File Include="bin/xvect.dll">
+      <publishTime>03/15/2015 18:40:16</publishTime>
+    </File>
+    <File Include="bin/xvhrk.dll">
+      <publishTime>05/15/2015 11:45:16</publishTime>
+    </File>
+    <File Include="bin/xvlibs.dll">
+      <publishTime>05/13/2015 09:32:15</publishTime>
+    </File>
+    <File Include="bin/xvLogs.dll">
+      <publishTime>06/20/2015 22:28:49</publishTime>
+    </File>
+    <File Include="bin/xvsec.dll">
+      <publishTime>03/15/2015 18:40:19</publishTime>
+    </File>
+    <File Include="bin/xvusbs.dll">
+      <publishTime>03/15/2015 18:40:18</publishTime>
+    </File>
+    <File Include="Web.config">
+      <publishTime>10/08/2018 20:21:32</publishTime>
+    </File>
+  </ItemGroup>
+</Project>

@@ -1,0 +1,13 @@
+D:\Personal\SEAM.HIS\HISLink\VMS.Duoc.Service\bin\Debug\VMS.Duoc.Service.exe
+D:\Personal\SEAM.HIS\HISLink\VMS.Duoc.Service\bin\Debug\VMS.Duoc.Service.pdb
+D:\Personal\SEAM.HIS\HISLink\VMS.Duoc.Service\obj\Debug\VMS.Duoc.Service.exe
+D:\Personal\SEAM.HIS\HISLink\VMS.Duoc.Service\obj\Debug\VMS.Duoc.Service.pdb
+D:\Personal\SEAM.HIS\HISLink\VMS.Duoc.Service\bin\Debug\NLog.dll
+D:\Personal\SEAM.HIS\HISLink\VMS.Duoc.Service\bin\Debug\SubSonic.dll
+D:\Personal\SEAM.HIS\HISLink\VMS.Duoc.Service\bin\Debug\MySql.Data.dll
+D:\Personal\SEAM.HIS\HISLink\VMS.Duoc.Service\bin\Debug\Microsoft.Practices.EnterpriseLibrary.Data.dll
+D:\Personal\SEAM.HIS\HISLink\VMS.Duoc.Service\bin\Debug\System.Data.SQLite.dll
+D:\Personal\SEAM.HIS\HISLink\VMS.Duoc.Service\bin\Debug\Microsoft.Practices.EnterpriseLibrary.Common.dll
+D:\Personal\SEAM.HIS\HISLink\VMS.Duoc.Service\bin\Debug\NLog.xml
+D:\Personal\SEAM.HIS\HISLink\VMS.Duoc.Service\bin\Debug\SubSonic.xml
+D:\Personal\SEAM.HIS\HISLink\VMS.Duoc.Service\obj\Debug\VMS.Duoc.Service.csprojResolveAssemblyReference.cache

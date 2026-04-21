@@ -1,0 +1,11 @@
+D:\Personal\SEAM.HIS\HISLink\VMS.HIS.GoiKham\obj\Debug\VMS.HIS.GoiKham.frm_DanhMucDichVuTrongGoi.resources
+D:\Personal\SEAM.HIS\HISLink\VMS.HIS.GoiKham\obj\Debug\VMS.HIS.GoiKham.frm_DanhSachGoiKham.resources
+D:\Personal\SEAM.HIS\HISLink\VMS.HIS.GoiKham\obj\Debug\VMS.HIS.GoiKham.csproj.GenerateResource.Cache
+D:\Personal\SEAM.HIS\HISLink\VMS.HIS.GoiKham\obj\Debug\VMS.HIS.GoiKham.frm_AddUpdateGoiKham.resources
+D:\Personal\SEAM.HIS\HISLink\VMS.HIS.GoiKham\obj\Debug\VMS.HIS.GoiKham.dll.licenses
+D:\Personal\SEAM.HIS\Running\VMS.HIS.GoiKham.dll
+D:\Personal\SEAM.HIS\Running\VMS.HIS.GoiKham.pdb
+D:\Personal\SEAM.HIS\HISLink\VMS.HIS.GoiKham\obj\Debug\VMS.HIS.GoiKham.dll
+D:\Personal\SEAM.HIS\HISLink\VMS.HIS.GoiKham\obj\Debug\VMS.HIS.GoiKham.pdb
+D:\Personal\SEAM.HIS\HISLink\VMS.HIS.GoiKham\obj\Debug\VMS.HIS.GoiKham.Properties.Resources.resources
+D:\Personal\SEAM.HIS\HISLink\VMS.HIS.GoiKham\obj\Debug\VMS.HIS.GoiKham.Forms.frm_dangky_goikham.resources

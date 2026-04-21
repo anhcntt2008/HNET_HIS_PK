@@ -1,0 +1,1 @@
+alter table t_log alter column Log_Info nvarchar(max)

@@ -1,0 +1,25 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<!--
+This file is used by the publish/package process of your Web project. You can customize the behavior of this process
+by editing this MSBuild file. In order to learn more about this please visit http://go.microsoft.com/fwlink/?LinkID=208121. 
+-->
+<Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup>
+    <TimeStampOfAssociatedLegacyPublishXmlFile />
+    <_PublishTargetUrl>D:\WebservicePublish</_PublishTargetUrl>
+  </PropertyGroup>
+  <ItemGroup>
+    <File Include="ABC.svc">
+      <publishTime>11/28/2017 14:17:58</publishTime>
+    </File>
+    <File Include="bin/VMS.BHYT.CheckCard.dll">
+      <publishTime>11/28/2017 14:18:19</publishTime>
+    </File>
+    <File Include="Service1.svc">
+      <publishTime>11/28/2017 14:03:21</publishTime>
+    </File>
+    <File Include="Web.config">
+      <publishTime>11/28/2017 14:04:32</publishTime>
+    </File>
+  </ItemGroup>
+</Project>

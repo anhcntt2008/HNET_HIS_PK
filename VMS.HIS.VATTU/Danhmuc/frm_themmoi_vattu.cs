@@ -1,0 +1,656 @@
+﻿using System;
+using System.Collections.Generic;
+using System.ComponentModel;
+using System.Data;
+using System.Drawing;
+using System.Linq;
+using System.Text;
+using System.Windows.Forms;
+using VNS.HIS.UI.DANHMUC;
+using VNS.Libs;
+using VNS.HIS.DAL;
+using SubSonic;
+using VNS.Properties;
+using VNS.HIS.NGHIEPVU;
+namespace VNS.HIS.VATTU
+{
+    public partial class frm_themmoi_vattu : Form
+    {
+        #region "Public Variables(Class Level)
+        public bool m_blnCancel = true;
+        /// <summary>
+        /// Biến xác định xem form được gọi từ đâu
+        /// true: Gọi từ Menu
+        /// false: Gọi từ một Form khác và thường trả về đối tượng khi chọn trên lưới hoặc nhấn nút chọn
+        /// </summary>
+        public bool m_blnCallFromMenu = true;
+        /// <summary>
+        /// Biến trả về khi thực hiện DoubleClick trên lưới với điều kiện blnCallFromMenu=false
+        /// </summary>
+        public DmucThuoc objThuoc;
+        public Janus.Windows.GridEX.GridEX grdList;
+        public DataTable m_dtDrugDataSource;
+        public DataTable m_dtSameCodeDataSource = new DataTable();
+        public DataTable m_dtObjectDataSource = new DataTable();
+        public int Drug_ID = -1;
+        /// <summary>
+        /// Thao tác đang thực hiện là gì: Insert, Delete, Update hay Select...
+        /// </summary>
+        public action m_enAction;
+        #endregion
+
+        #region "Private Variables(Class Level)"
+
+        /// <summary>
+        /// Tên của DLL chứa Form này. Được sử dụng cho mục đích SetMultilanguage và cấu hình DataGridView
+        /// </summary>
+        private string AssName = "";
+
+        private int m_intOldMaxDrugID = 0;
+
+        /// <summary>
+        /// Biến để tránh trường hợp khi gán Datasource cho GridView thì xảy ra sự kiện CurrentCellChanged
+        /// Điều này là do 2 Thread thực hiện song song nhau. Do vậy ta cần xử lý nếu chưa Loaded xong thì
+        /// chưa cho phép binding dữ liệu từ Gridview vào Control trên Form trong sự kiện CurrentCellChanged
+        /// </summary>
+        private bool m_blnLoaded = false;
+        private SubSonic.Query m_Query;
+        private SubSonic.QueryCommand m_QueryCmd = null;
+        #endregion
+
+        //Các phương thức khởi tạo của Class
+
+        #region "Constructors"
+        /// <summary>
+        /// hàm thực hiện việc khởi tạo thông tin của thuốc
+        /// </summary>
+        /// <param name="p_strDrugOnly"></param>
+        public frm_themmoi_vattu(string p_strDrugOnly)
+        {
+            InitializeComponent();
+            Utility.SetVisualStyle(this);
+            InitializeEvents();
+            m_Query = DmucThuoc.CreateQuery();
+            m_QueryCmd = m_Query.BuildSelectCommand();
+            //Khởi tạo các giá trị mặc định. Có thể đặt ở Form load và có thể sử dụng Thread để Load trong 
+            //một số trường hợp cần cải thiện Performance
+            if (p_strDrugOnly.ToUpper() == "DRUGONLY")
+            {
+
+            }
+            txtCode.Enabled = false;
+            cboDrugNature.SelectedIndex = 0;
+
+          
+
+
+        }
+
+
+
+        #endregion
+
+        //Vùng này chứa các thuộc tính để thao tác với các đối tượng khác 
+        //Hiện tại ko dùng
+
+        #region "Public Properties"
+        #endregion
+
+        #region "Private Methods"
+
+        #region "Private Methods including Common methods and functions: Initialize,IsValidData, SetControlStatus,..."
+        private void InitializeEvents()
+        {
+             txtDongia.KeyPress += new KeyPressEventHandler( txtDongia_KeyPress);
+            this.KeyDown += new KeyEventHandler(frm_themmoi_vattu_KeyDown);
+            txtName.LostFocus += new EventHandler(txtName_LostFocus);
+            txtLoaithuoc._OnEnterMe += new VNS.HIS.UCs.AutoCompleteTextbox.OnEnterMe(txtLoaithuoc__OnEnterMe);
+            txtDonvitinh._OnShowData += new UCs.AutoCompleteTextbox_Danhmucchung.OnShowData(txtDonvitinh__OnShowData);
+            txtNuocSX._OnShowData += txtNuocSX__OnShowData;
+            txtHangSX._OnShowData += txtHangSX__OnShowData;
+            txtKieuthuocVT._OnShowData += txtKieuthuocVT__OnShowData;
+            cmdNew.Click += cmdNew_Click;
+        }
+        void txtDonvitinh__OnShowData()
+        {
+            DMUC_DCHUNG _DMUC_DCHUNG = new DMUC_DCHUNG(txtDonvitinh.LOAI_DANHMUC);
+            _DMUC_DCHUNG.ShowDialog();
+            if (!_DMUC_DCHUNG.m_blnCancel)
+            {
+                string oldCode = txtDonvitinh.myCode;
+                txtDonvitinh.Init();
+                txtDonvitinh.SetCode(oldCode);
+                txtDonvitinh.Focus();
+            }
+        }
+        void txtKieuthuocVT__OnShowData()
+        {
+            DMUC_DCHUNG _DMUC_DCHUNG = new DMUC_DCHUNG(txtKieuthuocVT.LOAI_DANHMUC);
+            _DMUC_DCHUNG.ShowDialog();
+            if (!_DMUC_DCHUNG.m_blnCancel)
+            {
+                string oldCode = txtKieuthuocVT.myCode;
+                txtKieuthuocVT.Init();
+                txtKieuthuocVT.SetCode(oldCode);
+                txtKieuthuocVT.Focus();
+            }    
+        }
+        void cmdNew_Click(object sender, EventArgs e)
+        {
+            m_enAction = action.Insert;
+            SetControlStatus();
+        }
+        void txtHangSX__OnShowData()
+        {
+            DMUC_DCHUNG _DMUC_DCHUNG = new DMUC_DCHUNG(txtHangSX.LOAI_DANHMUC);
+            _DMUC_DCHUNG.ShowDialog();
+            if (!_DMUC_DCHUNG.m_blnCancel)
+            {
+                string oldCode = txtHangSX.myCode;
+                txtHangSX.Init();
+                txtHangSX.SetCode(oldCode);
+                txtHangSX.Focus();
+            }    
+        }
+
+        void txtNuocSX__OnShowData()
+        {
+            DMUC_DCHUNG _DMUC_DCHUNG = new DMUC_DCHUNG(txtNuocSX.LOAI_DANHMUC);
+            _DMUC_DCHUNG.ShowDialog();
+            if (!_DMUC_DCHUNG.m_blnCancel)
+            {
+                string oldCode = txtNuocSX.myCode;
+                txtNuocSX.Init();
+                txtNuocSX.SetCode(oldCode);
+                txtNuocSX.Focus();
+            }     
+        }
+        void InitLoaithuoc()
+        {
+            int id = Utility.Int32Dbnull(txtLoaithuoc.MyID, -1);
+            AutocompleteLoaithuoc();
+            txtLoaithuoc.SetId(id);
+        }
+        void txtLoaithuoc__OnEnterMe()
+        {
+            int id = Utility.Int32Dbnull(txtLoaithuoc.MyID, -1);
+            AutocompleteLoaithuoc();
+            txtLoaithuoc.SetId(id);
+        }
+        void frm_themmoi_vattu_KeyDown(object sender, KeyEventArgs e)
+        {
+            if (e.KeyCode == Keys.Enter) SendKeys.Send("{TAB}");
+            if (e.KeyCode == Keys.Escape) this.Dispose();
+            if (e.Control && e.KeyCode == Keys.S) cmdSave.PerformClick();
+        }
+
+
+        /// <summary>
+        /// Load các danh mục chủng loại thuốc và đơn vị tính vào ComboBox
+        /// </summary>
+        private void BindingDataSource()
+        {
+
+
+        }
+        /// <summary>
+        /// Kiểm tra tính hợp lệ của dữ liệu trước khi đóng gói dữ liệu vào Entity
+        /// </summary>
+        /// <returns></returns>
+        private bool IsValidData()
+        {
+            Utility.SetMsg(lblMsg, "", false);
+            if (txtKieuthuocVT.myCode=="-1")
+            {
+                Utility.SetMsg(lblMsg, "Bạn cần chọn kiểu thuốc vật tư.", true);
+                txtKieuthuocVT.Focus();
+                return false;
+            }
+            if (txtLoaithuoc.MyID == "-1")
+            {
+                Utility.SetMsg(lblMsg, "Bạn cần nhập thông tin loại thuốc",true);
+                txtLoaithuoc.Focus();
+                txtLoaithuoc.SelectAll();
+                return false;
+            }
+            if (String.IsNullOrEmpty(txtName.Text))
+            {
+                Utility.SetMsg(lblMsg, "Tên thuốc không được để trống.",true);
+                txtName.Focus();
+                return false;
+            }
+            if (txtDonvitinh.myCode == "-1")
+            {
+                Utility.SetMsg(lblMsg, "Bạn cần nhập đơn vị tính", true);
+                txtDonvitinh.Focus();
+                txtDonvitinh.SelectAll();
+                return false;
+            }
+            if (Utility.DoTrim( txtDongia.Text)=="")
+            {
+                Utility.SetMsg(lblMsg, "Đơn giá không được để trống.",true);
+                 txtDongia.Focus();
+                return false;
+            }
+            return true;
+        }
+        private void CreateDefaultTableStructure()
+        {
+
+        }
+        /// <summary>
+        /// Lấy về danh mục thuốc tương đương 
+        /// </summary>
+        private void GetSameCodeDrugList()
+        {
+
+        }
+        /// <summary>
+        /// Lấy về danh mục đối tượng thuốc
+        /// </summary>
+        private void GetObjectList()
+        {
+
+        }
+        /// <summary>
+        /// Điền dữ liệu của đối tượng cần cập nhật vào các Controls trên Form
+        /// </summary>
+        private void FillDataIntoControlWhenUpdate()
+        {
+            try
+            {
+                objThuoc = DmucThuoc.FetchByID(Utility.Int32Dbnull(txtID.Text, -1));
+                if (objThuoc == null)
+                {
+                    Utility.ShowMsg("Lỗi không xác định được đối tượng cần cập nhật. Liên hệ với ViSoft để được giải đáp.");
+                    return;
+                }
+
+                if (objThuoc != null)
+                {
+                    Drug_ID = objThuoc.IdThuoc;
+                    txtID.Text = Utility.sDbnull(objThuoc.IdThuoc).Trim();
+                    txtCode.Text = Utility.sDbnull(objThuoc.MaThuoc);
+                    txtDongia.Text = Utility.sDbnull(objThuoc.DonGia);
+                    txtGiaDV.Text = Utility.sDbnull(objThuoc.GiaDv);
+                    txtName._Text = Utility.sDbnull(objThuoc.TenThuoc);
+                    txtDesc.Text = Utility.sDbnull(objThuoc.MotaThem);
+                    txtcanhbao.Text = Utility.sDbnull(objThuoc.CanhBao);
+                    txtLoaithuoc.SetId(Utility.sDbnull(objThuoc.IdLoaithuoc));
+                    txtDonvitinh.SetCode(objThuoc.MaDonvitinh);
+                    txtKieuthuocVT.SetCode(objThuoc.KieuThuocvattu);
+                    cboDrugNature.SelectedIndex = Convert.ToInt32(objThuoc.TinhChat);
+                    txtNuocSX._Text = Utility.sDbnull(objThuoc.NuocSanxuat);
+                    txtHangSX._Text = Utility.sDbnull(objThuoc.HangSanxuat);
+                    txtTEN_BHYT.Text = Utility.sDbnull(objThuoc.TenBhyt);
+                    chkHieuLuc.Checked = Utility.Int32Dbnull(objThuoc.TrangThai, 0) == 1 ? true : false;
+                }
+                GetSameCodeDrugList();
+                GetObjectList();
+                
+            }
+            catch (Exception ex)
+            {
+                Utility.ShowMsg("Lỗi:"+ ex.Message);
+            }
+        }
+        /// <summary>
+        /// Thiết lập trạng thái các Control trên Form theo thao tác nghiệp vụ cần thực hiện
+        /// Insert, Update hoặc Delete...
+        /// </summary>
+        private void SetControlStatus()
+        {
+            switch (m_enAction)
+            {
+                case action.Insert:
+                    CreateDefaultTableStructure();
+                    //Cho phép nhập liệu mã kho,vị trí, tên kho và mô tả thêm
+                    Utility.DisabledTextBox(txtID);
+                    Utility.EnabledTextBox(txtCode);
+                    txtLoaithuoc.Enabled = true;
+                    txtDonvitinh.Enabled = true;
+                    Utility.EnabledTextBox(txtName);
+                    Utility.EnabledComboBox(cboDrugNature);
+                    //  Utility.EnabledTextBox( txtDongia);
+                    txtDongia.Enabled = true;
+                    txtCode.Clear();
+                    txtHangSX.SetDefaultItem();
+                    txtNuocSX.SetDefaultItem();
+                    chkHieuLuc.Checked = true;
+                    txtName.Clear();
+                    txtTEN_BHYT.Clear();
+                    txtLoaithuoc.SetId(-1);
+                    txtDonvitinh.SetDefaultItem();
+                    txtDongia.Clear();
+                    txtDesc.Clear();
+                    txtcanhbao.Clear();
+                    //--------------------------------------------------------------
+                    //Cho phép nhấn nút Ghi
+                    cmdSave.Enabled = true;
+                    //Tự động Focus đến mục Code để người dùng nhập liệu
+                    txtID.Text = "Tự sinh";
+                    break;
+                case action.Update:
+                    //Cho phép nhập liệu mã kho,vị trí, tên kho và mô tả thêm
+                    Utility.DisabledTextBox(txtID);
+                    Utility.EnabledTextBox(txtCode);
+                    txtLoaithuoc.Enabled = true;
+                    txtDonvitinh.Enabled = true;
+                    Utility.EnabledTextBox(txtName);
+                    Utility.EnabledComboBox(cboDrugNature);
+                    //Utility.EnabledTextBox( txtDongia);
+                     txtDongia.Enabled = true;
+                    Utility.EnabledTextBox(txtDesc);
+                    Utility.EnabledTextBox(txtcanhbao);
+                    FillDataIntoControlWhenUpdate();
+                    //--------------------------------------------------------------
+                    //Cho phép nhấn nút Ghi
+                    cmdSave.Enabled = true;
+                    //Tự động Focus đến mục Code để người dùng nhập liệu
+                    break;
+                case action.FirstOrFinished://Hủy hoặc trạng thái ban đầu khi mới hiển thị Form
+                    Utility.DisabledTextBox(txtID);
+                    Utility.EnabledTextBox(txtCode);
+                    txtLoaithuoc.Enabled = true;
+                    txtDonvitinh.Enabled = true;
+                    Utility.EnabledComboBox(cboDrugNature);
+                    Utility.EnabledTextBox(txtName);
+                    // Utility.EnabledTextBox( txtDongia);
+                     txtDongia.Enabled = true;
+                    Utility.EnabledTextBox(txtDesc);
+                    Utility.EnabledTextBox(txtcanhbao);
+                    txtLoaithuoc.SetId("-1");
+                    txtDonvitinh.SetCode("-1");
+                    txtID.Text = "Tự sinh";
+                    txtCode.Clear();
+                    txtName.Clear();
+                    txtDongia.Clear();
+                    txtDesc.Clear();
+                    txtcanhbao.Clear();
+                    //Cho phép nhập mới liên tiếp
+                    m_enAction = action.Insert;
+                    m_dtObjectDataSource.Clear();
+                    m_dtSameCodeDataSource.Clear();
+                    //txtCode.Text = BusinessHelper.MaThuoc();
+                    break;
+                default:
+                    break;
+            }
+        }
+
+        private string ChanhoaTenThuoc(string text)
+        {
+            string chuoi = "";
+            try
+            {
+                chuoi = text.Replace("'", "''");
+                return chuoi;
+            }
+            catch (Exception)
+            {
+                return text; 
+            }
+        }
+
+        #endregion
+
+        #region "Insert, Delete, Update,Select,..."
+        /// <summary>
+        /// Thực hiện nghiệp vụ Insert dữ liệu
+        /// </summary>
+        private void PerformInsertAction()
+        {
+            try
+            {
+                Utility.SetMsg(lblMsg, "", false);
+                SqlQuery sqlQuery = new Select().From(DmucThuoc.Schema)
+                    .Where(DmucThuoc.Columns.MaThuoc).IsEqualTo(txtCode.Text);
+                if (sqlQuery.GetRecordCount() > 0)
+                {
+                    Utility.SetMsg(lblMsg, "Đã tồn tại thuốc có mã(Drug Code)=" + txtCode.Text.Trim() + ".Đề nghị bạn nhập mã khác",true);
+                    m_Query = DmucThuoc.CreateQuery();
+                    return;
+                }
+                //Bước 0: Thêm mới thuốc
+                DmucThuoc objThuoc = new DmucThuoc();
+                objThuoc.TenThuoc =ChanhoaTenThuoc(txtName.Text.Trim());
+                objThuoc.TenBhyt = ChanhoaTenThuoc(txtTEN_BHYT.Text.Trim());
+                objThuoc.MaThuoc = Utility.sDbnull(txtCode.Text);
+
+                objThuoc.IdLoaithuoc = Utility.Int16Dbnull(txtLoaithuoc.MyID);
+                objThuoc.DonGia = Utility.DecimaltoDbnull( txtDongia.Text, 0);
+                objThuoc.GiaDv = Utility.DecimaltoDbnull(txtGiaDV.Text, 0);
+                objThuoc.MotaThem = Utility.sDbnull(txtDesc.Text);
+                objThuoc.CanhBao = Utility.sDbnull(txtcanhbao.Text);
+                objThuoc.HangSanxuat = Utility.sDbnull(txtHangSX.Text);
+                objThuoc.TrangThai = chkHieuLuc.Checked ? (byte)1 : (byte)0;
+                objThuoc.NgayTao = DateTime.Now;
+                objThuoc.NguoiTao = globalVariables.UserName;
+                objThuoc.NuocSanxuat = Utility.sDbnull(txtNuocSX.Text);
+                objThuoc.MaDonvitinh = txtDonvitinh.myCode;
+                objThuoc.TinhChat = Convert.ToByte(cboDrugNature.SelectedIndex);
+                objThuoc.KieuThuocvattu = txtKieuthuocVT.myCode;
+                objThuoc.IsNew = true;
+                int vIntNewDrugID = objThuoc.IdThuoc;
+                txtID.Text = Utility.sDbnull(objThuoc.IdThuoc);
+                DataRow dr = m_dtDrugDataSource.NewRow();
+                Utility.FromObjectToDatarow(objThuoc, ref dr);
+                dr[DmucThuoc.Columns.TinhChat] = Convert.ToByte(cboDrugNature.SelectedIndex);
+                dr["ten_loaithuoc"] = txtLoaithuoc.Text;
+                dr["ten_donvitinh"] = txtDonvitinh.Text;
+                dr[DmucThuoc.Columns.NguoiTao] = globalVariables.UserName;
+                dr[DmucThuoc.Columns.NgayTao] = DateTime.Now;
+                m_dtDrugDataSource.Rows.Add(dr);
+                txtName.AddNewItems(dr);
+                m_dtDrugDataSource.AcceptChanges();
+                m_blnCancel = false;
+                m_enAction = action.Insert;
+                //Nhảy đến bản ghi vừa thêm mới trên lưới. Do txtID chưa bị reset nên dùng luôn
+                try
+                {
+                    Utility.GotoNewRowJanus(grdList, "id_thuoc", vIntNewDrugID.ToString().Trim());
+                    if (chkThemlientuc.Checked)
+                        SetControlStatus();
+                    else
+                        this.Close();
+                }
+                catch (Exception exception)
+                {
+                }
+                Utility.SetMsg(lblMsg, "Thêm mới dữ liệu thành công!",false);
+                SetControlStatus();
+            }
+            catch
+            {
+            }
+        }
+
+        private void SaveSameCodeDrug(int p_intNewDrugID)
+        {
+            foreach (DataRow dr in m_dtSameCodeDataSource.Rows)
+            {
+                QheThuoctuongduong.Insert(p_intNewDrugID, Convert.ToInt16(dr["id_thuoctuongduong"]));
+            }
+        }
+        private void SaveDrug_ObjectType(int p_intNewDrugID)
+        {
+            foreach (DataRow dr in m_dtObjectDataSource.Rows)
+            {
+
+            }
+        }
+        /// <summary>
+        /// Thực hiện nghiệp vụ Update dữ liệu
+        /// </summary>
+        private void PerformUpdateAction()
+        {
+            Utility.SetMsg(lblMsg, "", false);
+            //Gọi Business cập nhật dữ liệu
+            Int16 v_intUpdateDrugID = Convert.ToInt16(txtID.Text);
+            SqlQuery sqlQuery = new Select().From(DmucThuoc.Schema)
+                  .Where(DmucThuoc.Columns.MaThuoc).IsEqualTo(txtCode.Text)
+                  .And(DmucThuoc.Columns.IdThuoc).IsNotEqualTo(v_intUpdateDrugID);
+
+            //Kiểm tra nếu trùng Mã Drug Code thì bắt nhập mã khác
+            //DmucThuocCollection v_arrSameCodeObject = new DmucThuocController().FetchByQuery(m_Query.AddWhere("Drug_Code", txtCode.Text.Trim().ToUpper()).AND("id_thuoc", Comparison.NotEquals, v_intUpdateDrugID));
+            if (sqlQuery.GetRecordCount() > 0)
+            {
+                Utility.SetMsg(lblMsg, "Đã tồn tại thuốc có mã =" + txtCode.Text.Trim() +
+                                ".Đề nghị bạn nhập mã khác",true);
+                m_Query = DmucThuoc.CreateQuery();
+                return;
+            }
+            //Create Again to ignore Where Clause
+            m_Query = DmucThuoc.CreateQuery();
+            //Tạo giá trị mới cho đối tượng đang cần Update
+            DmucThuoc objThuoc = DmucThuoc.FetchByID(txtID.Text);
+            
+            objThuoc.MaThuoc = Utility.sDbnull(txtCode.Text);
+            objThuoc.TenThuoc = Utility.sDbnull(txtName.Text, false);
+            objThuoc.TenBhyt = Utility.sDbnull(txtTEN_BHYT.Text, false);
+            objThuoc.DonGia = Utility.DecimaltoDbnull( txtDongia.Text,0);
+            objThuoc.GiaDv = Utility.DecimaltoDbnull(txtGiaDV.Text, 0);
+            objThuoc.MaThuoc = Utility.GetValue(txtCode.Text, false);
+            objThuoc.IdLoaithuoc = Convert.ToInt16(txtLoaithuoc.MyID);
+            objThuoc.TinhChat = Convert.ToByte(cboDrugNature.SelectedIndex);
+            objThuoc.MaDonvitinh = txtDonvitinh.myCode;
+            objThuoc.MotaThem = Utility.sDbnull(txtDesc.Text,"");
+            objThuoc.CanhBao = Utility.sDbnull(txtcanhbao.Text,"");
+            objThuoc.NuocSanxuat = txtNuocSX.Text;
+            objThuoc.HangSanxuat = txtHangSX.Text;
+            objThuoc.TrangThai = chkHieuLuc.Checked ? (byte)1 : (byte)0;
+            objThuoc.NguoiSua = globalVariables.UserName;
+            objThuoc.NgaySua = DateTime.Now;
+            objThuoc.KieuThuocvattu = txtKieuthuocVT.myCode;
+            objThuoc.IsNew = false;
+            objThuoc.MarkOld();
+            DataRow dr = Utility.FetchOnebyCondition(m_dtDrugDataSource, "id_thuoc=" + v_intUpdateDrugID.ToString().Trim());
+            if (dr != null)
+            {
+                Utility.FromObjectToDatarow(objThuoc, ref dr);
+                dr[DmucThuoc.Columns.TinhChat] = Convert.ToByte(cboDrugNature.SelectedIndex);
+                dr["ten_loaithuoc"] = txtLoaithuoc.Text;
+                dr["ten_donvitinh"] = txtDonvitinh.Text;
+                dr[DmucThuoc.Columns.NuocSanxuat] = txtNuocSX.Text;
+                dr[DmucThuoc.Columns.HangSanxuat] = txtHangSX.Text;
+                txtName.UpdateItems(dr);
+                m_dtDrugDataSource.AcceptChanges();
+            }
+            //Return to the InitialStatus
+            m_enAction = action.FirstOrFinished;
+
+            //Nhảy đến bản ghi vừa cập nhật trên lưới. Do txtID chưa bị reset nên dùng luôn
+            if (grdList != null) Utility.GotoNewRowJanus(grdList, "id_thuoc", txtID.Text.Trim());
+            SetControlStatus();
+            Utility.SetMsg(lblMsg, "Cập nhật dữ liệu thành công.", false);
+            this.Close();
+        }
+
+        public CallAction CallFrom = CallAction.FromMenu;
+        /// <summary>
+        /// Thực hiện thao tác Insert,Update,Delete tới CSDL theo m_enAction
+        /// </summary>
+        private void PerformAction()
+        {
+            try
+            {
+                //Kiểm tra tính hợp lệ của dữ liệu trước khi thêm mới
+                if (!IsValidData())
+                {
+                    return;
+                }
+                if (string.IsNullOrEmpty(txtTEN_BHYT.Text)) txtTEN_BHYT.Text = Utility.sDbnull(txtName.Text);
+                switch (m_enAction)
+                {
+                    case action.Insert:
+                        PerformInsertAction();
+                        break;
+                    case action.Update:
+                        PerformUpdateAction();
+                        break;
+                }
+            }
+            catch(Exception ex)
+            {
+                Utility.ShowMsg("Loi:" + ex.Message);
+            }
+
+        }
+        #endregion
+        #endregion
+        DataTable _mDtqheCamKeChungDonthuoc = new DataTable();
+        #region "Event Handlers: Form Events,GridView Events, Button Events"
+        /// <summary>
+        /// Sự kiện Load của Form
+        /// </summary>
+        /// <param name="sender"></param>
+        /// <param name="e"></param>
+        private void frmDrug_Load(object sender, EventArgs e)
+        {
+            txtKieuthuocVT.Init();
+            InitLoaithuoc();
+            txtDonvitinh.Init();
+            txtNuocSX.Init();
+            txtHangSX.Init();
+            DataTable dtHoatChat = new Select().OrderAsc(DmucHoatchat.Columns.SttHienthi).From(DmucHoatchat.Schema).Where(DmucHoatchat.Columns.TrangThai).IsEqualTo(1).ExecuteDataSet().Tables[0];
+            pnlGia.Enabled = Utility.Coquyen("quyen_suagia_trendanhmucthuoc");
+            txtName.Init(m_dtDrugDataSource.Copy(), new List<string>() { DmucThuoc.Columns.IdThuoc, DmucThuoc.Columns.MaThuoc, DmucThuoc.Columns.TenThuoc });
+            _mDtqheCamKeChungDonthuoc = new Select().From(QheCamchidinhChungphieu.Schema).Where(QheCamchidinhChungphieu.Columns.Loai).IsEqualTo(1).ExecuteDataSet().Tables[0];
+            DataTable dtChitiet = new Select().From(DmucThuoc.Schema).ExecuteDataSet().Tables[0];
+            Utility.AddColumToDataTable(ref dtChitiet, "CHON", typeof(int));
+            SetControlStatus();
+        }
+        private void AutocompleteLoaithuoc()
+        {
+
+            DataTable dtLoaithuoc = null;
+            dtLoaithuoc = new Select().From(DmucLoaithuoc.Schema)
+                         //.Where(DmucLoaithuoc.KieuThuocvattuColumn).IsEqualTo(txtKieuthuocVT.myCode)
+                   .ExecuteDataSet().Tables[0];
+            if (dtLoaithuoc == null) return;
+            if (!dtLoaithuoc.Columns.Contains("ShortCut"))
+                dtLoaithuoc.Columns.Add(new DataColumn("ShortCut", typeof(string)));
+            DataTable m_dtLoaithuoc_new = dtLoaithuoc.Clone();
+            if (globalVariables.gv_dtQuyenNhanvien_Dmuc.Select(QheNhanvienDanhmuc.Columns.Loai + "= 1").Length <= 0)
+                m_dtLoaithuoc_new = dtLoaithuoc.Copy();
+            else
+            {
+                
+                foreach (DataRow dr in dtLoaithuoc.Rows)
+                {
+                    if (Utility.CoquyenTruycapDanhmuc(Utility.sDbnull(dr[DmucLoaithuoc.Columns.IdLoaithuoc]), "1"))
+                    {
+                        m_dtLoaithuoc_new.ImportRow(dr);
+                    }
+                }
+            }
+            txtLoaithuoc.Init(m_dtLoaithuoc_new, new List<string>() { DmucLoaithuoc.Columns.IdLoaithuoc, DmucLoaithuoc.Columns.MaLoaithuoc, DmucLoaithuoc.Columns.TenLoaithuoc });
+
+        }
+      
+        /// <summary>
+        /// Sự kiện nhấn nút Ghi
+        /// </summary>
+        /// <param name="sender"></param>
+        /// <param name="e"></param>
+        private void cmdSave_Click(object sender, EventArgs e)
+        {
+            PerformAction();
+        }
+        void  txtDongia_KeyPress(object sender, KeyPressEventArgs e)
+        {
+            // e.Handled = Utility.NumbersOnly(e.KeyChar,  txtDongia);
+        }
+        #endregion
+        /// <summary>
+        /// hàm thực hiện việc địn dạng tên thuốc theo định dạng chuẩn
+        /// </summary>
+        /// <param name="sender"></param>
+        /// <param name="e"></param>
+        private void txtName_LostFocus(object sender, System.EventArgs e)
+        {
+            if (string.IsNullOrEmpty(txtTEN_BHYT.Text))
+                txtTEN_BHYT.Text = Utility.sDbnull(txtName.Text);
+        }
+    }
+}

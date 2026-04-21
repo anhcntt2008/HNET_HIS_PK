@@ -1,0 +1,46 @@
+<Configuration>
+  <SettingsComponent>
+    <string />
+    <integer />
+    <boolean>
+      <setting name="SolutionAnalysisEnabled">False</setting>
+    </boolean>
+  </SettingsComponent>
+  <RecentFiles>
+    <RecentFiles>
+      <File id="E92F8F5C-3288-49AA-A3DF-2E17DE999E23/d:Forms/f:frm_ChangePwd.vb" caret="12761" fromTop="19" />
+      <File id="E92F8F5C-3288-49AA-A3DF-2E17DE999E23/d:Classes/f:clsUser.vb" caret="26161" fromTop="16" />
+      <File id="E92F8F5C-3288-49AA-A3DF-2E17DE999E23/d:Forms/f:frmLogin.vb" caret="10288" fromTop="0" />
+      <File id="962DDBA4-DED7-4E97-A0DB-D4483187324F/f:App.config" caret="740" fromTop="18" />
+      <File id="962DDBA4-DED7-4E97-A0DB-D4483187324F/d:Generated/f:AllStructs.cs" caret="0" fromTop="0" />
+      <File id="962DDBA4-DED7-4E97-A0DB-D4483187324F/d:Generated/f:SysAdministratorController.cs" caret="783" fromTop="24" />
+      <File id="962DDBA4-DED7-4E97-A0DB-D4483187324F/d:Generated/f:TTiensuController.cs" caret="652" fromTop="3" />
+      <File id="962DDBA4-DED7-4E97-A0DB-D4483187324F/d:Generated/f:SysDelegateUserController.cs" caret="0" fromTop="0" />
+      <File id="A13F4303-7652-44B8-96A2-4819F91469E2/f:frm_MainForm.cs" caret="444" fromTop="0" />
+    </RecentFiles>
+    <RecentEdits>
+      <File id="E92F8F5C-3288-49AA-A3DF-2E17DE999E23/d:Classes/f:clsUser.vb" caret="31538" fromTop="14" />
+      <File id="E92F8F5C-3288-49AA-A3DF-2E17DE999E23/d:Classes/f:clsUser.vb" caret="38089" fromTop="12" />
+      <File id="E92F8F5C-3288-49AA-A3DF-2E17DE999E23/d:Classes/f:clsUser.vb" caret="36893" fromTop="15" />
+      <File id="E92F8F5C-3288-49AA-A3DF-2E17DE999E23/d:Classes/f:clsUser.vb" caret="20529" fromTop="9" />
+      <File id="E92F8F5C-3288-49AA-A3DF-2E17DE999E23/d:Forms/f:frmLogin.vb" caret="14573" fromTop="20" />
+      <File id="E92F8F5C-3288-49AA-A3DF-2E17DE999E23/d:Forms/f:frmLogin.vb" caret="14849" fromTop="0" />
+      <File id="962DDBA4-DED7-4E97-A0DB-D4483187324F/f:App.config" caret="398" fromTop="9" />
+      <File id="962DDBA4-DED7-4E97-A0DB-D4483187324F/f:App.config" caret="740" fromTop="14" />
+      <File id="962DDBA4-DED7-4E97-A0DB-D4483187324F/f:App.config" caret="4395" fromTop="18" />
+      <File id="962DDBA4-DED7-4E97-A0DB-D4483187324F/d:Generated/f:AllStructs.cs" caret="0" fromTop="0" />
+      <File id="A13F4303-7652-44B8-96A2-4819F91469E2/f:frm_MainForm.cs" caret="275" fromTop="10" />
+    </RecentEdits>
+  </RecentFiles>
+  <NAntValidationSettings>
+    <NAntPath value="" />
+  </NAntValidationSettings>
+  <UnitTestRunner>
+    <Providers />
+  </UnitTestRunner>
+  <UnitTestRunnerNUnit>
+    <NUnitInstallDir IsNull="False">
+    </NUnitInstallDir>
+    <UseAddins>Never</UseAddins>
+  </UnitTestRunnerNUnit>
+</Configuration>

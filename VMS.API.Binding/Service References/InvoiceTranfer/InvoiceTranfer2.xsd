@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xs:schema xmlns:tns="http://tempuri.org/" elementFormDefault="qualified" targetNamespace="http://tempuri.org/" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+  <xs:import schemaLocation="http://localhost:8008/InvoiceTranfer.svc?xsd=xsd2" namespace="http://schemas.datacontract.org/2004/07/VMS.Viettel.Invoice" />
+  <xs:element name="CreateInvoice">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q1="http://schemas.datacontract.org/2004/07/VMS.Viettel.Invoice" minOccurs="0" name="objInvoiceInfo" nillable="true" type="q1:InvoiceInfo" />
+        <xs:element xmlns:q2="http://schemas.datacontract.org/2004/07/VMS.Viettel.Invoice" minOccurs="0" name="objBuyer" nillable="true" type="q2:BuyerInfo" />
+        <xs:element xmlns:q3="http://schemas.datacontract.org/2004/07/VMS.Viettel.Invoice" minOccurs="0" name="objSeller" nillable="true" type="q3:SellerInfo" />
+        <xs:element xmlns:q4="http://schemas.datacontract.org/2004/07/VMS.Viettel.Invoice" minOccurs="0" name="lstItem" nillable="true" type="q4:ArrayOfItemInfo" />
+        <xs:element xmlns:q5="http://schemas.datacontract.org/2004/07/VMS.Viettel.Invoice" minOccurs="0" name="objSummary" nillable="true" type="q5:SummarizeInfo" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="CreateInvoiceResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="CreateInvoiceResult" type="xs:boolean" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+</xs:schema>

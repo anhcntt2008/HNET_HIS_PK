@@ -1,0 +1,12 @@
+D:\Personal\SEAM.HIS\Running\VMS.HIS.Share.dll.config
+D:\Personal\SEAM.HIS\Running\VMS.HIS.Share.dll
+D:\Personal\SEAM.HIS\Running\VMS.HIS.Share.pdb
+D:\Personal\SEAM.HIS\HISLink\VMS.HIS.Share\obj\Debug\VMS.HIS.Share.Properties.Resources.resources
+D:\Personal\SEAM.HIS\HISLink\VMS.HIS.Share\obj\Debug\VMS.HIS.Share.csproj.GenerateResource.Cache
+D:\Personal\SEAM.HIS\HISLink\VMS.HIS.Share\obj\Debug\VMS.HIS.Share.dll
+D:\Personal\SEAM.HIS\HISLink\VMS.HIS.Share\obj\Debug\VMS.HIS.Share.pdb
+D:\Personal\SEAM.HIS\HISLink\VMS.HIS.Share\obj\Debug\VMS.HIS.Share.frm_VnptSms.resources
+D:\Personal\SEAM.HIS\HISLink\VMS.HIS.Share\obj\Debug\VMS.HIS.Share.dll.licenses
+D:\Personal\SEAM.HIS\HISLink\VMS.HIS.Share\obj\Debug\VMS.HIS.Share.csproj.AssemblyReference.cache
+D:\Personal\SEAM.HIS\HISLink\VMS.HIS.Share\obj\Debug\VMS.HIS.Share.csproj.CoreCompileInputs.cache
+D:\Personal\SEAM.HIS\HISLink\VMS.HIS.Share\obj\Debug\VMS.HIS.Share.csproj.CopyComplete

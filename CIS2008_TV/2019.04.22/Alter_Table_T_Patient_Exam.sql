@@ -1,0 +1,1 @@
+ALTER TABLE T_Patient_Exam ADD ma_loai_kcb NVARCHAR(2) 

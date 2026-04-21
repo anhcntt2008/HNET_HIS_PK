@@ -1,0 +1,1 @@
+﻿<%@ ServiceHost Language="C#" Debug="true" Service="VMS.Viettel.Invoice.InvoiceTranfer" CodeBehind="InvoiceTranfer.svc.cs" %>

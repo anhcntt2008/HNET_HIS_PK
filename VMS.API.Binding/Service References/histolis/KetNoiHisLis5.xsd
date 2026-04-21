@@ -1,0 +1,207 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xs:schema xmlns:tns="http://schemas.datacontract.org/2004/07/SubSonic" elementFormDefault="qualified" targetNamespace="http://schemas.datacontract.org/2004/07/SubSonic" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+  <xs:import schemaLocation="http://desktop-j81v689:8027/KetNoiHisLis.svc?xsd=xsd5" namespace="http://schemas.microsoft.com/2003/10/Serialization/Arrays" />
+  <xs:import schemaLocation="http://desktop-j81v689:8027/KetNoiHisLis.svc?xsd=xsd4" namespace="http://schemas.datacontract.org/2004/07/System.Data" />
+  <xs:complexType name="ActiveRecordOfLPatientInforvIAwVGm">
+    <xs:annotation>
+      <xs:appinfo>
+        <GenericType Name="ActiveRecordOf{0}{#}" Namespace="http://schemas.datacontract.org/2004/07/SubSonic" xmlns="http://schemas.microsoft.com/2003/10/Serialization/">
+          <GenericParameter Name="LPatientInfo" Namespace="http://schemas.datacontract.org/2004/07/VMS.LIS.Model" />
+        </GenericType>
+      </xs:appinfo>
+    </xs:annotation>
+    <xs:complexContent mixed="false">
+      <xs:extension base="tns:ReadOnlyRecordOfLPatientInforvIAwVGm">
+        <xs:sequence />
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="ActiveRecordOfLPatientInforvIAwVGm" nillable="true" type="tns:ActiveRecordOfLPatientInforvIAwVGm" />
+  <xs:complexType name="ReadOnlyRecordOfLPatientInforvIAwVGm">
+    <xs:annotation>
+      <xs:appinfo>
+        <GenericType Name="ReadOnlyRecordOf{0}{#}" Namespace="http://schemas.datacontract.org/2004/07/SubSonic" xmlns="http://schemas.microsoft.com/2003/10/Serialization/">
+          <GenericParameter Name="LPatientInfo" Namespace="http://schemas.datacontract.org/2004/07/VMS.LIS.Model" />
+        </GenericType>
+      </xs:appinfo>
+    </xs:annotation>
+    <xs:complexContent mixed="false">
+      <xs:extension base="tns:RecordBaseOfLPatientInforvIAwVGm">
+        <xs:sequence />
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="ReadOnlyRecordOfLPatientInforvIAwVGm" nillable="true" type="tns:ReadOnlyRecordOfLPatientInforvIAwVGm" />
+  <xs:complexType name="RecordBaseOfLPatientInforvIAwVGm">
+    <xs:annotation>
+      <xs:appinfo>
+        <GenericType Name="RecordBaseOf{0}{#}" Namespace="http://schemas.datacontract.org/2004/07/SubSonic" xmlns="http://schemas.microsoft.com/2003/10/Serialization/">
+          <GenericParameter Name="LPatientInfo" Namespace="http://schemas.datacontract.org/2004/07/VMS.LIS.Model" />
+        </GenericType>
+      </xs:appinfo>
+    </xs:annotation>
+    <xs:sequence>
+      <xs:element name="_dirtyColumns" nillable="true" type="tns:ArrayOfTableSchema.TableColumn" />
+      <xs:element name="_isLoaded" type="xs:boolean" />
+      <xs:element name="_isNew" type="xs:boolean" />
+      <xs:element name="_providerName" nillable="true" type="xs:string" />
+      <xs:element name="_validateWhenSaving" type="xs:boolean" />
+      <xs:element name="columnSettings" nillable="true" type="tns:ArrayOfTableSchema.TableColumnSetting" />
+      <xs:element xmlns:q1="http://schemas.microsoft.com/2003/10/Serialization/Arrays" name="errorList" nillable="true" type="q1:ArrayOfstring" />
+      <xs:element name="invalidTypeExceptionMessage" nillable="true" type="xs:string" />
+      <xs:element name="lengthExceptionMessage" nillable="true" type="xs:string" />
+      <xs:element name="nullExceptionMessage" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="RecordBaseOfLPatientInforvIAwVGm" nillable="true" type="tns:RecordBaseOfLPatientInforvIAwVGm" />
+  <xs:complexType name="ArrayOfTableSchema.TableColumn">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="TableSchema.TableColumn" nillable="true" type="tns:TableSchema.TableColumn" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfTableSchema.TableColumn" nillable="true" type="tns:ArrayOfTableSchema.TableColumn" />
+  <xs:complexType name="TableSchema.TableColumn">
+    <xs:sequence>
+      <xs:element name="_altered" type="xs:boolean" />
+      <xs:element name="_auditMessage" nillable="true" type="xs:string" />
+      <xs:element name="_deleted" type="xs:boolean" />
+      <xs:element name="argumentName" nillable="true" type="xs:string" />
+      <xs:element name="autoIncrement" type="xs:boolean" />
+      <xs:element name="columnName" nillable="true" type="xs:string" />
+      <xs:element xmlns:q2="http://schemas.datacontract.org/2004/07/System.Data" name="dbType" type="q2:DbType" />
+      <xs:element name="defaultSetting" nillable="true" type="xs:string" />
+      <xs:element name="displayName" nillable="true" type="xs:string" />
+      <xs:element name="extendedProperties" nillable="true" type="tns:ArrayOfTableSchema.ExtendedProperty" />
+      <xs:element name="foreignKeyTableName" nillable="true" type="xs:string" />
+      <xs:element name="isForeignKey" type="xs:boolean" />
+      <xs:element name="isNullable" type="xs:boolean" />
+      <xs:element name="isPrimaryKey" type="xs:boolean" />
+      <xs:element name="isReadOnly" type="xs:boolean" />
+      <xs:element name="maxLength" type="xs:int" />
+      <xs:element name="numberPrecision" type="xs:int" />
+      <xs:element name="numberScale" type="xs:int" />
+      <xs:element name="parameterName" nillable="true" type="xs:string" />
+      <xs:element name="propertyName" nillable="true" type="xs:string" />
+      <xs:element name="schemaName" nillable="true" type="xs:string" />
+      <xs:element name="table" nillable="true" type="tns:TableSchema.Table" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="TableSchema.TableColumn" nillable="true" type="tns:TableSchema.TableColumn" />
+  <xs:complexType name="ArrayOfTableSchema.ExtendedProperty">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="TableSchema.ExtendedProperty" nillable="true" type="tns:TableSchema.ExtendedProperty" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfTableSchema.ExtendedProperty" nillable="true" type="tns:ArrayOfTableSchema.ExtendedProperty" />
+  <xs:complexType name="TableSchema.ExtendedProperty">
+    <xs:sequence>
+      <xs:element name="propertyName" nillable="true" type="xs:string" />
+      <xs:element name="propertyValue" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="TableSchema.ExtendedProperty" nillable="true" type="tns:TableSchema.ExtendedProperty" />
+  <xs:complexType name="TableSchema.Table">
+    <xs:complexContent mixed="false">
+      <xs:extension base="tns:TableSchema.AbstractTableSchema">
+        <xs:sequence>
+          <xs:element name="_foreignKeys" nillable="true" type="tns:ArrayOfTableSchema.ForeignKeyTable" />
+          <xs:element name="_hasManyToMany" type="xs:boolean" />
+          <xs:element name="_primaryKeys" nillable="true" type="tns:ArrayOfTableSchema.PrimaryKeyTable" />
+          <xs:element name="columns" nillable="true" type="tns:ArrayOfTableSchema.TableColumn" />
+          <xs:element name="manyToManys" nillable="true" type="tns:ArrayOfTableSchema.ManyToManyRelationship" />
+          <xs:element name="primaryKey" nillable="true" type="tns:TableSchema.TableColumn" />
+          <xs:element name="primaryKeys" nillable="true" type="tns:ArrayOfTableSchema.TableColumn" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="TableSchema.Table" nillable="true" type="tns:TableSchema.Table" />
+  <xs:complexType name="TableSchema.AbstractTableSchema">
+    <xs:sequence>
+      <xs:element name="_tableName" nillable="true" type="xs:string" />
+      <xs:element name="className" nillable="true" type="xs:string" />
+      <xs:element name="classNamePlural" nillable="true" type="xs:string" />
+      <xs:element name="displayName" nillable="true" type="xs:string" />
+      <xs:element name="extendedProperties" nillable="true" type="tns:ArrayOfTableSchema.ExtendedProperty" />
+      <xs:element name="propertyName" nillable="true" type="xs:string" />
+      <xs:element name="schemaName" nillable="true" type="xs:string" />
+      <xs:element name="tableType" type="tns:TableType" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="TableSchema.AbstractTableSchema" nillable="true" type="tns:TableSchema.AbstractTableSchema" />
+  <xs:simpleType name="TableType">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="Table" />
+      <xs:enumeration value="View" />
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:element name="TableType" nillable="true" type="tns:TableType" />
+  <xs:complexType name="ArrayOfTableSchema.ForeignKeyTable">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="TableSchema.ForeignKeyTable" nillable="true" type="tns:TableSchema.ForeignKeyTable" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfTableSchema.ForeignKeyTable" nillable="true" type="tns:ArrayOfTableSchema.ForeignKeyTable" />
+  <xs:complexType name="TableSchema.ForeignKeyTable">
+    <xs:complexContent mixed="false">
+      <xs:extension base="tns:TableSchema.AbstractTableSchema">
+        <xs:sequence>
+          <xs:element name="_columnName" nillable="true" type="xs:string" />
+          <xs:element name="_foreignColumnName" nillable="true" type="xs:string" />
+          <xs:element name="_primaryColumnName" nillable="true" type="xs:string" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="TableSchema.ForeignKeyTable" nillable="true" type="tns:TableSchema.ForeignKeyTable" />
+  <xs:complexType name="ArrayOfTableSchema.PrimaryKeyTable">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="TableSchema.PrimaryKeyTable" nillable="true" type="tns:TableSchema.PrimaryKeyTable" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfTableSchema.PrimaryKeyTable" nillable="true" type="tns:ArrayOfTableSchema.PrimaryKeyTable" />
+  <xs:complexType name="TableSchema.PrimaryKeyTable">
+    <xs:complexContent mixed="false">
+      <xs:extension base="tns:TableSchema.AbstractTableSchema">
+        <xs:sequence>
+          <xs:element name="_columnName" nillable="true" type="xs:string" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="TableSchema.PrimaryKeyTable" nillable="true" type="tns:TableSchema.PrimaryKeyTable" />
+  <xs:complexType name="ArrayOfTableSchema.ManyToManyRelationship">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="TableSchema.ManyToManyRelationship" nillable="true" type="tns:TableSchema.ManyToManyRelationship" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfTableSchema.ManyToManyRelationship" nillable="true" type="tns:ArrayOfTableSchema.ManyToManyRelationship" />
+  <xs:complexType name="TableSchema.ManyToManyRelationship">
+    <xs:complexContent mixed="false">
+      <xs:extension base="tns:TableSchema.AbstractTableSchema">
+        <xs:sequence>
+          <xs:element name="foreignPrimaryKey" nillable="true" type="xs:string" />
+          <xs:element name="foreignTableName" nillable="true" type="xs:string" />
+          <xs:element name="mapTableForeignTableKeyColumn" nillable="true" type="xs:string" />
+          <xs:element name="mapTableLocalTableKeyColumn" nillable="true" type="xs:string" />
+          <xs:element name="mapTableName" nillable="true" type="xs:string" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="TableSchema.ManyToManyRelationship" nillable="true" type="tns:TableSchema.ManyToManyRelationship" />
+  <xs:complexType name="ArrayOfTableSchema.TableColumnSetting">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="TableSchema.TableColumnSetting" nillable="true" type="tns:TableSchema.TableColumnSetting" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfTableSchema.TableColumnSetting" nillable="true" type="tns:ArrayOfTableSchema.TableColumnSetting" />
+  <xs:complexType name="TableSchema.TableColumnSetting">
+    <xs:sequence>
+      <xs:element name="_columnName" nillable="true" type="xs:string" />
+      <xs:element name="_currentValue" nillable="true" type="xs:anyType" />
+      <xs:element name="_isDirty" type="xs:boolean" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="TableSchema.TableColumnSetting" nillable="true" type="tns:TableSchema.TableColumnSetting" />
+</xs:schema>

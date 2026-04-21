@@ -1,0 +1,12 @@
+D:\Personal\SEAM.HIS\HISLink\VMS.HandyTools\obj\Debug\VMS.HandyTools.Forms.frmListSorting.resources
+D:\Personal\SEAM.HIS\HISLink\VMS.HandyTools\obj\Debug\VMS.HandyTools.Forms.frmTest.resources
+D:\Personal\SEAM.HIS\HISLink\VMS.HandyTools\obj\Debug\VMS.HandyTools.csproj.GenerateResource.Cache
+D:\Personal\SEAM.HIS\Running\VMS.HandyTools.dll
+D:\Personal\SEAM.HIS\Running\VMS.HandyTools.pdb
+D:\Personal\SEAM.HIS\HISLink\VMS.HandyTools\obj\Debug\VMS.HandyTools.Properties.Resources.resources
+D:\Personal\SEAM.HIS\HISLink\VMS.HandyTools\obj\Debug\VMS.HandyTools.dll.licenses
+D:\Personal\SEAM.HIS\HISLink\VMS.HandyTools\obj\Debug\VMS.HandyTools.dll
+D:\Personal\SEAM.HIS\HISLink\VMS.HandyTools\obj\Debug\VMS.HandyTools.pdb
+D:\Personal\SEAM.HIS\HISLink\VMS.HandyTools\obj\Debug\VMS.HandyTools.csproj.AssemblyReference.cache
+D:\Personal\SEAM.HIS\HISLink\VMS.HandyTools\obj\Debug\VMS.HandyTools.csproj.CoreCompileInputs.cache
+D:\Personal\SEAM.HIS\HISLink\VMS.HandyTools\obj\Debug\VMS.HandyTools.csproj.CopyComplete

@@ -1,0 +1,177 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xs:schema xmlns:tns="http://schemas.datacontract.org/2004/07/VMS.Viettel.Pharmacy.Model" elementFormDefault="qualified" targetNamespace="http://schemas.datacontract.org/2004/07/VMS.Viettel.Pharmacy.Model" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+  <xs:import schemaLocation="http://localhost:8077/Pharmacy.svc?xsd=xsd1" namespace="http://schemas.microsoft.com/2003/10/Serialization/" />
+  <xs:complexType name="don_thuoc">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="ObjThongTinBenh" nillable="true" type="tns:thong_tin_benh" />
+      <xs:element minOccurs="0" name="ObjThongTinBenhNhan" nillable="true" type="tns:thong_tin_benh_nhan" />
+      <xs:element minOccurs="0" name="ObjThongTinDonThuoc" nillable="true" type="tns:ArrayOfthong_tin_don_thuoc" />
+      <xs:element minOccurs="0" name="ObjthongTinDonVi" nillable="true" type="tns:thong_tin_don_vi" />
+      <xs:element minOccurs="0" name="ma_don_thuoc_co_so_kcb" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="ma_don_thuoc_quoc_gia" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="mess" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="ngay_ke_don" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="don_thuoc" nillable="true" type="tns:don_thuoc" />
+  <xs:complexType name="thong_tin_benh">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="ma_benh" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="ten_benh" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="thong_tin_benh" nillable="true" type="tns:thong_tin_benh" />
+  <xs:complexType name="thong_tin_benh_nhan">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="can_nang" type="xs:decimal" />
+      <xs:element minOccurs="0" name="chieu_cao" type="xs:int" />
+      <xs:element minOccurs="0" name="dia_chi" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="gioi_tinh" type="xs:int" />
+      <xs:element minOccurs="0" name="ho_ten" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="ma_benh_nhan" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="tuoi_benh_nhan" type="xs:int" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="thong_tin_benh_nhan" nillable="true" type="tns:thong_tin_benh_nhan" />
+  <xs:complexType name="ArrayOfthong_tin_don_thuoc">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="thong_tin_don_thuoc" nillable="true" type="tns:thong_tin_don_thuoc" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfthong_tin_don_thuoc" nillable="true" type="tns:ArrayOfthong_tin_don_thuoc" />
+  <xs:complexType name="thong_tin_don_thuoc">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="don_vi_tinh" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="duong_dung" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="ham_luong" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="lieu_dung" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="ma_thuoc" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="so_dang_ky" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="so_luong" type="xs:decimal" />
+      <xs:element minOccurs="0" name="ten_thuoc" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="thong_tin_don_thuoc" nillable="true" type="tns:thong_tin_don_thuoc" />
+  <xs:complexType name="thong_tin_don_vi">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="ma_co_so_kcb" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="ten_co_so_kcb" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="thong_tin_don_vi" nillable="true" type="tns:thong_tin_don_vi" />
+  <xs:complexType name="hoa_don">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="ObjhHoaDonChiTiet" nillable="true" type="tns:ArrayOfhoa_don_chi_tiet" />
+      <xs:element minOccurs="0" name="ho_ten_khach_hang" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="ho_ten_nguoi_ban" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="ma_co_so" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="ma_don_thuoc_quoc_gia" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="ma_hoa_don" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="ma_hoa_don_quocgia" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="mess" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="ngay_ban" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="hoa_don" nillable="true" type="tns:hoa_don" />
+  <xs:complexType name="ArrayOfhoa_don_chi_tiet">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="hoa_don_chi_tiet" nillable="true" type="tns:hoa_don_chi_tiet" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfhoa_don_chi_tiet" nillable="true" type="tns:ArrayOfhoa_don_chi_tiet" />
+  <xs:complexType name="hoa_don_chi_tiet">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="don_gia" type="xs:decimal" />
+      <xs:element minOccurs="0" name="don_vi_tinh" type="xs:int" />
+      <xs:element minOccurs="0" name="ham_luong" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="han_dung" type="xs:decimal" />
+      <xs:element minOccurs="0" name="ma_thuoc" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="ngay_san_xuat" type="xs:int" />
+      <xs:element minOccurs="0" name="so_lo" type="xs:int" />
+      <xs:element minOccurs="0" name="so_luong" type="xs:decimal" />
+      <xs:element minOccurs="0" name="ten_thuoc" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="thanh_tien" type="xs:decimal" />
+      <xs:element minOccurs="0" name="ty_le_quy_doi" type="xs:decimal" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="hoa_don_chi_tiet" nillable="true" type="tns:hoa_don_chi_tiet" />
+  <xs:complexType name="phieu_nhap">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="chi_tiet" nillable="true" type="tns:ArrayOfchi_tiet" />
+      <xs:element minOccurs="0" name="ghi_chu" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="loai_phieu_nhap" type="xs:int" />
+      <xs:element minOccurs="0" name="ma_co_so" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="ma_phieu" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="mess" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="ngay_nhap" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="ten_co_so_cung_cap" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="phieu_nhap" nillable="true" type="tns:phieu_nhap" />
+  <xs:complexType name="ArrayOfchi_tiet">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="chi_tiet" nillable="true" type="tns:chi_tiet" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfchi_tiet" nillable="true" type="tns:ArrayOfchi_tiet" />
+  <xs:complexType name="chi_tiet">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="don_gia" type="xs:decimal" />
+      <xs:element minOccurs="0" name="don_vi_tinh" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="han_dung" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="ma_thuoc" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="ngay_san_xuat" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="so_dklh" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="so_lo" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="so_luong" type="xs:decimal" />
+      <xs:element minOccurs="0" name="ten_thuoc" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="chi_tiet" nillable="true" type="tns:chi_tiet" />
+  <xs:simpleType name="RequestMethod">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="GET">
+        <xs:annotation>
+          <xs:appinfo>
+            <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">1</EnumerationValue>
+          </xs:appinfo>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="POST">
+        <xs:annotation>
+          <xs:appinfo>
+            <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">2</EnumerationValue>
+          </xs:appinfo>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="PUT">
+        <xs:annotation>
+          <xs:appinfo>
+            <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">3</EnumerationValue>
+          </xs:appinfo>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="DELETE">
+        <xs:annotation>
+          <xs:appinfo>
+            <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">4</EnumerationValue>
+          </xs:appinfo>
+        </xs:annotation>
+      </xs:enumeration>
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:element name="RequestMethod" nillable="true" type="tns:RequestMethod" />
+  <xs:complexType name="phieu_xuat">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="ObjChiTiet" nillable="true" type="tns:ArrayOfchi_tiet" />
+      <xs:element minOccurs="0" name="ghi_chu" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="loai_phieu_xuat" type="xs:int" />
+      <xs:element minOccurs="0" name="ma_co_50" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="ma_phieu" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="mess" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="ngay_xuat" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="ten_co_so_nhan" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="phieu_xuat" nillable="true" type="tns:phieu_xuat" />
+</xs:schema>

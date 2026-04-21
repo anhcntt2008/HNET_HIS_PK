@@ -1,0 +1,1 @@
+alter table dmuc_chidan_kedonthuoc add lieudung  nvarchar(1024)

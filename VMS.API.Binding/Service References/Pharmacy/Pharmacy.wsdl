@@ -1,0 +1,267 @@
+<?xml version="1.0" encoding="utf-8"?>
+<wsdl:definitions xmlns:wsap="http://schemas.xmlsoap.org/ws/2004/08/addressing/policy" xmlns:wsa10="http://www.w3.org/2005/08/addressing" xmlns:tns="http://tempuri.org/" xmlns:msc="http://schemas.microsoft.com/ws/2005/12/wsdl/contract" xmlns:soapenc="http://schemas.xmlsoap.org/soap/encoding/" xmlns:wsx="http://schemas.xmlsoap.org/ws/2004/09/mex" xmlns:wsp="http://schemas.xmlsoap.org/ws/2004/09/policy" xmlns:wsam="http://www.w3.org/2007/05/addressing/metadata" xmlns:wsa="http://schemas.xmlsoap.org/ws/2004/08/addressing" xmlns:wsaw="http://www.w3.org/2006/05/addressing/wsdl" xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/" xmlns:soap12="http://schemas.xmlsoap.org/wsdl/soap12/" xmlns:wsu="http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-wssecurity-utility-1.0.xsd" xmlns:xsd="http://www.w3.org/2001/XMLSchema" name="Pharmacy" targetNamespace="http://tempuri.org/" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">
+  <wsdl:types>
+    <xsd:schema targetNamespace="http://tempuri.org/Imports">
+      <xsd:import schemaLocation="http://localhost:8077/Pharmacy.svc?xsd=xsd0" namespace="http://tempuri.org/" />
+      <xsd:import schemaLocation="http://localhost:8077/Pharmacy.svc?xsd=xsd1" namespace="http://schemas.microsoft.com/2003/10/Serialization/" />
+      <xsd:import schemaLocation="http://localhost:8077/Pharmacy.svc?xsd=xsd2" namespace="http://schemas.datacontract.org/2004/07/VMS.Viettel.Pharmacy.Model" />
+    </xsd:schema>
+  </wsdl:types>
+  <wsdl:message name="IPharmacy_GetToken_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetToken" />
+  </wsdl:message>
+  <wsdl:message name="IPharmacy_GetToken_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetTokenResponse" />
+  </wsdl:message>
+  <wsdl:message name="IPharmacy_lienthong_themmoidonthuoc_InputMessage">
+    <wsdl:part name="parameters" element="tns:lienthong_themmoidonthuoc" />
+  </wsdl:message>
+  <wsdl:message name="IPharmacy_lienthong_themmoidonthuoc_OutputMessage">
+    <wsdl:part name="parameters" element="tns:lienthong_themmoidonthuocResponse" />
+  </wsdl:message>
+  <wsdl:message name="IPharmacy_lienthong_capnhatdonthuoc_InputMessage">
+    <wsdl:part name="parameters" element="tns:lienthong_capnhatdonthuoc" />
+  </wsdl:message>
+  <wsdl:message name="IPharmacy_lienthong_capnhatdonthuoc_OutputMessage">
+    <wsdl:part name="parameters" element="tns:lienthong_capnhatdonthuocResponse" />
+  </wsdl:message>
+  <wsdl:message name="IPharmacy_lienthong_xoadonthuoc_InputMessage">
+    <wsdl:part name="parameters" element="tns:lienthong_xoadonthuoc" />
+  </wsdl:message>
+  <wsdl:message name="IPharmacy_lienthong_xoadonthuoc_OutputMessage">
+    <wsdl:part name="parameters" element="tns:lienthong_xoadonthuocResponse" />
+  </wsdl:message>
+  <wsdl:message name="IPharmacy_lienthong_themmoihoadon_InputMessage">
+    <wsdl:part name="parameters" element="tns:lienthong_themmoihoadon" />
+  </wsdl:message>
+  <wsdl:message name="IPharmacy_lienthong_themmoihoadon_OutputMessage">
+    <wsdl:part name="parameters" element="tns:lienthong_themmoihoadonResponse" />
+  </wsdl:message>
+  <wsdl:message name="IPharmacy_lienthong_capnhathoadon_InputMessage">
+    <wsdl:part name="parameters" element="tns:lienthong_capnhathoadon" />
+  </wsdl:message>
+  <wsdl:message name="IPharmacy_lienthong_capnhathoadon_OutputMessage">
+    <wsdl:part name="parameters" element="tns:lienthong_capnhathoadonResponse" />
+  </wsdl:message>
+  <wsdl:message name="IPharmacy_lienthong_xoahoadon_InputMessage">
+    <wsdl:part name="parameters" element="tns:lienthong_xoahoadon" />
+  </wsdl:message>
+  <wsdl:message name="IPharmacy_lienthong_xoahoadon_OutputMessage">
+    <wsdl:part name="parameters" element="tns:lienthong_xoahoadonResponse" />
+  </wsdl:message>
+  <wsdl:message name="IPharmacy_lienthong_themmoiphieunhap_InputMessage">
+    <wsdl:part name="parameters" element="tns:lienthong_themmoiphieunhap" />
+  </wsdl:message>
+  <wsdl:message name="IPharmacy_lienthong_themmoiphieunhap_OutputMessage">
+    <wsdl:part name="parameters" element="tns:lienthong_themmoiphieunhapResponse" />
+  </wsdl:message>
+  <wsdl:message name="IPharmacy_lienthong_capnhatphieunhap_InputMessage">
+    <wsdl:part name="parameters" element="tns:lienthong_capnhatphieunhap" />
+  </wsdl:message>
+  <wsdl:message name="IPharmacy_lienthong_capnhatphieunhap_OutputMessage">
+    <wsdl:part name="parameters" element="tns:lienthong_capnhatphieunhapResponse" />
+  </wsdl:message>
+  <wsdl:message name="IPharmacy_lienthong_xoaphieunhap_InputMessage">
+    <wsdl:part name="parameters" element="tns:lienthong_xoaphieunhap" />
+  </wsdl:message>
+  <wsdl:message name="IPharmacy_lienthong_xoaphieunhap_OutputMessage">
+    <wsdl:part name="parameters" element="tns:lienthong_xoaphieunhapResponse" />
+  </wsdl:message>
+  <wsdl:message name="IPharmacy_lienthong_themmoiphieuxuat_InputMessage">
+    <wsdl:part name="parameters" element="tns:lienthong_themmoiphieuxuat" />
+  </wsdl:message>
+  <wsdl:message name="IPharmacy_lienthong_themmoiphieuxuat_OutputMessage">
+    <wsdl:part name="parameters" element="tns:lienthong_themmoiphieuxuatResponse" />
+  </wsdl:message>
+  <wsdl:message name="IPharmacy_lienthong_capnhatphieuxuat_InputMessage">
+    <wsdl:part name="parameters" element="tns:lienthong_capnhatphieuxuat" />
+  </wsdl:message>
+  <wsdl:message name="IPharmacy_lienthong_capnhatphieuxuat_OutputMessage">
+    <wsdl:part name="parameters" element="tns:lienthong_capnhatphieuxuatResponse" />
+  </wsdl:message>
+  <wsdl:message name="IPharmacy_lienthong_xoaphieuxuat_InputMessage">
+    <wsdl:part name="parameters" element="tns:lienthong_xoaphieuxuat" />
+  </wsdl:message>
+  <wsdl:message name="IPharmacy_lienthong_xoaphieuxuat_OutputMessage">
+    <wsdl:part name="parameters" element="tns:lienthong_xoaphieuxuatResponse" />
+  </wsdl:message>
+  <wsdl:portType name="IPharmacy">
+    <wsdl:operation name="GetToken">
+      <wsdl:input wsaw:Action="http://tempuri.org/IPharmacy/GetToken" message="tns:IPharmacy_GetToken_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IPharmacy/GetTokenResponse" message="tns:IPharmacy_GetToken_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="lienthong_themmoidonthuoc">
+      <wsdl:input wsaw:Action="http://tempuri.org/IPharmacy/lienthong_themmoidonthuoc" message="tns:IPharmacy_lienthong_themmoidonthuoc_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IPharmacy/lienthong_themmoidonthuocResponse" message="tns:IPharmacy_lienthong_themmoidonthuoc_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="lienthong_capnhatdonthuoc">
+      <wsdl:input wsaw:Action="http://tempuri.org/IPharmacy/lienthong_capnhatdonthuoc" message="tns:IPharmacy_lienthong_capnhatdonthuoc_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IPharmacy/lienthong_capnhatdonthuocResponse" message="tns:IPharmacy_lienthong_capnhatdonthuoc_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="lienthong_xoadonthuoc">
+      <wsdl:input wsaw:Action="http://tempuri.org/IPharmacy/lienthong_xoadonthuoc" message="tns:IPharmacy_lienthong_xoadonthuoc_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IPharmacy/lienthong_xoadonthuocResponse" message="tns:IPharmacy_lienthong_xoadonthuoc_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="lienthong_themmoihoadon">
+      <wsdl:input wsaw:Action="http://tempuri.org/IPharmacy/lienthong_themmoihoadon" message="tns:IPharmacy_lienthong_themmoihoadon_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IPharmacy/lienthong_themmoihoadonResponse" message="tns:IPharmacy_lienthong_themmoihoadon_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="lienthong_capnhathoadon">
+      <wsdl:input wsaw:Action="http://tempuri.org/IPharmacy/lienthong_capnhathoadon" message="tns:IPharmacy_lienthong_capnhathoadon_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IPharmacy/lienthong_capnhathoadonResponse" message="tns:IPharmacy_lienthong_capnhathoadon_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="lienthong_xoahoadon">
+      <wsdl:input wsaw:Action="http://tempuri.org/IPharmacy/lienthong_xoahoadon" message="tns:IPharmacy_lienthong_xoahoadon_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IPharmacy/lienthong_xoahoadonResponse" message="tns:IPharmacy_lienthong_xoahoadon_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="lienthong_themmoiphieunhap">
+      <wsdl:input wsaw:Action="http://tempuri.org/IPharmacy/lienthong_themmoiphieunhap" message="tns:IPharmacy_lienthong_themmoiphieunhap_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IPharmacy/lienthong_themmoiphieunhapResponse" message="tns:IPharmacy_lienthong_themmoiphieunhap_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="lienthong_capnhatphieunhap">
+      <wsdl:input wsaw:Action="http://tempuri.org/IPharmacy/lienthong_capnhatphieunhap" message="tns:IPharmacy_lienthong_capnhatphieunhap_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IPharmacy/lienthong_capnhatphieunhapResponse" message="tns:IPharmacy_lienthong_capnhatphieunhap_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="lienthong_xoaphieunhap">
+      <wsdl:input wsaw:Action="http://tempuri.org/IPharmacy/lienthong_xoaphieunhap" message="tns:IPharmacy_lienthong_xoaphieunhap_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IPharmacy/lienthong_xoaphieunhapResponse" message="tns:IPharmacy_lienthong_xoaphieunhap_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="lienthong_themmoiphieuxuat">
+      <wsdl:input wsaw:Action="http://tempuri.org/IPharmacy/lienthong_themmoiphieuxuat" message="tns:IPharmacy_lienthong_themmoiphieuxuat_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IPharmacy/lienthong_themmoiphieuxuatResponse" message="tns:IPharmacy_lienthong_themmoiphieuxuat_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="lienthong_capnhatphieuxuat">
+      <wsdl:input wsaw:Action="http://tempuri.org/IPharmacy/lienthong_capnhatphieuxuat" message="tns:IPharmacy_lienthong_capnhatphieuxuat_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IPharmacy/lienthong_capnhatphieuxuatResponse" message="tns:IPharmacy_lienthong_capnhatphieuxuat_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="lienthong_xoaphieuxuat">
+      <wsdl:input wsaw:Action="http://tempuri.org/IPharmacy/lienthong_xoaphieuxuat" message="tns:IPharmacy_lienthong_xoaphieuxuat_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IPharmacy/lienthong_xoaphieuxuatResponse" message="tns:IPharmacy_lienthong_xoaphieuxuat_OutputMessage" />
+    </wsdl:operation>
+  </wsdl:portType>
+  <wsdl:binding name="BasicHttpBinding_IPharmacy" type="tns:IPharmacy">
+    <soap:binding transport="http://schemas.xmlsoap.org/soap/http" />
+    <wsdl:operation name="GetToken">
+      <soap:operation soapAction="http://tempuri.org/IPharmacy/GetToken" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="lienthong_themmoidonthuoc">
+      <soap:operation soapAction="http://tempuri.org/IPharmacy/lienthong_themmoidonthuoc" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="lienthong_capnhatdonthuoc">
+      <soap:operation soapAction="http://tempuri.org/IPharmacy/lienthong_capnhatdonthuoc" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="lienthong_xoadonthuoc">
+      <soap:operation soapAction="http://tempuri.org/IPharmacy/lienthong_xoadonthuoc" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="lienthong_themmoihoadon">
+      <soap:operation soapAction="http://tempuri.org/IPharmacy/lienthong_themmoihoadon" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="lienthong_capnhathoadon">
+      <soap:operation soapAction="http://tempuri.org/IPharmacy/lienthong_capnhathoadon" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="lienthong_xoahoadon">
+      <soap:operation soapAction="http://tempuri.org/IPharmacy/lienthong_xoahoadon" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="lienthong_themmoiphieunhap">
+      <soap:operation soapAction="http://tempuri.org/IPharmacy/lienthong_themmoiphieunhap" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="lienthong_capnhatphieunhap">
+      <soap:operation soapAction="http://tempuri.org/IPharmacy/lienthong_capnhatphieunhap" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="lienthong_xoaphieunhap">
+      <soap:operation soapAction="http://tempuri.org/IPharmacy/lienthong_xoaphieunhap" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="lienthong_themmoiphieuxuat">
+      <soap:operation soapAction="http://tempuri.org/IPharmacy/lienthong_themmoiphieuxuat" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="lienthong_capnhatphieuxuat">
+      <soap:operation soapAction="http://tempuri.org/IPharmacy/lienthong_capnhatphieuxuat" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="lienthong_xoaphieuxuat">
+      <soap:operation soapAction="http://tempuri.org/IPharmacy/lienthong_xoaphieuxuat" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:service name="Pharmacy">
+    <wsdl:port name="BasicHttpBinding_IPharmacy" binding="tns:BasicHttpBinding_IPharmacy">
+      <soap:address location="http://localhost:8077/Pharmacy.svc" />
+    </wsdl:port>
+  </wsdl:service>
+</wsdl:definitions>

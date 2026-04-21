@@ -1,0 +1,15 @@
+E:\VMS_NEw\trunk\VMS.BHYT.WCF\bin\VMS.BHYT.WCF.dll.config
+E:\VMS_NEw\trunk\VMS.BHYT.WCF\bin\VMS.BHYT.WCF.dll
+E:\VMS_NEw\trunk\VMS.BHYT.WCF\bin\VMS.BHYT.WCF.pdb
+E:\VMS_NEw\trunk\VMS.BHYT.WCF\bin\Newtonsoft.Json.dll
+E:\VMS_NEw\trunk\VMS.BHYT.WCF\bin\NLog.dll
+E:\VMS_NEw\trunk\VMS.BHYT.WCF\bin\System.Net.Http.dll
+E:\VMS_NEw\trunk\VMS.BHYT.WCF\bin\System.Net.Http.Formatting.dll
+E:\VMS_NEw\trunk\VMS.BHYT.WCF\bin\NLog.xml
+E:\VMS_NEw\trunk\VMS.BHYT.WCF\bin\System.Net.Http.xml
+E:\VMS_NEw\trunk\VMS.BHYT.WCF\bin\System.Net.Http.Formatting.xml
+E:\VMS_NEw\trunk\VMS.BHYT.WCF\obj\Release\VMS.BHYT.WCF.dll
+E:\VMS_NEw\trunk\VMS.BHYT.WCF\obj\Release\VMS.BHYT.WCF.pdb
+E:\VMS_NEw\trunk\VMS.BHYT.WCF\obj\Release\VMS.BHYT.WCF.csprojResolveAssemblyReference.cache
+E:\VMS_NEw\trunk\VMS.BHYT.WCF\bin\Json.dll
+E:\VMS_NEw\trunk\VMS.BHYT.WCF\bin\Json.pdb

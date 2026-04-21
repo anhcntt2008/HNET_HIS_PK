@@ -1,0 +1,19 @@
+<Modules>
+  <Module PersistentId="9055AD37-506D-4909-99A8-3B9FF8FAED4E" ModuleId="VMS_HLC" />
+  <Module PersistentId="CD0BE8E8-B7D8-41CA-95F7-EA03675CFE0D" ModuleId="newdal" />
+  <Module PersistentId="0400FF7A-0D53-45AA-BBE5-09EEDEB50D4E" ModuleId="newLib" />
+  <Module PersistentId="A99E7072-450C-430D-AC3D-63CBB74C01AD" ModuleId="newBus" />
+  <Module PersistentId="D7A35CD5-3C31-4ED2-A063-D843EC0A9775" ModuleId="VMS.HIS.HLC.ASTM" />
+  <Module PersistentId="92FBF7DB-57D3-4C06-8BBE-A04DEE6553C0" ModuleId="newui" />
+  <Module PersistentId="9BEA8DF5-2C37-4F57-9EFB-F09DB987B0AA" ModuleId="newucs" />
+  <Module PersistentId="8F3074D8-E771-4C5E-A11E-0C0FBAE34AE3" ModuleId="RicherTextBox" />
+  <Module PersistentId="E1879731-04BF-4B38-8C8F-DF31E1DCA2EF" ModuleId="AdminWS" />
+  <Module PersistentId="F6B863A1-C377-4434-9551-3687F5DBF249" ModuleId="newHISLINK" />
+  <Module PersistentId="DB832082-F31E-4160-AC26-9D9983DEE73A" ModuleId="BarcodeLibs" />
+  <Module PersistentId="51477CD3-2DC9-4CDD-9F76-DDD65107C83F" ModuleId="VMS.HISLink.Report" />
+  <Module PersistentId="1C96FEAD-3089-4717-A240-C647F095A11A" ModuleId="newreports" />
+  <Module PersistentId="F7035611-9F48-4B54-B738-8F55951B6606" ModuleId="QMS" />
+  <Module PersistentId="FDF09AE0-AA65-4803-A262-4070FF64925E" ModuleId="UpdateVersion" />
+  <Module PersistentId="7CD540E5-6282-4D59-8DC7-3E9FEC3799DA" ModuleId="VMS.HIS.KSK" />
+  <Module PersistentId="03EB4142-262F-40A5-86D0-53B834D7B628" ModuleId="WpfApplication1" />
+</Modules>

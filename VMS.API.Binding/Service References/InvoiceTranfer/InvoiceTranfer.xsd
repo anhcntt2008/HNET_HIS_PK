@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xs:schema xmlns:tns="http://schemas.datacontract.org/2004/07/VMS.Viettel.Invoice" elementFormDefault="qualified" targetNamespace="http://schemas.datacontract.org/2004/07/VMS.Viettel.Invoice" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+  <xs:complexType name="InvoiceInfo">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="additionalReferenceDate" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="additionalReferenceDesc" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="adjustmentInvoiceType" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="adjustmentType" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="buyerIdNo" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="buyerIdType" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="currencyCode" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="cusGetInvoiceRight" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="invoiceIssuedDate" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="invoiceNote" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="invoiceSeries" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="invoiceType" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="originalInvoiceId" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="originalInvoiceIssueDate" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="paymentStatus" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="paymentType" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="paymentTypeName" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="templateCode" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="uuId" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="InvoiceInfo" nillable="true" type="tns:InvoiceInfo" />
+  <xs:complexType name="BuyerInfo">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="buyerAddressLine" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="buyerBankAccount" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="buyerBankName" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="buyerEmail" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="buyerFaxNumber" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="buyerIdNo" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="buyerIdType" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="buyerLegalName" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="buyerName" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="buyerPhoneNumber" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="buyerTaxCode" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="ten_nhanvien" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="BuyerInfo" nillable="true" type="tns:BuyerInfo" />
+  <xs:complexType name="SellerInfo">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="sellerAddressLine" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="sellerBankAccount" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="sellerBankName" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="sellerEmail" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="sellerLegalName" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="sellerPhoneNumber" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="sellerTaxCode" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="SellerInfo" nillable="true" type="tns:SellerInfo" />
+  <xs:complexType name="ArrayOfItemInfo">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="ItemInfo" nillable="true" type="tns:ItemInfo" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfItemInfo" nillable="true" type="tns:ArrayOfItemInfo" />
+  <xs:complexType name="ItemInfo">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="adjustmentTaxAmount" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="discount" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="isIncreaseItem" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="itemCode" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="itemDiscount" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="itemName" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="itemTotalAmountWithoutTax" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="lineNumber" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="quantity" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="taxAmount" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="taxPercentage" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="unitName" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="unitPrice" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ItemInfo" nillable="true" type="tns:ItemInfo" />
+  <xs:complexType name="SummarizeInfo">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="discountAmount" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="settlementDiscountAmount" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="sumOfTotalLineAmountWithoutTax" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="taxPercentage" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="totalAmountWithTax" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="totalAmountWithTaxInWords" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="totalAmountWithoutTax" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="totalTaxAmount" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="SummarizeInfo" nillable="true" type="tns:SummarizeInfo" />
+</xs:schema>

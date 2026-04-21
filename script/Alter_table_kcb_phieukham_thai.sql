@@ -1,0 +1,1 @@
+alter table kcb_phieukham_thai alter column ketqua_dusinh nvarchar(50) 

@@ -1,0 +1,1 @@
+﻿<%@ ServiceHost Language="C#" Debug="true" Service="VMS.BHYT.CheckCard.Service1" CodeBehind="ABC.svc.cs" %>

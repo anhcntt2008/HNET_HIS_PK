@@ -1,0 +1,5 @@
+E:\VMS_NEw\trunk\VMS.BHYT.CheckCard\bin\VMS.BHYT.CheckCard.dll.config
+E:\VMS_NEw\trunk\VMS.BHYT.CheckCard\bin\VMS.BHYT.CheckCard.dll
+E:\VMS_NEw\trunk\VMS.BHYT.CheckCard\bin\VMS.BHYT.CheckCard.pdb
+E:\VMS_NEw\trunk\VMS.BHYT.CheckCard\obj\Release\VMS.BHYT.CheckCard.dll
+E:\VMS_NEw\trunk\VMS.BHYT.CheckCard\obj\Release\VMS.BHYT.CheckCard.pdb

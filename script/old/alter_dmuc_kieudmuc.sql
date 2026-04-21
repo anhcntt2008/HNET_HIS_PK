@@ -1,0 +1,1 @@
+alter table dmuc_kieudmuc alter column MA_LOAI nvarchar(40)

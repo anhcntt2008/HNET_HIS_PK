@@ -1,0 +1,266 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="12.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProjectGuid>{BC7E7595-CC1A-4A38-ADDF-2CADE2D8681D}</ProjectGuid>
+    <OutputType>Library</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>VMS.HIS.BHYT</RootNamespace>
+    <AssemblyName>VMS.HIS.BHYT</AssemblyName>
+    <TargetFrameworkVersion>v4.0</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+    <TargetFrameworkProfile>
+    </TargetFrameworkProfile>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>..\..\Running\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+    <Prefer32Bit>false</Prefer32Bit>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+    <Prefer32Bit>false</Prefer32Bit>
+  </PropertyGroup>
+  <PropertyGroup>
+    <StartupObject />
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="C1.C1Excel.2, Version=2.1.20111.185, Culture=neutral, PublicKeyToken=79882d576c6336da, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\Running\C1.C1Excel.2.dll</HintPath>
+    </Reference>
+    <Reference Include="Janus.Data.v3">
+      <HintPath>..\..\Running\Janus.Data.v3.dll</HintPath>
+    </Reference>
+    <Reference Include="Janus.Windows.CalendarCombo.v3">
+      <HintPath>..\..\Running\Janus.Windows.CalendarCombo.v3.dll</HintPath>
+    </Reference>
+    <Reference Include="Janus.Windows.Common.v3">
+      <HintPath>..\..\Running\Janus.Windows.Common.v3.dll</HintPath>
+    </Reference>
+    <Reference Include="Janus.Windows.GridEX.v3">
+      <HintPath>..\..\Running\Janus.Windows.GridEX.v3.dll</HintPath>
+    </Reference>
+    <Reference Include="Janus.Windows.Ribbon.v3">
+      <HintPath>..\..\Running\Janus.Windows.Ribbon.v3.dll</HintPath>
+    </Reference>
+    <Reference Include="Janus.Windows.UI.v3">
+      <HintPath>..\..\Running\Janus.Windows.UI.v3.dll</HintPath>
+    </Reference>
+    <Reference Include="Newtonsoft.Json, Version=4.5.0.0, Culture=neutral, PublicKeyToken=30ad4fe6b2a6aeed, processorArchitecture=MSIL" />
+    <Reference Include="NLog">
+      <HintPath>..\..\Running\NLog.dll</HintPath>
+    </Reference>
+    <Reference Include="SubSonic">
+      <HintPath>..\..\Running\SubSonic.dll</HintPath>
+    </Reference>
+    <Reference Include="System" />
+    <Reference Include="System.configuration" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.Transactions" />
+    <Reference Include="System.Windows.Forms" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Xml" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="BHYT\FrmBaoCaoCheckThe.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="BHYT\FrmBaoCaoCheckThe.Designer.cs">
+      <DependentUpon>FrmBaoCaoCheckThe.cs</DependentUpon>
+    </Compile>
+    <Compile Include="BHYT\FrmListError.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="BHYT\FrmListError.Designer.cs">
+      <DependentUpon>FrmListError.cs</DependentUpon>
+    </Compile>
+    <Compile Include="BHYT\frmViewDetail.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="BHYT\frmViewDetail.designer.cs">
+      <DependentUpon>frmViewDetail.cs</DependentUpon>
+    </Compile>
+    <Compile Include="BHYT\frmViewDetail_130.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="BHYT\frmViewDetail_130.Designer.cs">
+      <DependentUpon>frmViewDetail_130.cs</DependentUpon>
+    </Compile>
+    <Compile Include="BHYT\frmViewDetail_New.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="BHYT\frmViewDetail_New.Designer.cs">
+      <DependentUpon>frmViewDetail_New.cs</DependentUpon>
+    </Compile>
+    <Compile Include="BHYT\frm_Danhsach_benhnhan_dichvu.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="BHYT\frm_Danhsach_benhnhan_dichvu.Designer.cs">
+      <DependentUpon>frm_Danhsach_benhnhan_dichvu.cs</DependentUpon>
+    </Compile>
+    <Compile Include="BHYT\frm_QD_130.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="BHYT\frm_QD_130.Designer.cs">
+      <DependentUpon>frm_QD_130.cs</DependentUpon>
+    </Compile>
+    <Compile Include="BHYT\frm_Danhsach_benhnhan_inphoi_BHYT.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="BHYT\frm_Danhsach_benhnhan_inphoi_BHYT.Designer.cs">
+      <DependentUpon>frm_Danhsach_benhnhan_inphoi_BHYT.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Duoc\frm_donthuoc_chitiet.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Duoc\frm_donthuoc_chitiet.Designer.cs">
+      <DependentUpon>frm_donthuoc_chitiet.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Duoc\frm_danhsach_donthuoc.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Duoc\frm_danhsach_donthuoc.Designer.cs">
+      <DependentUpon>frm_danhsach_donthuoc.cs</DependentUpon>
+    </Compile>
+    <Compile Include="GiayNghiOm\frm_capphat_nghiom.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="GiayNghiOm\frm_capphat_nghiom.Designer.cs">
+      <DependentUpon>frm_capphat_nghiom.cs</DependentUpon>
+    </Compile>
+    <Compile Include="GiayNghiOm\frm_danhsach_thongtin_nghiom.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="GiayNghiOm\frm_danhsach_thongtin_nghiom.Designer.cs">
+      <DependentUpon>frm_danhsach_thongtin_nghiom.cs</DependentUpon>
+    </Compile>
+    <Compile Include="GiayNghiOm\frm_themmoi_mau_nghiom.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="GiayNghiOm\frm_themmoi_mau_nghiom.Designer.cs">
+      <DependentUpon>frm_themmoi_mau_nghiom.cs</DependentUpon>
+    </Compile>
+    <Compile Include="GiayNghiOm\frm_danhmuc_mau_nghiom.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="GiayNghiOm\frm_danhmuc_mau_nghiom.Designer.cs">
+      <DependentUpon>frm_danhmuc_mau_nghiom.cs</DependentUpon>
+    </Compile>
+    <Compile Include="GiayNghiOm\frm_thongtin_nghiom.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="GiayNghiOm\frm_thongtin_nghiom.Designer.cs">
+      <DependentUpon>frm_thongtin_nghiom.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="Properties\Resources.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Resources.resx</DependentUpon>
+    </Compile>
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="BHYT\FrmBaoCaoCheckThe.resx">
+      <DependentUpon>FrmBaoCaoCheckThe.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="BHYT\FrmListError.resx">
+      <DependentUpon>FrmListError.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="BHYT\frmViewDetail.resx">
+      <DependentUpon>frmViewDetail.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="BHYT\frmViewDetail_130.resx">
+      <DependentUpon>frmViewDetail_130.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="BHYT\frmViewDetail_New.resx">
+      <DependentUpon>frmViewDetail_New.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="BHYT\frm_Danhsach_benhnhan_dichvu.resx">
+      <DependentUpon>frm_Danhsach_benhnhan_dichvu.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="BHYT\frm_QD_130.resx">
+      <DependentUpon>frm_QD_130.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="BHYT\frm_Danhsach_benhnhan_inphoi_BHYT.resx">
+      <DependentUpon>frm_Danhsach_benhnhan_inphoi_BHYT.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Duoc\frm_donthuoc_chitiet.resx">
+      <DependentUpon>frm_donthuoc_chitiet.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Duoc\frm_danhsach_donthuoc.resx">
+      <DependentUpon>frm_danhsach_donthuoc.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="GiayNghiOm\frm_capphat_nghiom.resx">
+      <DependentUpon>frm_capphat_nghiom.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="GiayNghiOm\frm_danhsach_thongtin_nghiom.resx">
+      <DependentUpon>frm_danhsach_thongtin_nghiom.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="GiayNghiOm\frm_themmoi_mau_nghiom.resx">
+      <DependentUpon>frm_themmoi_mau_nghiom.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="GiayNghiOm\frm_danhmuc_mau_nghiom.resx">
+      <DependentUpon>frm_danhmuc_mau_nghiom.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="GiayNghiOm\frm_thongtin_nghiom.resx">
+      <DependentUpon>frm_thongtin_nghiom.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Properties\licenses.licx" />
+    <EmbeddedResource Include="Properties\Resources.resx">
+      <Generator>ResXFileCodeGenerator</Generator>
+      <LastGenOutput>Resources.Designer.cs</LastGenOutput>
+    </EmbeddedResource>
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\newBus\newBus.csproj">
+      <Project>{a99e7072-450c-430d-ac3d-63cbb74c01ad}</Project>
+      <Name>newBus</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\newdal\newdal.csproj">
+      <Project>{cd0be8e8-b7d8-41ca-95f7-ea03675cfe0d}</Project>
+      <Name>newdal</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\newLib\newLib.csproj">
+      <Project>{0400ff7a-0d53-45aa-bbe5-09eedeb50d4e}</Project>
+      <Name>newLib</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\newucs\newucs.csproj">
+      <Project>{9bea8df5-2c37-4f57-9efb-f09db987b0aa}</Project>
+      <Name>newucs</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\newui\newui.csproj">
+      <Project>{92FBF7DB-57D3-4C06-8BBE-A04DEE6553C0}</Project>
+      <Name>newui</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\VMS.API.Binding\VMS.API.Binding.csproj">
+      <Project>{2078ef15-a08e-426d-a4fd-c638d69d5890}</Project>
+      <Name>VMS.API.Binding</Name>
+    </ProjectReference>
+  </ItemGroup>
+  <ItemGroup />
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+  <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
+       Other similar extension points exist, see Microsoft.Common.targets.
+  <Target Name="BeforeBuild">
+  </Target>
+  <Target Name="AfterBuild">
+  </Target>
+  -->
+</Project>

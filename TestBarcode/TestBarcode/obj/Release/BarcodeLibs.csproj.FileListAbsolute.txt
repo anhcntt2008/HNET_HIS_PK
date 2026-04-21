@@ -1,0 +1,14 @@
+D:\VMS\VMS_NEw\trunk\TestBarcode\TestBarcode\bin\Release\BarcodeLibs.dll
+D:\VMS\VMS_NEw\trunk\TestBarcode\TestBarcode\bin\Release\BarcodeLibs.pdb
+D:\VMS\VMS_NEw\trunk\TestBarcode\TestBarcode\bin\Release\Leadtools.Barcode.dll
+D:\VMS\VMS_NEw\trunk\TestBarcode\TestBarcode\bin\Release\Leadtools.Codecs.dll
+D:\VMS\VMS_NEw\trunk\TestBarcode\TestBarcode\bin\Release\Leadtools.dll
+D:\VMS\VMS_NEw\trunk\TestBarcode\TestBarcode\bin\Release\Leadtools.Forms.dll
+D:\VMS\VMS_NEw\trunk\TestBarcode\TestBarcode\bin\Release\Leadtools.xml
+D:\VMS\VMS_NEw\trunk\TestBarcode\TestBarcode\bin\Release\Leadtools.Codecs.xml
+D:\VMS\VMS_NEw\trunk\TestBarcode\TestBarcode\obj\Release\BarcodeLibs.csprojResolveAssemblyReference.cache
+D:\VMS\VMS_NEw\trunk\TestBarcode\TestBarcode\obj\Release\BarcodeLibs.Form1.resources
+D:\VMS\VMS_NEw\trunk\TestBarcode\TestBarcode\obj\Release\BarcodeLibs.Properties.Resources.resources
+D:\VMS\VMS_NEw\trunk\TestBarcode\TestBarcode\obj\Release\BarcodeLibs.csproj.GenerateResource.Cache
+D:\VMS\VMS_NEw\trunk\TestBarcode\TestBarcode\obj\Release\BarcodeLibs.dll
+D:\VMS\VMS_NEw\trunk\TestBarcode\TestBarcode\obj\Release\BarcodeLibs.pdb
