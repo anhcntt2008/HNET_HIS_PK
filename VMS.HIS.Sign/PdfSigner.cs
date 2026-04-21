@@ -248,6 +248,8 @@ namespace VMS.HIS.Sign
     // =====================================================================
     internal static class PdfSignerCore
     {
+        private const float DefaultFontSize = 8f;
+
         public static void SignWithExternal(SignParams p, IExternalSignature es,
             Org.BouncyCastle.X509.X509Certificate[] chain,
             byte[] signatureImage,
@@ -260,68 +262,91 @@ namespace VMS.HIS.Sign
                 // append = true → giữ lại chữ ký trước (incremental signing)
                 PdfStamper stamper = PdfStamper.CreateSignature(reader, fout, '\0', null, true);
                 PdfSignatureAppearance sap = stamper.SignatureAppearance;
-                sap.Reason = p.Reason ?? "Ký phê duyệt";
-                sap.Location = p.Location ?? "";
-                sap.SignDate = DateTime.Now;
 
-                int actualPage = p.PageNumber > 0
-                    ? Math.Min(p.PageNumber, reader.NumberOfPages)
-                    : reader.NumberOfPages;
-
-                var rect = new iTextSharp.text.Rectangle(
-                    p.X, p.Y, p.X + p.Width, p.Y + p.Height);
-                string fieldName = p.FieldName ??
-                    ("sig_" + DateTime.Now.Ticks + "_" +
-                     Guid.NewGuid().ToString("N").Substring(0, 6));
-                sap.SetVisibleSignature(rect, actualPage, fieldName);
-
-                // Font Unicode cho tiếng Việt
-                string fontPath = System.IO.Path.Combine(
-                    Environment.GetFolderPath(Environment.SpecialFolder.Fonts),
-                    "arial.ttf");
-                BaseFont bfVN;
-                if (File.Exists(fontPath))
-                    bfVN = BaseFont.CreateFont(fontPath, BaseFont.IDENTITY_H, BaseFont.EMBEDDED);
-                else
-                    bfVN = BaseFont.CreateFont(BaseFont.HELVETICA, BaseFont.CP1252,
-                        BaseFont.NOT_EMBEDDED);
-
-                sap.Layer2Font = new iTextSharp.text.Font(bfVN, 8f,
-                    iTextSharp.text.Font.NORMAL, iTextSharp.text.BaseColor.BLACK);
-
-                string signText = string.Format(
-                    "Ký bởi: {0}\nUser: {1}\nNgày: {2}\nLý do: {3}",
-                    displayFullName, displayUsername,
-                    DateTime.Now.ToString("dd/MM/yyyy HH:mm:ss"),
-                    p.Reason ?? "");
-                sap.Layer2Text = signText;
-
-                // Nếu có ảnh chữ ký → custom draw ảnh trái + text phải (căn giữa dọc)
-                if (signatureImage != null && signatureImage.Length > 0)
-                {
-                    try
-                    {
-                        iTextSharp.text.Image sigImg =
-                            iTextSharp.text.Image.GetInstance(signatureImage);
-                        sap.SignatureRenderingMode =
-                            PdfSignatureAppearance.RenderingMode.GRAPHIC_AND_DESCRIPTION;
-                        DrawCustomLayer(sap, sigImg, signText, bfVN, p.Width, p.Height);
-                    }
-                    catch
-                    {
-                        sap.SignatureRenderingMode =
-                            PdfSignatureAppearance.RenderingMode.DESCRIPTION;
-                    }
-                }
-                else
-                {
-                    sap.SignatureRenderingMode =
-                        PdfSignatureAppearance.RenderingMode.DESCRIPTION;
-                }
+                string signText = BuildSignText(displayFullName, "User: " + displayUsername, p.Reason);
+                ConfigureAppearance(sap, reader, p, signText, signatureImage);
 
                 MakeSignature.SignDetached(sap, es, chain, null, null, null, 0,
                     CryptoStandard.CMS);
                 stamper.Close();
+            }
+        }
+
+        /// <summary>
+        /// Thiết lập appearance chung (vị trí, font, text, ảnh) cho cả 2 flow:
+        /// ký trực tiếp và ký có placeholder (remote signing).
+        /// Sau khi gọi, <c>p.FieldName</c> được cập nhật thành tên field đã sinh.
+        /// </summary>
+        internal static void ConfigureAppearance(PdfSignatureAppearance sap,
+            PdfReader reader, SignParams p, string signText, byte[] signatureImage)
+        {
+            sap.Reason = p.Reason ?? "Ký phê duyệt";
+            sap.Location = p.Location ?? "";
+            sap.SignDate = DateTime.Now;
+
+            int actualPage = p.PageNumber > 0
+                ? Math.Min(p.PageNumber, reader.NumberOfPages)
+                : reader.NumberOfPages;
+
+            var rect = new iTextSharp.text.Rectangle(
+                p.X, p.Y, p.X + p.Width, p.Y + p.Height);
+            string fieldName = p.FieldName ?? GenerateFieldName();
+            sap.SetVisibleSignature(rect, actualPage, fieldName);
+            p.FieldName = fieldName;
+
+            BaseFont bfVN = CreateVietnameseFont();
+            sap.Layer2Font = new iTextSharp.text.Font(bfVN, DefaultFontSize,
+                iTextSharp.text.Font.NORMAL, iTextSharp.text.BaseColor.BLACK);
+            sap.Layer2Text = signText;
+
+            ApplySignatureImage(sap, signatureImage, signText, bfVN, p.Width, p.Height);
+        }
+
+        /// <summary>Font Unicode cho tiếng Việt (fallback về Helvetica nếu không có Arial)</summary>
+        internal static BaseFont CreateVietnameseFont()
+        {
+            string fontPath = Path.Combine(
+                Environment.GetFolderPath(Environment.SpecialFolder.Fonts), "arial.ttf");
+            return File.Exists(fontPath)
+                ? BaseFont.CreateFont(fontPath, BaseFont.IDENTITY_H, BaseFont.EMBEDDED)
+                : BaseFont.CreateFont(BaseFont.HELVETICA, BaseFont.CP1252, BaseFont.NOT_EMBEDDED);
+        }
+
+        /// <summary>Sinh tên field chữ ký duy nhất cho mỗi lần ký</summary>
+        internal static string GenerateFieldName()
+        {
+            return "sig_" + DateTime.Now.Ticks + "_" +
+                   Guid.NewGuid().ToString("N").Substring(0, 6);
+        }
+
+        internal static string BuildSignText(string displayFullName, string secondLine, string reason)
+        {
+            return string.Format("Ký bởi: {0}\n{1}\nNgày: {2}\nLý do: {3}",
+                displayFullName, secondLine,
+                DateTime.Now.ToString("dd/MM/yyyy HH:mm:ss"),
+                reason ?? "");
+        }
+
+        private static void ApplySignatureImage(PdfSignatureAppearance sap,
+            byte[] signatureImage, string signText, BaseFont font,
+            float width, float height)
+        {
+            if (signatureImage == null || signatureImage.Length == 0)
+            {
+                sap.SignatureRenderingMode = PdfSignatureAppearance.RenderingMode.DESCRIPTION;
+                return;
+            }
+
+            try
+            {
+                var sigImg = iTextSharp.text.Image.GetInstance(signatureImage);
+                sap.SignatureRenderingMode =
+                    PdfSignatureAppearance.RenderingMode.GRAPHIC_AND_DESCRIPTION;
+                DrawCustomLayer(sap, sigImg, signText, font, width, height);
+            }
+            catch
+            {
+                sap.SignatureRenderingMode = PdfSignatureAppearance.RenderingMode.DESCRIPTION;
             }
         }
 
@@ -334,18 +359,16 @@ namespace VMS.HIS.Sign
         {
             PdfTemplate layer2 = sap.GetLayer(2);
 
+            const float padding = 3f;
             float imageAreaWidth = width * 0.40f;
             float textAreaX = imageAreaWidth + 4;
-            float textAreaWidth = width - textAreaX - 2;
-            float padding = 3;
 
-            // Ảnh căn giữa dọc + ngang
+            // Ảnh căn giữa dọc + ngang, fit trong box theo ratio
             float imgBoxW = imageAreaWidth - padding * 2;
             float imgBoxH = height - padding * 2;
             float imgRatio = sigImage.Width / sigImage.Height;
-            float boxRatio = imgBoxW / imgBoxH;
             float drawW, drawH;
-            if (imgRatio > boxRatio)
+            if (imgRatio > imgBoxW / imgBoxH)
             {
                 drawW = imgBoxW;
                 drawH = drawW / imgRatio;
@@ -355,26 +378,23 @@ namespace VMS.HIS.Sign
                 drawH = imgBoxH;
                 drawW = drawH * imgRatio;
             }
-            float imgX = padding + (imgBoxW - drawW) / 2;
-            float imgY = padding + (imgBoxH - drawH) / 2;
-            sigImage.SetAbsolutePosition(imgX, imgY);
+            sigImage.SetAbsolutePosition(
+                padding + (imgBoxW - drawW) / 2,
+                padding + (imgBoxH - drawH) / 2);
             sigImage.ScaleAbsolute(drawW, drawH);
             layer2.AddImage(sigImage);
 
             // Text căn giữa dọc
-            float fontSize = 8f;
-            float lineHeight = fontSize * 1.2f;
+            float lineHeight = DefaultFontSize * 1.2f;
             string[] lines = signText.Split('\n');
-            float totalH = lines.Length * lineHeight;
-            float textTopY = (height + totalH) / 2 - lineHeight * 0.8f;
+            float textTopY = (height + lines.Length * lineHeight) / 2 - lineHeight * 0.8f;
 
             layer2.BeginText();
-            layer2.SetFontAndSize(font, fontSize);
+            layer2.SetFontAndSize(font, DefaultFontSize);
             layer2.SetColorFill(iTextSharp.text.BaseColor.BLACK);
             for (int i = 0; i < lines.Length; i++)
             {
-                float ly = textTopY - i * lineHeight;
-                layer2.SetTextMatrix(textAreaX, ly);
+                layer2.SetTextMatrix(textAreaX, textTopY - i * lineHeight);
                 layer2.ShowText(lines[i]);
             }
             layer2.EndText();

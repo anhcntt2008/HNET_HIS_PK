@@ -2,8 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Data;
 using System.Data.SqlClient;
-using System.IO;
-using System.Text;
+using Newtonsoft.Json;
 using VNS.Libs;
 
 namespace VMS.HIS.Sign
@@ -39,77 +38,25 @@ namespace VMS.HIS.Sign
     /// <summary>
     /// Format JSON lưu trong cột sign_user của dmuc_nhanvien.
     /// Chứa public key + private key đã mã hóa AES + metadata.
+    /// Field name ngắn ("pub"/"cert"/"pke"/"iv"/"slt") giữ nguyên để tương thích
+    /// dữ liệu cũ đã lưu trong DB.
     /// </summary>
     public class SignKeyData
     {
-        public string PublicKeyPem;
-        public string CertificatePem;
-        public string PrivateKeyEncBase64;   // private key đã mã hóa
-        public string PrivateKeyIVBase64;    // IV cho AES
-        public string PrivateKeySaltBase64;  // salt cho PBKDF2
+        [JsonProperty("pub")] public string PublicKeyPem;
+        [JsonProperty("cert")] public string CertificatePem;
+        [JsonProperty("pke")] public string PrivateKeyEncBase64;
+        [JsonProperty("iv")] public string PrivateKeyIVBase64;
+        [JsonProperty("slt")] public string PrivateKeySaltBase64;
 
-        /// <summary>
-        /// Serialize thành JSON đơn giản (không dùng JSON.NET để tránh dependency)
-        /// </summary>
         public string ToJson()
         {
-            StringBuilder sb = new StringBuilder();
-            sb.Append("{");
-            sb.Append("\"pub\":\"").Append(Escape(PublicKeyPem)).Append("\",");
-            sb.Append("\"cert\":\"").Append(Escape(CertificatePem)).Append("\",");
-            sb.Append("\"pke\":\"").Append(PrivateKeyEncBase64).Append("\",");
-            sb.Append("\"iv\":\"").Append(PrivateKeyIVBase64).Append("\",");
-            sb.Append("\"slt\":\"").Append(PrivateKeySaltBase64).Append("\"");
-            sb.Append("}");
-            return sb.ToString();
+            return JsonConvert.SerializeObject(this);
         }
 
         public static SignKeyData FromJson(string json)
         {
-            if (string.IsNullOrEmpty(json)) return null;
-            return new SignKeyData
-            {
-                PublicKeyPem = ExtractField(json, "pub"),
-                CertificatePem = ExtractField(json, "cert"),
-                PrivateKeyEncBase64 = ExtractField(json, "pke"),
-                PrivateKeyIVBase64 = ExtractField(json, "iv"),
-                PrivateKeySaltBase64 = ExtractField(json, "slt")
-            };
-        }
-
-        private static string Escape(string s)
-        {
-            if (s == null) return "";
-            return s.Replace("\\", "\\\\").Replace("\"", "\\\"")
-                    .Replace("\r", "\\r").Replace("\n", "\\n");
-        }
-
-        private static string ExtractField(string json, string field)
-        {
-            string marker = "\"" + field + "\":\"";
-            int start = json.IndexOf(marker);
-            if (start < 0) return null;
-            start += marker.Length;
-            // Tìm dấu " kết thúc (không phải \")
-            int i = start;
-            StringBuilder sb = new StringBuilder();
-            while (i < json.Length)
-            {
-                char c = json[i];
-                if (c == '\\' && i + 1 < json.Length)
-                {
-                    char next = json[i + 1];
-                    if (next == 'n') sb.Append('\n');
-                    else if (next == 'r') sb.Append('\r');
-                    else if (next == '\\') sb.Append('\\');
-                    else if (next == '"') sb.Append('"');
-                    else sb.Append(next);
-                    i += 2;
-                }
-                else if (c == '"') break;
-                else { sb.Append(c); i++; }
-            }
-            return sb.ToString();
+            return string.IsNullOrEmpty(json) ? null : JsonConvert.DeserializeObject<SignKeyData>(json);
         }
     }
 
@@ -134,23 +81,62 @@ namespace VMS.HIS.Sign
         }
 
         // =========================================================
+        // SQL helpers
+        // =========================================================
+        private delegate T RowMapper<T>(SqlDataReader r);
+
+        /// <summary>Thực thi 1 SP + action (reader/scalar/nonquery) với param từ dictionary</summary>
+        private static void ExecuteSp(string spName, IDictionary<string, object> parameters,
+            Action<SqlCommand> action)
+        {
+            using (var conn = new SqlConnection(ConnectionString))
+            using (var cmd = new SqlCommand(spName, conn))
+            {
+                cmd.CommandType = CommandType.StoredProcedure;
+                if (parameters != null)
+                {
+                    foreach (var kv in parameters)
+                        cmd.Parameters.AddWithValue(kv.Key, kv.Value ?? DBNull.Value);
+                }
+                conn.Open();
+                action(cmd);
+            }
+        }
+
+        private static List<T> QueryList<T>(string spName, IDictionary<string, object> parameters,
+            RowMapper<T> map)
+        {
+            var list = new List<T>();
+            ExecuteSp(spName, parameters, cmd =>
+            {
+                using (var r = cmd.ExecuteReader())
+                    while (r.Read()) list.Add(map(r));
+            });
+            return list;
+        }
+
+        private static string Str(SqlDataReader r, string col, string ifNull = "")
+        {
+            return r[col] == DBNull.Value ? ifNull : r[col].ToString();
+        }
+
+        // =========================================================
         // GET SALT - trả về salt để client hash password
         // =========================================================
         public static byte[] GetSalt(string username)
         {
-            using (SqlConnection conn = new SqlConnection(ConnectionString))
-            using (SqlCommand cmd = new SqlCommand("dbo.SP_Sign_User_GetSalt", conn))
-            {
-                cmd.CommandType = CommandType.StoredProcedure;
-                cmd.Parameters.AddWithValue("@Username", username);
-                conn.Open();
-                using (SqlDataReader r = cmd.ExecuteReader())
+            byte[] salt = null;
+            ExecuteSp("dbo.SP_Sign_User_GetSalt",
+                new Dictionary<string, object> { { "@Username", username } },
+                cmd =>
                 {
-                    if (!r.Read()) throw new Exception("Không lấy được salt");
-                    string saltB64 = r["SaltBase64"].ToString();
-                    return Convert.FromBase64String(saltB64);
-                }
-            }
+                    using (var r = cmd.ExecuteReader())
+                    {
+                        if (!r.Read()) throw new Exception("Không lấy được salt");
+                        salt = Convert.FromBase64String(r["SaltBase64"].ToString());
+                    }
+                });
+            return salt;
         }
 
         // =========================================================
@@ -159,25 +145,21 @@ namespace VMS.HIS.Sign
         public static SignUserSession Login(string username, string password)
         {
             byte[] salt = GetSalt(username);
-            byte[] hash = CryptoHelper.HashPassword(password, salt);
-            string hashB64 = Convert.ToBase64String(hash);
+            string hashB64 = Convert.ToBase64String(CryptoHelper.HashPassword(password, salt));
 
-            using (SqlConnection conn = new SqlConnection(ConnectionString))
-            using (SqlCommand cmd = new SqlCommand("dbo.SP_Sign_User_Login", conn))
+            SignUserSession sess = null;
+            ExecuteSp("dbo.SP_Sign_User_Login", new Dictionary<string, object>
             {
-                cmd.CommandType = CommandType.StoredProcedure;
-                cmd.Parameters.AddWithValue("@Username", username);
-                cmd.Parameters.AddWithValue("@PasswordHash", hashB64);
-                conn.Open();
-
-                using (SqlDataReader r = cmd.ExecuteReader())
+                { "@Username", username },
+                { "@PasswordHash", hashB64 }
+            }, cmd =>
+            {
+                using (var r = cmd.ExecuteReader())
                 {
                     if (!r.Read())
                         throw new Exception("Sai tên đăng nhập hoặc mật khẩu");
 
-                    string signKeyJson = r["SignKeyData"] == DBNull.Value
-                        ? null : r["SignKeyData"].ToString();
-
+                    string signKeyJson = Str(r, "SignKeyData", null);
                     if (string.IsNullOrEmpty(signKeyJson))
                         throw new Exception("User chưa đăng ký ký số - liên hệ quản trị");
 
@@ -185,27 +167,26 @@ namespace VMS.HIS.Sign
                     if (keyData == null)
                         throw new Exception("Dữ liệu khóa bị lỗi");
 
-                    // Giải mã private key bằng password
-                    byte[] encKey = Convert.FromBase64String(keyData.PrivateKeyEncBase64);
-                    byte[] iv = Convert.FromBase64String(keyData.PrivateKeyIVBase64);
-                    byte[] keySalt = Convert.FromBase64String(keyData.PrivateKeySaltBase64);
-                    byte[] pkDer = CryptoHelper.DecryptPrivateKey(encKey, password, iv, keySalt);
+                    byte[] pkDer = CryptoHelper.DecryptPrivateKey(
+                        Convert.FromBase64String(keyData.PrivateKeyEncBase64),
+                        password,
+                        Convert.FromBase64String(keyData.PrivateKeyIVBase64),
+                        Convert.FromBase64String(keyData.PrivateKeySaltBase64));
 
-                    SignUserSession sess = new SignUserSession
+                    sess = new SignUserSession
                     {
                         UserId = Convert.ToInt32(r["UserId"]),
-                        Username = r["Username"].ToString(),
-                        FullName = r["FullName"].ToString(),
-                        EmployeeCode = r["EmployeeCode"] == DBNull.Value
-                            ? null : r["EmployeeCode"].ToString(),
+                        Username = Str(r, "Username"),
+                        FullName = Str(r, "FullName"),
+                        EmployeeCode = Str(r, "EmployeeCode", null),
                         CertificatePem = keyData.CertificatePem,
                         PrivateKeyDer = pkDer,
                         SignatureImage = r["SignatureImage"] == DBNull.Value
                             ? null : (byte[])r["SignatureImage"]
                     };
-                    return sess;
                 }
-            }
+            });
+            return sess;
         }
 
         // =========================================================
@@ -213,43 +194,34 @@ namespace VMS.HIS.Sign
         // =========================================================
         public static int Register(string username, string fullName, string password)
         {
-            // 1. Sinh salt + hash password
             byte[] pwdSalt = CryptoHelper.GenerateSalt(32);
             byte[] pwdHash = CryptoHelper.HashPassword(password, pwdSalt);
 
-            // 2. Sinh cặp khóa RSA 2048 + self-signed cert
             CryptoHelper.GeneratedKeyPair kp =
                 CryptoHelper.GenerateRsaKeyPairAndCert(fullName, username);
 
-            // 3. Mã hóa private key bằng password
             byte[] encKey, iv, keySalt;
-            CryptoHelper.EncryptPrivateKey(
-                kp.PrivateKeyDer, password, out encKey, out iv, out keySalt);
+            CryptoHelper.EncryptPrivateKey(kp.PrivateKeyDer, password,
+                out encKey, out iv, out keySalt);
 
-            // 4. Build JSON
-            SignKeyData data = new SignKeyData
+            string json = new SignKeyData
             {
                 PublicKeyPem = kp.PublicKeyPem,
                 CertificatePem = kp.CertificatePem,
                 PrivateKeyEncBase64 = Convert.ToBase64String(encKey),
                 PrivateKeyIVBase64 = Convert.ToBase64String(iv),
                 PrivateKeySaltBase64 = Convert.ToBase64String(keySalt)
-            };
-            string json = data.ToJson();
+            }.ToJson();
 
-            // 5. Update DB
-            using (SqlConnection conn = new SqlConnection(ConnectionString))
-            using (SqlCommand cmd = new SqlCommand("dbo.SP_Sign_User_Register", conn))
+            int id = 0;
+            ExecuteSp("dbo.SP_Sign_User_Register", new Dictionary<string, object>
             {
-                cmd.CommandType = CommandType.StoredProcedure;
-                cmd.Parameters.AddWithValue("@Username", username);
-                cmd.Parameters.AddWithValue("@PasswordSalt", Convert.ToBase64String(pwdSalt));
-                cmd.Parameters.AddWithValue("@PasswordHash", Convert.ToBase64String(pwdHash));
-                cmd.Parameters.AddWithValue("@SignKeyData", json);
-                conn.Open();
-                object id = cmd.ExecuteScalar();
-                return Convert.ToInt32(id);
-            }
+                { "@Username", username },
+                { "@PasswordSalt", Convert.ToBase64String(pwdSalt) },
+                { "@PasswordHash", Convert.ToBase64String(pwdHash) },
+                { "@SignKeyData", json }
+            }, cmd => { id = Convert.ToInt32(cmd.ExecuteScalar()); });
+            return id;
         }
 
         // =========================================================
@@ -257,28 +229,13 @@ namespace VMS.HIS.Sign
         // =========================================================
         public static List<SignUserSummary> ListUsers()
         {
-            List<SignUserSummary> list = new List<SignUserSummary>();
-            using (SqlConnection conn = new SqlConnection(ConnectionString))
-            using (SqlCommand cmd = new SqlCommand("dbo.SP_Sign_User_List", conn))
+            return QueryList("dbo.SP_Sign_User_List", null, r => new SignUserSummary
             {
-                cmd.CommandType = CommandType.StoredProcedure;
-                conn.Open();
-                using (SqlDataReader r = cmd.ExecuteReader())
-                {
-                    while (r.Read())
-                    {
-                        list.Add(new SignUserSummary
-                        {
-                            UserId = Convert.ToInt32(r["UserId"]),
-                            Username = r["Username"] == DBNull.Value ? "" : r["Username"].ToString(),
-                            FullName = r["FullName"].ToString(),
-                            EmployeeCode = r["EmployeeCode"] == DBNull.Value
-                                ? "" : r["EmployeeCode"].ToString()
-                        });
-                    }
-                }
-            }
-            return list;
+                UserId = Convert.ToInt32(r["UserId"]),
+                Username = Str(r, "Username"),
+                FullName = Str(r, "FullName"),
+                EmployeeCode = Str(r, "EmployeeCode")
+            });
         }
 
         // =========================================================
@@ -286,30 +243,15 @@ namespace VMS.HIS.Sign
         // =========================================================
         public static List<SignUserSummaryAll> ListAllUsers()
         {
-            List<SignUserSummaryAll> list = new List<SignUserSummaryAll>();
-            using (SqlConnection conn = new SqlConnection(ConnectionString))
-            using (SqlCommand cmd = new SqlCommand("dbo.SP_Sign_User_ListAll", conn))
+            return QueryList("dbo.SP_Sign_User_ListAll", null, r => new SignUserSummaryAll
             {
-                cmd.CommandType = CommandType.StoredProcedure;
-                conn.Open();
-                using (SqlDataReader r = cmd.ExecuteReader())
-                {
-                    while (r.Read())
-                    {
-                        list.Add(new SignUserSummaryAll
-                        {
-                            UserId = Convert.ToInt32(r["UserId"]),
-                            Username = r["Username"] == DBNull.Value ? "" : r["Username"].ToString(),
-                            FullName = r["FullName"].ToString(),
-                            EmployeeCode = r["EmployeeCode"] == DBNull.Value
-                                ? "" : r["EmployeeCode"].ToString(),
-                            IsRegistered = Convert.ToBoolean(r["IsRegistered"]),
-                            HasImage = Convert.ToBoolean(r["HasImage"])
-                        });
-                    }
-                }
-            }
-            return list;
+                UserId = Convert.ToInt32(r["UserId"]),
+                Username = Str(r, "Username"),
+                FullName = Str(r, "FullName"),
+                EmployeeCode = Str(r, "EmployeeCode"),
+                IsRegistered = Convert.ToBoolean(r["IsRegistered"]),
+                HasImage = Convert.ToBoolean(r["HasImage"])
+            });
         }
 
         // =========================================================
@@ -318,9 +260,8 @@ namespace VMS.HIS.Sign
         public static void UpdateSignatureImage(int userId, string password, byte[] pngBytes)
         {
             string hashB64 = HashPasswordForUser(userId, password);
-
-            using (SqlConnection conn = new SqlConnection(ConnectionString))
-            using (SqlCommand cmd = new SqlCommand("dbo.SP_Sign_User_UpdateSignatureImage", conn))
+            using (var conn = new SqlConnection(ConnectionString))
+            using (var cmd = new SqlCommand("dbo.SP_Sign_User_UpdateSignatureImage", conn))
             {
                 cmd.CommandType = CommandType.StoredProcedure;
                 cmd.Parameters.AddWithValue("@UserId", userId);
@@ -334,17 +275,11 @@ namespace VMS.HIS.Sign
 
         public static void DeleteSignatureImage(int userId, string password)
         {
-            string hashB64 = HashPasswordForUser(userId, password);
-
-            using (SqlConnection conn = new SqlConnection(ConnectionString))
-            using (SqlCommand cmd = new SqlCommand("dbo.SP_Sign_User_DeleteSignatureImage", conn))
+            ExecuteSp("dbo.SP_Sign_User_DeleteSignatureImage", new Dictionary<string, object>
             {
-                cmd.CommandType = CommandType.StoredProcedure;
-                cmd.Parameters.AddWithValue("@UserId", userId);
-                cmd.Parameters.AddWithValue("@PasswordHash", hashB64);
-                conn.Open();
-                cmd.ExecuteNonQuery();
-            }
+                { "@UserId", userId },
+                { "@PasswordHash", HashPasswordForUser(userId, password) }
+            }, cmd => cmd.ExecuteNonQuery());
         }
 
         /// <summary>
@@ -353,8 +288,8 @@ namespace VMS.HIS.Sign
         private static string HashPasswordForUser(int userId, string password)
         {
             string saltB64;
-            using (SqlConnection conn = new SqlConnection(ConnectionString))
-            using (SqlCommand cmd = new SqlCommand(
+            using (var conn = new SqlConnection(ConnectionString))
+            using (var cmd = new SqlCommand(
                 @"SELECT LEFT(sign_pass, CHARINDEX(':', sign_pass) - 1)
                   FROM dbo.dmuc_nhanvien WHERE id_nhanvien = @id", conn))
             {
@@ -367,8 +302,7 @@ namespace VMS.HIS.Sign
             }
 
             byte[] salt = Convert.FromBase64String(saltB64);
-            byte[] hash = CryptoHelper.HashPassword(password, salt);
-            return Convert.ToBase64String(hash);
+            return Convert.ToBase64String(CryptoHelper.HashPassword(password, salt));
         }
     }
 }

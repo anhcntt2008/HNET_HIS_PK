@@ -58,63 +58,54 @@ namespace VMS.HIS.Sign
         // 2. MÃ HÓA PRIVATE KEY BẰNG PASSWORD (AES-256-CBC)
         //    Key AES dẫn xuất từ password qua PBKDF2 (Rfc2898)
         // =========================================================
+        private const int Pbkdf2Iterations = 50000;
+        private const int AesKeySize = 32;   // 256-bit
+        private const int AesBlockSize = 16; // 128-bit IV
+
         public static void EncryptPrivateKey(
             byte[] privateKeyDer, string password,
             out byte[] encrypted, out byte[] iv, out byte[] salt)
         {
             salt = GenerateSalt(32);
-            iv = new byte[16];
-            using (RNGCryptoServiceProvider rng = new RNGCryptoServiceProvider())
-                rng.GetBytes(iv);
+            iv = GenerateSalt(AesBlockSize);
 
-            byte[] aesKey;
-            using (Rfc2898DeriveBytes kdf = new Rfc2898DeriveBytes(password, salt, 50000))
-                aesKey = kdf.GetBytes(32); // AES-256
-
-            using (Aes aes = Aes.Create())
+            using (Aes aes = CreateAes(password, salt, iv))
+            using (ICryptoTransform enc = aes.CreateEncryptor())
+            using (MemoryStream ms = new MemoryStream())
+            using (CryptoStream cs = new CryptoStream(ms, enc, CryptoStreamMode.Write))
             {
-                aes.Key = aesKey;
-                aes.IV = iv;
-                aes.Mode = CipherMode.CBC;
-                aes.Padding = PaddingMode.PKCS7;
-
-                using (ICryptoTransform enc = aes.CreateEncryptor())
-                using (MemoryStream ms = new MemoryStream())
-                using (CryptoStream cs = new CryptoStream(ms, enc, CryptoStreamMode.Write))
-                {
-                    cs.Write(privateKeyDer, 0, privateKeyDer.Length);
-                    cs.FlushFinalBlock();
-                    encrypted = ms.ToArray();
-                }
+                cs.Write(privateKeyDer, 0, privateKeyDer.Length);
+                cs.FlushFinalBlock();
+                encrypted = ms.ToArray();
             }
         }
 
         public static byte[] DecryptPrivateKey(
             byte[] encrypted, string password, byte[] iv, byte[] salt)
         {
-            byte[] aesKey;
-            using (Rfc2898DeriveBytes kdf = new Rfc2898DeriveBytes(password, salt, 50000))
-                aesKey = kdf.GetBytes(32);
-
-            using (Aes aes = Aes.Create())
+            using (Aes aes = CreateAes(password, salt, iv))
+            using (ICryptoTransform dec = aes.CreateDecryptor())
+            using (MemoryStream ms = new MemoryStream(encrypted))
+            using (CryptoStream cs = new CryptoStream(ms, dec, CryptoStreamMode.Read))
+            using (MemoryStream result = new MemoryStream())
             {
-                aes.Key = aesKey;
-                aes.IV = iv;
-                aes.Mode = CipherMode.CBC;
-                aes.Padding = PaddingMode.PKCS7;
-
-                using (ICryptoTransform dec = aes.CreateDecryptor())
-                using (MemoryStream ms = new MemoryStream(encrypted))
-                using (CryptoStream cs = new CryptoStream(ms, dec, CryptoStreamMode.Read))
-                using (MemoryStream result = new MemoryStream())
-                {
-                    byte[] buffer = new byte[4096];
-                    int read;
-                    while ((read = cs.Read(buffer, 0, buffer.Length)) > 0)
-                        result.Write(buffer, 0, read);
-                    return result.ToArray();
-                }
+                cs.CopyTo(result);
+                return result.ToArray();
             }
+        }
+
+        private static Aes CreateAes(string password, byte[] salt, byte[] iv)
+        {
+            byte[] key;
+            using (var kdf = new Rfc2898DeriveBytes(password, salt, Pbkdf2Iterations))
+                key = kdf.GetBytes(AesKeySize);
+
+            Aes aes = Aes.Create();
+            aes.Key = key;
+            aes.IV = iv;
+            aes.Mode = CipherMode.CBC;
+            aes.Padding = PaddingMode.PKCS7;
+            return aes;
         }
 
         // =========================================================

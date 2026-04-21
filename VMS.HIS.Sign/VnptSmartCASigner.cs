@@ -84,45 +84,11 @@ namespace VMS.HIS.Sign
             {
                 PdfStamper stamper = PdfStamper.CreateSignature(reader, ms, '\0', null, true);
                 PdfSignatureAppearance sap = stamper.SignatureAppearance;
-                sap.Reason = p.Reason;
-                sap.Location = p.Location;
-                sap.SignDate = DateTime.Now;
 
-                int page = p.PageNumber > 0
-                    ? Math.Min(p.PageNumber, reader.NumberOfPages)
-                    : reader.NumberOfPages;
-
-                fieldName = "sig_" + DateTime.Now.Ticks + "_" +
-                    Guid.NewGuid().ToString("N").Substring(0, 6);
-
-                sap.SetVisibleSignature(
-                    new iTextSharp.text.Rectangle(p.X, p.Y, p.X + p.Width, p.Y + p.Height),
-                    page, fieldName);
-
-                // Font + layout (tái dùng từ PdfSignerCore)
-                string fontPath = Path.Combine(
-                    Environment.GetFolderPath(Environment.SpecialFolder.Fonts), "arial.ttf");
-                BaseFont bfVN = File.Exists(fontPath)
-                    ? BaseFont.CreateFont(fontPath, BaseFont.IDENTITY_H, BaseFont.EMBEDDED)
-                    : BaseFont.CreateFont(BaseFont.HELVETICA, BaseFont.CP1252, BaseFont.NOT_EMBEDDED);
-
-                sap.Layer2Font = new iTextSharp.text.Font(bfVN, 8f);
-                sap.Layer2Text = string.Format(
-                    "Ký bởi: {0}\nSmartCA: {1}\nNgày: {2}\nLý do: {3}",
-                    p.DisplayFullName, _userId,
-                    DateTime.Now.ToString("dd/MM/yyyy HH:mm:ss"), p.Reason);
-
-                if (_signatureImage != null && _signatureImage.Length > 0)
-                {
-                    try
-                    {
-                        var img = iTextSharp.text.Image.GetInstance(_signatureImage);
-                        sap.SignatureRenderingMode =
-                            PdfSignatureAppearance.RenderingMode.GRAPHIC_AND_DESCRIPTION;
-                        sap.SignatureGraphic = img;
-                    }
-                    catch { }
-                }
+                string signText = PdfSignerCore.BuildSignText(
+                    p.DisplayFullName, "SmartCA: " + _userId, p.Reason);
+                PdfSignerCore.ConfigureAppearance(sap, reader, p, signText, _signatureImage);
+                fieldName = p.FieldName;
 
                 // Tạo placeholder với kích thước 8192 bytes cho chữ ký
                 IExternalSignatureContainer external = new ExternalBlankSignatureContainer(
@@ -252,72 +218,85 @@ namespace VMS.HIS.Sign
         }
 
         // =====================================================================
-        // OAuth2 token
+        // OAuth2 token - cache theo appId để không dùng nhầm token giữa các instance
         // =====================================================================
-        private static string _cachedToken;
-        private static DateTime _tokenExpiry;
+        private const int HttpTimeoutMs = 30000;
+        private static readonly Dictionary<string, CachedToken> _tokenCache =
+            new Dictionary<string, CachedToken>();
+        private static readonly object _tokenLock = new object();
+
+        private class CachedToken
+        {
+            public string Token;
+            public DateTime Expiry;
+        }
 
         private string GetAccessToken()
         {
-            if (!string.IsNullOrEmpty(_cachedToken) && DateTime.Now < _tokenExpiry)
-                return _cachedToken;
+            string cacheKey = _endpoint + "|" + _appId;
+            lock (_tokenLock)
+            {
+                CachedToken cached;
+                if (_tokenCache.TryGetValue(cacheKey, out cached)
+                    && !string.IsNullOrEmpty(cached.Token) && DateTime.Now < cached.Expiry)
+                    return cached.Token;
+            }
 
             string url = _endpoint + "/oauth2/v1/token";
             string body = string.Format(
                 "grant_type=client_credentials&client_id={0}&client_secret={1}",
                 Uri.EscapeDataString(_appId), Uri.EscapeDataString(_appSecret));
 
-            string response = HttpPostForm(url, body);
+            string response = HttpSend("POST", url, body, "application/x-www-form-urlencoded", null);
             var obj = JsonConvert.DeserializeObject<Dictionary<string, object>>(response);
             if (obj == null || !obj.ContainsKey("access_token"))
                 throw new Exception("Không lấy được access token VNPT SmartCA");
 
-            _cachedToken = obj["access_token"].ToString();
+            string token = obj["access_token"].ToString();
             int expiresIn = obj.ContainsKey("expires_in")
                 ? Convert.ToInt32(obj["expires_in"]) : 3600;
-            _tokenExpiry = DateTime.Now.AddSeconds(expiresIn - 60);
-            return _cachedToken;
+
+            lock (_tokenLock)
+            {
+                _tokenCache[cacheKey] = new CachedToken
+                {
+                    Token = token,
+                    Expiry = DateTime.Now.AddSeconds(expiresIn - 60)
+                };
+            }
+            return token;
         }
 
         // =====================================================================
-        // HTTP helpers
+        // HTTP helper (gộp POST JSON / POST form / GET)
         // =====================================================================
         private string HttpPost(string url, string jsonBody, string accessToken)
         {
-            var req = (HttpWebRequest)WebRequest.Create(url);
-            req.Method = "POST";
-            req.ContentType = "application/json";
-            req.Headers["Authorization"] = "Bearer " + accessToken;
-            req.Timeout = 30000;
-            byte[] data = Encoding.UTF8.GetBytes(jsonBody);
-            req.ContentLength = data.Length;
-            using (var s = req.GetRequestStream()) s.Write(data, 0, data.Length);
-            return ReadResponse(req);
+            return HttpSend("POST", url, jsonBody, "application/json", accessToken);
         }
 
         private string HttpGet(string url, string accessToken)
         {
-            var req = (HttpWebRequest)WebRequest.Create(url);
-            req.Method = "GET";
-            req.Headers["Authorization"] = "Bearer " + accessToken;
-            req.Timeout = 30000;
-            return ReadResponse(req);
+            return HttpSend("GET", url, null, null, accessToken);
         }
 
-        private string HttpPostForm(string url, string body)
+        private static string HttpSend(string method, string url, string body,
+            string contentType, string accessToken)
         {
             var req = (HttpWebRequest)WebRequest.Create(url);
-            req.Method = "POST";
-            req.ContentType = "application/x-www-form-urlencoded";
-            req.Timeout = 30000;
-            byte[] data = Encoding.UTF8.GetBytes(body);
-            req.ContentLength = data.Length;
-            using (var s = req.GetRequestStream()) s.Write(data, 0, data.Length);
-            return ReadResponse(req);
-        }
+            req.Method = method;
+            req.Timeout = HttpTimeoutMs;
+            if (!string.IsNullOrEmpty(accessToken))
+                req.Headers["Authorization"] = "Bearer " + accessToken;
 
-        private string ReadResponse(HttpWebRequest req)
-        {
+            if (body != null)
+            {
+                req.ContentType = contentType;
+                byte[] data = Encoding.UTF8.GetBytes(body);
+                req.ContentLength = data.Length;
+                using (var s = req.GetRequestStream()) s.Write(data, 0, data.Length);
+            }
+
             try
             {
                 using (var resp = (HttpWebResponse)req.GetResponse())
@@ -326,16 +305,9 @@ namespace VMS.HIS.Sign
             }
             catch (WebException wex)
             {
-                // Đọc error response
-                if (wex.Response != null)
-                {
-                    using (var sr = new StreamReader(wex.Response.GetResponseStream(), Encoding.UTF8))
-                    {
-                        string err = sr.ReadToEnd();
-                        throw new Exception("HTTP error: " + err, wex);
-                    }
-                }
-                throw;
+                if (wex.Response == null) throw;
+                using (var sr = new StreamReader(wex.Response.GetResponseStream(), Encoding.UTF8))
+                    throw new Exception("HTTP error: " + sr.ReadToEnd(), wex);
             }
         }
     }
