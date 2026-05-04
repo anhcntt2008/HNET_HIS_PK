@@ -36,6 +36,7 @@ using Shape = Aspose.Words.Drawing.Shape;
 using VNS.HIS.UI.NGOAITRU;
 using VMS.API.Binding.Class;
 using VMS.HIS.Sign;
+using Newtonsoft.Json;
 
 namespace VNS.HIS.UI.Forms.CanLamSang
 {
@@ -66,7 +67,7 @@ namespace VNS.HIS.UI.Forms.CanLamSang
         public frm_quanlycacphongchucnang_html(string serviceCode)
         {
             InitializeComponent();
-            Utility.SetVisualStyle(this); 
+            Utility.SetVisualStyle(this);
             timer1.Start();
             _log = LogManager.GetCurrentClassLogger();
             LoadLaserPrinters();
@@ -81,22 +82,22 @@ namespace VNS.HIS.UI.Forms.CanLamSang
             InitEvents();
             CauHinh();
             string thongtinsieuammat = THU_VIEN_CHUNG.Laygiatrithamsohethong("THONGSO_MAT", "0", false);
-            lblmaysieuam.Visible = txtmaysieuam.Visible = THU_VIEN_CHUNG.Laygiatrithamsohethong("HINHANH_MAYSIEUAM", "0", false) =="1"; 
+            lblmaysieuam.Visible = txtmaysieuam.Visible = THU_VIEN_CHUNG.Laygiatrithamsohethong("HINHANH_MAYSIEUAM", "0", false) == "1";
             if (_Code == "SA")
             {
                 lbltrucnc.Visible = lbldichkinh.Visible = lblvongmac.Visible = txttrucnc.Visible = txtvongmac.Visible = txtdichkinh.Visible = thongtinsieuammat == "1";
             }
             grdList.RootTable.Columns["cmdtrangthai"].Visible = THU_VIEN_CHUNG.Laygiatrithamsohethong("HINHANH_CHOPHEP_XACNHAN", "0", false) == "1";
-            grdList.RootTable.Columns["cmdThemThuocVT"].Visible = THU_VIEN_CHUNG.Laygiatrithamsohethong("HINHANH_CHOPHEPKETHUOCVATTU", "0", false) == "1"; 
+            grdList.RootTable.Columns["cmdThemThuocVT"].Visible = THU_VIEN_CHUNG.Laygiatrithamsohethong("HINHANH_CHOPHEPKETHUOCVATTU", "0", false) == "1";
             txtvongmac._OnSaveAs += txtvongmac__OnSaveAs;
             txtvongmac._OnShowData += txtvongmac__OnShowData;
             txtdichkinh._OnSaveAs += txtdichkinh__OnSaveAs;
             txtdichkinh._OnShowData += txtdichkinh__OnShowData;
             txtketluan._OnSaveAs += txtketluan__OnSaveAs;
-            txtketluan._OnShowData += txtketluan__OnShowData; 
-            txtmaysieuam._OnShowData+=txtmaysieuam__OnShowData;
+            txtketluan._OnShowData += txtketluan__OnShowData;
+            txtmaysieuam._OnShowData += txtmaysieuam__OnShowData;
             //txtNoiDung.Visible = globalVariables.IsAdmin;
-            webBrowser1.Url = new Uri(Application.StartupPath + @"\editor\ckeditor.html"); 
+            webBrowser1.Url = new Uri(Application.StartupPath + @"\editor\ckeditor.html");
             //timer2.Start();
             //timer2.Interval = 100000;
             txtthoigian.Visible =
@@ -109,38 +110,38 @@ namespace VNS.HIS.UI.Forms.CanLamSang
         private void FlowHinhanh()
         {
             cmdCapture.Visible = PropertyLib._FTPProperties.IsChupAnh;
-                switch (Utility.Int16Dbnull(PropertyLib._FTPProperties.SoluongAnh)) 
-                {
-                    case  1:
-                        pic1.Visible = true;
-                        pic2.Visible = false;
-                        pic3.Visible = false;
-                        pic4.Visible = false;
-                        break;
-                    case 2: 
-                         pic1.Visible = true;
-                         pic2.Visible = true;
-                        pic3.Visible = false;
-                        pic4.Visible = false;
-                        break;
-                    case 3: 
-                         pic1.Visible = true;
-                        pic2.Visible = true;
-                        pic3.Visible = true;
-                        pic4.Visible = false;
-                        break;
-                    case 4: 
-                         pic1.Visible = true;
-                        pic2.Visible = true;
-                        pic3.Visible = true;
-                        pic4.Visible = true;
-                        break;
+            switch (Utility.Int16Dbnull(PropertyLib._FTPProperties.SoluongAnh))
+            {
+                case 1:
+                    pic1.Visible = true;
+                    pic2.Visible = false;
+                    pic3.Visible = false;
+                    pic4.Visible = false;
+                    break;
+                case 2:
+                    pic1.Visible = true;
+                    pic2.Visible = true;
+                    pic3.Visible = false;
+                    pic4.Visible = false;
+                    break;
+                case 3:
+                    pic1.Visible = true;
+                    pic2.Visible = true;
+                    pic3.Visible = true;
+                    pic4.Visible = false;
+                    break;
+                case 4:
+                    pic1.Visible = true;
+                    pic2.Visible = true;
+                    pic3.Visible = true;
+                    pic4.Visible = true;
+                    break;
 
-                }
-                pic1.Size = new Size(Utility.Int16Dbnull(PropertyLib._FTPProperties.ChieuRong), Utility.Int16Dbnull(PropertyLib._FTPProperties.ChieuDai));
-                pic2.Size = new Size(Utility.Int16Dbnull(PropertyLib._FTPProperties.ChieuRong), Utility.Int16Dbnull(PropertyLib._FTPProperties.ChieuDai));
-                pic3.Size = new Size(Utility.Int16Dbnull(PropertyLib._FTPProperties.ChieuRong), Utility.Int16Dbnull(PropertyLib._FTPProperties.ChieuDai));
-                pic4.Size = new Size(Utility.Int16Dbnull(PropertyLib._FTPProperties.ChieuRong), Utility.Int16Dbnull(PropertyLib._FTPProperties.ChieuDai));
+            }
+            pic1.Size = new Size(Utility.Int16Dbnull(PropertyLib._FTPProperties.ChieuRong), Utility.Int16Dbnull(PropertyLib._FTPProperties.ChieuDai));
+            pic2.Size = new Size(Utility.Int16Dbnull(PropertyLib._FTPProperties.ChieuRong), Utility.Int16Dbnull(PropertyLib._FTPProperties.ChieuDai));
+            pic3.Size = new Size(Utility.Int16Dbnull(PropertyLib._FTPProperties.ChieuRong), Utility.Int16Dbnull(PropertyLib._FTPProperties.ChieuDai));
+            pic4.Size = new Size(Utility.Int16Dbnull(PropertyLib._FTPProperties.ChieuRong), Utility.Int16Dbnull(PropertyLib._FTPProperties.ChieuDai));
             //int height = (flowhinhanh.Height -20 )/4;
             //pic1.Height = pic3.Height = pic3.Height = pic4.Height = height;
         }
@@ -272,7 +273,7 @@ namespace VNS.HIS.UI.Forms.CanLamSang
             imgBox1._OnDeleteImage += imgBox1__OnDeleteImage;
             imgBox2._OnDeleteImage += imgBox2__OnDeleteImage;
             imgBox3._OnDeleteImage += imgBox3__OnDeleteImage;
-            imgBox4._OnDeleteImage += imgBox4__OnDeleteImage; 
+            imgBox4._OnDeleteImage += imgBox4__OnDeleteImage;
 
             imgBox1._OnViewImage += imgBox__OnViewImage;
             imgBox4._OnViewImage += imgBox__OnViewImage;
@@ -286,12 +287,12 @@ namespace VNS.HIS.UI.Forms.CanLamSang
             lnkAutoCorrect.Click += lnkAutoCorrect_Click;
             lnkDelFTPImages.Click += lnkDelFTPImages_Click;
             lnkGetImagesFromFTP.Click += lnkGetImagesFromFTP_Click;
-            cboLaserPrinters.SelectedIndexChanged += cboLaserPrinters_SelectedIndexChanged; 
-            txtvongmac.Init(); 
+            cboLaserPrinters.SelectedIndexChanged += cboLaserPrinters_SelectedIndexChanged;
+            txtvongmac.Init();
             txtdichkinh.Init();
 
         }
-     
+
         private void cboLaserPrinters_SelectedIndexChanged(object sender, EventArgs e)
         {
             cmdPrintRadio.Enabled = cboLaserPrinters.Items.Count > 0 && cboLaserPrinters.SelectedIndex >= 0;
@@ -513,7 +514,7 @@ namespace VNS.HIS.UI.Forms.CanLamSang
         #endregion
         public KcbLuotkham objLuotkham = null;
         public KcbDanhsachBenhnhan objBenhnhan = null;
-        public int idchidinhchitiet= -1;
+        public int idchidinhchitiet = -1;
         public int IdDichvuChitiet = -1;
         private readonly KCB_THAMKHAM _KCB_THAMKHAM = new KCB_THAMKHAM();
         private readonly KCB_KEDONTHUOC _KCB_KEDONTHUOC = new KCB_KEDONTHUOC();
@@ -549,11 +550,11 @@ namespace VNS.HIS.UI.Forms.CanLamSang
                 if (radDaXacNhan.Checked) trangthaiXacnhan = 4;
                 if (radChoXacNhan.Checked) trangthaiXacnhan = 3;
                 _mDKcbChidinhclsChitiet =
-                    SPs.HinhanhTimkiembnhan(id_benhnhan, maLuotkham, tenBenhnhan, trangthaiXacnhan,dtmFrom.Value,dtmTo.Value
+                    SPs.HinhanhTimkiembnhan(id_benhnhan, maLuotkham, tenBenhnhan, trangthaiXacnhan, dtmFrom.Value, dtmTo.Value
                         , Utility.Int32Dbnull(cboObjectType.SelectedValue, -1),
                         Utility.Int32Dbnull(cboPatientSex.SelectedValue, -1), _mStrMaDichvu, -1, globalVariables.MA_COSO).GetDataSet().Tables[0];
                 THU_VIEN_CHUNG.CreateXML(_mDKcbChidinhclsChitiet, "HINHANH.xml");
-                Utility.SetDataSourceForDataGridEx(grdList, _mDKcbChidinhclsChitiet, true, true,"", "");
+                Utility.SetDataSourceForDataGridEx(grdList, _mDKcbChidinhclsChitiet, true, true, "", "");
                 if (grdList.RowCount > 0)
                 {
                     Utility.SetMsg(lblMsg, "Mời bạn tiếp tục thực hiện công việc", false);
@@ -605,8 +606,8 @@ namespace VNS.HIS.UI.Forms.CanLamSang
                    Utility.sDbnull(_objKcbChidinhclsChitiet.IdChitietdichvu), Utility.sDbnull(txtMauchuan.Text.Trim()));
                 //save kieu ftp 
                 string fileurlKetqua = PropertyLib._FTPProperties.KetQuaFolder + "\\" + filenameKetqua;
-                crpt.ExportToDisk(CrystalDecisions.Shared.ExportFormatType.PortableDocFormat, fileurlKetqua +".pdf" );
-                frm_Preview_Sign frm = new frm_Preview_Sign(fileurlKetqua); 
+                crpt.ExportToDisk(CrystalDecisions.Shared.ExportFormatType.PortableDocFormat, fileurlKetqua + ".pdf");
+                frm_Preview_Sign frm = new frm_Preview_Sign(fileurlKetqua);
                 frm.ShowDialog();
                 //objForm.ShowDialog(); 
 
@@ -665,18 +666,18 @@ namespace VNS.HIS.UI.Forms.CanLamSang
                 toolUnAccept.Enabled = Utility.isValidGrid(grdList) &&
                                        Utility.Int32Dbnull(
                                            grdList.CurrentRow.Cells[KcbChidinhclsChitiet.Columns.TrangThai].Value) == 4;
-                toolUnAccept.Visible = globalVariables.IsAdmin; 
-                if(TabInfo.SelectedTab == tabCapNhap)
+                toolUnAccept.Visible = globalVariables.IsAdmin;
+                if (TabInfo.SelectedTab == tabCapNhap)
                 {
                     if (tabKetQua.SelectedTab == uiTabKetQuaChitiet)
                         webBrowser1.Visible = true;
                     else webBrowser1.Visible = false;
-                } 
+                }
                 else
                 {
                     webBrowser1.Visible = false;
-                }    
-                    
+                }
+
             }
             catch (Exception ex)
             {
@@ -693,17 +694,40 @@ namespace VNS.HIS.UI.Forms.CanLamSang
         /// <param name="sender"></param>
         /// <param name="e"></param>
         private void frm_quanlycacphongchucnang_Load(object sender, EventArgs e)
-        {
-            InitData();
-            ModifyCommand();
-            _log = LogManager.GetCurrentClassLogger();
-            _log.Trace("Form Load OK");
-            TabInfo.SelectedTab = tabDanhsach;
-            txtMaluotkham.Focus();
-            txtMaluotkham.SelectAll();
-            dtpPrintDate.Value = globalVariables.SysDate;
-            ContetWord("");
+        { 
+            try
+            {
+                InitData();
+                ModifyCommand();
+                _log = LogManager.GetCurrentClassLogger();
+                _log.Trace("Form Load OK");
+                TabInfo.SelectedTab = tabDanhsach;
+                txtMaluotkham.Focus();
+                txtMaluotkham.SelectAll();
+                dtpPrintDate.Value = globalVariables.SysDate;
+                ContetWord("");
+            }
+            catch(Exception ex)
+            {
+                _log.Trace(ex.Message);
+            } 
+            finally
+            {
+                    //= LoadConfig();
+                LoadScreens();
+            }
+           
             //  cmdSearchListRadio.PerformClick();
+        }
+        AppConfig appConfig = new AppConfig();
+        private static readonly string _pathConfig = "config.json";
+        public static AppConfig LoadConfig()
+        {
+            if (!File.Exists(_pathConfig))
+                return new AppConfig();
+
+            var json = File.ReadAllText(_pathConfig);
+            return JsonConvert.DeserializeObject<AppConfig>(json) ?? new AppConfig();
         }
 
         /// <summary>
@@ -720,7 +744,39 @@ namespace VNS.HIS.UI.Forms.CanLamSang
                 PropertyLib._FTPProperties.UID = Utility.sDbnull(objConfigRadio.UserName, "");
             }
         }
+        private void LoadScreens()
+        {
+            cboScreenCapture.Items.Clear();
 
+            foreach (Screen screen in Screen.AllScreens)
+            {
+                cboScreenCapture.Items.Add(new
+                {
+                    Display = $"{screen.DeviceName}",
+                    Screen = screen
+                });
+            }
+
+            cboScreenCapture.DisplayMember = "Display";
+            cboScreenCapture.ValueMember = "Screen";
+            for (int i = 0; i < cboScreenCapture.Items.Count; i++)
+            {
+                //var item = cboScreenCapture.Items[i];
+                //var screen = (Screen)item.GetType()
+                //    .GetProperty("Screen")
+                //    .GetValue(item);
+
+                //if (screen.DeviceName == saved)
+                //{
+                //    cboScreenCapture.SelectedIndex = i;
+                //    return;
+                //}
+            }
+
+            // fallback
+            if (cboScreenCapture.Items.Count > 0)
+                cboScreenCapture.SelectedIndex = 0;
+        }
 
         private void grdList_ApplyingFilter(object sender, CancelEventArgs e)
         {
@@ -757,9 +813,9 @@ namespace VNS.HIS.UI.Forms.CanLamSang
             }
             if (e.Column.Key == "cmdThemThuocVT")
             {
-               //kê thuốc vật tư cho bệnh nhân
+                //kê thuốc vật tư cho bệnh nhân
                 BeginDrug();
-             
+
             }
             if (e.Column.Key == "cmdtrangthai")
             {
@@ -784,12 +840,12 @@ namespace VNS.HIS.UI.Forms.CanLamSang
                         grdList.CurrentRow.BeginEdit();
                         grdList.CurrentRow.Cells["ten_trangthai"].Value = "Đã thực hiện";
                         grdList.CurrentRow.Cells["trang_thai"].Value = 4;
-                        grdList.CurrentRow.EndEdit(); 
-                         grdList.CurrentRow.Delete();
+                        grdList.CurrentRow.EndEdit();
+                        grdList.CurrentRow.Delete();
                     }
-                  
+
                 }
-              
+
 
 
             }
@@ -805,7 +861,7 @@ namespace VNS.HIS.UI.Forms.CanLamSang
                 var dr = grdList.CurrentRow.DataRow as DataRowView;
                 //Fill Infor
                 Utility.SetMsg(lblMsg, "Đang nạp thông tin bệnh nhân...", false);
-                txtMaluotkham.Text = Utility.sDbnull(dr[VKcbLuotkham.Columns.MaLuotkham], ""); 
+                txtMaluotkham.Text = Utility.sDbnull(dr[VKcbLuotkham.Columns.MaLuotkham], "");
                 txtTenBN.Text = Utility.sDbnull(dr[VKcbLuotkham.Columns.TenBenhnhan], "");
                 txtIdBenhnhan.Text = Utility.sDbnull(dr[VKcbLuotkham.Columns.IdBenhnhan], "");
                 txtGioitinh.Text = Utility.sDbnull(dr[VKcbLuotkham.Columns.GioiTinh], "");
@@ -861,9 +917,9 @@ namespace VNS.HIS.UI.Forms.CanLamSang
                 {
                     CheckImages(dr.Row);
                     Utility.SetMsg(lblMsg, "Đang download ảnh từ FTP...", false);
-                    LoadImage(imgBox1, Utility.sDbnull(dr["Local1"], ""),Utility.sDbnull(dr[VKcbChidinhcl.Columns.ImgPath1], ""));
+                    LoadImage(imgBox1, Utility.sDbnull(dr["Local1"], ""), Utility.sDbnull(dr[VKcbChidinhcl.Columns.ImgPath1], ""));
                     LoadImage(imgBox2, Utility.sDbnull(dr["Local2"], ""), Utility.sDbnull(dr[VKcbChidinhcl.Columns.ImgPath2], ""));
-                    LoadImage(imgBox3, Utility.sDbnull(dr["Local3"], ""),Utility.sDbnull(dr[VKcbChidinhcl.Columns.ImgPath3], ""));
+                    LoadImage(imgBox3, Utility.sDbnull(dr["Local3"], ""), Utility.sDbnull(dr[VKcbChidinhcl.Columns.ImgPath3], ""));
                     LoadImage(imgBox4, Utility.sDbnull(dr["Local4"], ""), Utility.sDbnull(dr[VKcbChidinhcl.Columns.ImgPath4], ""));
                 }
                 pic1.Tag = imgBox1.Tag;
@@ -872,7 +928,7 @@ namespace VNS.HIS.UI.Forms.CanLamSang
                 pic4.Tag = imgBox4.Tag;
                 _objKcbChidinhclsChitiet = KcbChidinhclsChitiet.FetchByID(Utility.Int32Dbnull(txtidchidinhchitiet.Text, -1));
                 DmucDichvuclsChitiet objDichvuchitiet = DmucDichvuclsChitiet.FetchByID(Utility.Int32Dbnull(txtIdDichvuChitiet.Text, -1));
-                txtketluan._Text = _objKcbChidinhclsChitiet.KetQua;  
+                txtketluan._Text = _objKcbChidinhclsChitiet.KetQua;
 
                 DataTable dtMauQk = clsHinhanh.HinhanhLaydanhsachMauKQtheoDichvuCLS(objDichvuchitiet.IdChitietdichvu);
                 txtMauKQ.Init(dtMauQk,
@@ -882,10 +938,10 @@ namespace VNS.HIS.UI.Forms.CanLamSang
                         QheDichvuMauketqua.Columns.MaMauKQ,
                         DmucChung.Columns.Ten
                     });
-               
+
                 new KCB_HinhAnh().UpdateXacNhanDaThucHien(_vIdChitietchidinh, 2);
                 ModifyButtonAssignDetail_Status();
-               
+
             }
             catch (Exception exception)
             {
@@ -894,6 +950,7 @@ namespace VNS.HIS.UI.Forms.CanLamSang
             finally
             {
                 LoadFileKetQua(Utility.Int32Dbnull(txtidchidinhchitiet.Text, -1));
+                LoadFilesForCurrentCase();
                 LoadThongtinthuchien(Utility.Int32Dbnull(txtidchidinhchitiet.Text, -1));
                 Utility.SetMsg(lblMsg, "Mời bạn tiếp tục làm việc...", false);
                 Cursor = Cursors.Default;
@@ -927,36 +984,36 @@ namespace VNS.HIS.UI.Forms.CanLamSang
                 txtIdKham.Text = Utility.sDbnull(dr[VKcbChidinhcl.Columns.IdKham], "");
                 txtidchidinhchitiet.Text = Utility.sDbnull(dr[VKcbChidinhcl.Columns.IdChitietchidinh], "");
                 txtIdDichvuChitiet.Text = Utility.sDbnull(dr[VKcbChidinhcl.Columns.IdChitietdichvu], "");
-               idchidinhchitiet = Utility.Int32Dbnull (dr[VKcbChidinhcl.Columns.IdChitietchidinh], "-1");
-               IdDichvuChitiet = Utility.Int32Dbnull(dr[VKcbChidinhcl.Columns.IdChitietdichvu], "-1");
+                idchidinhchitiet = Utility.Int32Dbnull(dr[VKcbChidinhcl.Columns.IdChitietchidinh], "-1");
+                IdDichvuChitiet = Utility.Int32Dbnull(dr[VKcbChidinhcl.Columns.IdChitietdichvu], "-1");
                 txtTendichvu.Text = Utility.sDbnull(dr[VKcbChidinhcl.Columns.TenChitietdichvu], "");
                 txtPhongchidinh.Text = Utility.sDbnull(dr[VKcbChidinhcl.Columns.TenPhongchidinh], "");
                 txtBSChidinh.Text = Utility.sDbnull(dr[VKcbChidinhcl.Columns.TenBacsiChidinh], "");
                 txtChanDoan.Text = Utility.sDbnull(dr[VKcbLuotkham.Columns.ChanDoan], "");
                 chkXacnhan.Checked = Utility.ByteDbnull(dr[VKcbChidinhcl.Columns.TrangThai], 0) == 4;
-             //lấy thông tin kê đơn
-                 m_dtPresDetail = _KCB_THAMKHAM.LayDSachThuocTheoIdChidinhChitiet(Utility.Int32Dbnull(dr[VKcbLuotkham.Columns.IdBenhnhan], -1),
-                                                   Utility.sDbnull(dr[VKcbLuotkham.Columns.MaLuotkham], ""),
-                                                   idchidinhchitiet);
-               
-          
-               Utility.SetDataSourceForDataGridEx(grdPresDetail, m_dtPresDetail, false, true, "",
-                                              KcbDonthuocChitiet.Columns.SttIn);
+                //lấy thông tin kê đơn
+                m_dtPresDetail = _KCB_THAMKHAM.LayDSachThuocTheoIdChidinhChitiet(Utility.Int32Dbnull(dr[VKcbLuotkham.Columns.IdBenhnhan], -1),
+                                                  Utility.sDbnull(dr[VKcbLuotkham.Columns.MaLuotkham], ""),
+                                                  idchidinhchitiet);
+
+
+                Utility.SetDataSourceForDataGridEx(grdPresDetail, m_dtPresDetail, false, true, "",
+                                               KcbDonthuocChitiet.Columns.SttIn);
                 //kê đơn
                 objLuotkham = new Select().From(KcbLuotkham.Schema)
                   .Where(KcbLuotkham.Columns.MaLuotkham).IsEqualTo(Utility.sDbnull(dr[VKcbLuotkham.Columns.MaLuotkham], ""))
                   .And(KcbLuotkham.Columns.IdBenhnhan).IsEqualTo(Utility.Int64Dbnull(dr[VKcbLuotkham.Columns.IdBenhnhan], "")).ExecuteSingle<KcbLuotkham>();
-             
-              //  DataTable dtkt = SPs.KcbGetthongtinLuotkham(Utility.sDbnull(dr[VKcbLuotkham.Columns.MaLuotkham], ""), Utility.Int64Dbnull (dr[VKcbLuotkham.Columns.IdBenhnhan], "")).GetDataSet().Tables[0];
+
+                //  DataTable dtkt = SPs.KcbGetthongtinLuotkham(Utility.sDbnull(dr[VKcbLuotkham.Columns.MaLuotkham], ""), Utility.Int64Dbnull (dr[VKcbLuotkham.Columns.IdBenhnhan], "")).GetDataSet().Tables[0];
                 if (objLuotkham == null)
                 {
                     Utility.ShowMsg("Không tồn tại bệnh nhân! Bạn cần nạp lại thông tin dữ liệu", "Thông Báo");
                     return;
                 }
                 objBenhnhan = KcbDanhsachBenhnhan.FetchByID(objLuotkham.IdBenhnhan);
-               //kiểm tra bệnh nhân có đơn thuốc chưa, nếu co rồi cảnh báo sửa đơn
-                    ThemMoiDonThuoc();
-                
+                //kiểm tra bệnh nhân có đơn thuốc chưa, nếu co rồi cảnh báo sửa đơn
+                ThemMoiDonThuoc();
+
 
             }
             catch (Exception exception)
@@ -976,8 +1033,8 @@ namespace VNS.HIS.UI.Forms.CanLamSang
         {
             try
             {
-               
-                if(objLuotkham != null && objBenhnhan != null)
+
+                if (objLuotkham != null && objBenhnhan != null)
                 {
                     // KeDonThuocTheoDoiTuong();
                     var frm = new frm_KCB_KE_DONTHUOC("THUOC");
@@ -1001,10 +1058,10 @@ namespace VNS.HIS.UI.Forms.CanLamSang
 
                     if (!frm.m_blnCancel)
                     {
-                        LayThongTinDonThuoc(Utility.Int32Dbnull( objLuotkham.IdBenhnhan), Utility.sDbnull(objLuotkham.MaLuotkham), Utility.Int32Dbnull(idchidinhchitiet));
+                        LayThongTinDonThuoc(Utility.Int32Dbnull(objLuotkham.IdBenhnhan), Utility.sDbnull(objLuotkham.MaLuotkham), Utility.Int32Dbnull(idchidinhchitiet));
                     }
                 }
-              
+
             }
             catch (Exception exception)
             {
@@ -1012,7 +1069,7 @@ namespace VNS.HIS.UI.Forms.CanLamSang
             }
             finally
             {
-              
+
             }
         }
         private bool Donthuoc_DangXacnhan(int pres_id)
@@ -1054,7 +1111,7 @@ namespace VNS.HIS.UI.Forms.CanLamSang
                             var frm = new frm_KCB_KE_DONTHUOC("THUOC");
                             frm.em_Action = action.Update;
                             frm._Chandoan = txtChanDoan.Text;
-                            
+
                             frm.noitru = 0;
                             frm.objLuotkham = objLuotkham;
                             frm.id_kham = Utility.Int32Dbnull(-1);
@@ -1090,11 +1147,11 @@ namespace VNS.HIS.UI.Forms.CanLamSang
             }
             finally
             {
-               
+
             }
         }
-         
-         DataTable dtKetquaEkip = new DataTable();
+
+        DataTable dtKetquaEkip = new DataTable();
         private void LoadThongtinthuchien(long idChiTietChiDinh)
         {
             try
@@ -1129,9 +1186,9 @@ namespace VNS.HIS.UI.Forms.CanLamSang
                         txtMauKQ._Text = objKetquaHa.NameFile;
                         txtMauchuan.Text = objKetquaHa.NameFile;
                     }
-                    txttrucnc.Text = Utility.sDbnull(objKetquaHa.TrucNc,"");
-                    txtvongmac.Text = Utility.sDbnull(objKetquaHa.MatVongmac,"");
-                    txtdichkinh.Text = Utility.sDbnull(objKetquaHa.MatDichkinh,"");
+                    txttrucnc.Text = Utility.sDbnull(objKetquaHa.TrucNc, "");
+                    txtvongmac.Text = Utility.sDbnull(objKetquaHa.MatVongmac, "");
+                    txtdichkinh.Text = Utility.sDbnull(objKetquaHa.MatDichkinh, "");
                     txtdanhmucketqua.SetId(objKetquaHa.IdMauketqua);
                     DynamicValue objDynamicValue = DynamicValue.FetchByID(objKetquaHa.IdMauketqua);
                     if (objDynamicValue != null)
@@ -1153,7 +1210,7 @@ namespace VNS.HIS.UI.Forms.CanLamSang
             {
                 Utility.ShowMsg("Không tồn tại File" + exception.Message);
             }
-            
+
         }
         private void FillDynamicValues()
         {
@@ -1258,17 +1315,17 @@ namespace VNS.HIS.UI.Forms.CanLamSang
                     chkXacnhan.Checked = true;
                 }
                 else
-                { 
-                    if(!Utility.isValidGrid(grdList)) return;
-                    cmdSaveAndAccept.Enabled = Utility.Int32Dbnull(grdList.CurrentRow.Cells[KcbChidinhclsChitiet.Columns.TrangThai].Value, 0) <=3;
+                {
+                    if (!Utility.isValidGrid(grdList)) return;
+                    cmdSaveAndAccept.Enabled = Utility.Int32Dbnull(grdList.CurrentRow.Cells[KcbChidinhclsChitiet.Columns.TrangThai].Value, 0) <= 3;
                     cmdSave.Enabled = Utility.Int32Dbnull(grdList.CurrentRow.Cells[KcbChidinhclsChitiet.Columns.TrangThai].Value, 0) <= 3;
                     chkXacnhan.Checked = Utility.Int32Dbnull(grdList.CurrentRow.Cells[KcbChidinhclsChitiet.Columns.TrangThai].Value, 0) >= 2;
                 }
             }
             catch (Exception ex)
             {
-                
-                    Utility.ShowMsg(ex.ToString());
+
+                Utility.ShowMsg(ex.ToString());
             }
         }
 
@@ -1278,8 +1335,8 @@ namespace VNS.HIS.UI.Forms.CanLamSang
         private void ResetImages()
         {
             imgBox1._img.Source = null;
-            imgBox1.Tag = "";            
-            
+            imgBox1.Tag = "";
+
             imgBox4._img.Source = null;
             imgBox4.Tag = "";
 
@@ -1412,23 +1469,35 @@ namespace VNS.HIS.UI.Forms.CanLamSang
         {
             try
             {
-                string eMessage = "";
-                byte[] _byteFile = File.ReadAllBytes(sourcePath);
-                FileData objFileData = new FileData();
-                objFileData.FileGroup = "CDHA";
-                objFileData.FileName = Path.GetFileName(sourcePath);
-                objFileData.FilePath = string.Format("{0}/{1}",objLuotkham.MaLuotkham,txtidchidinhchitiet.Text) ;
-                objFileData.FileBase64 = Convert.ToBase64String(_byteFile, 0, _byteFile.Length,
-                    Base64FormattingOptions.InsertLineBreaks);
-                bool kt = fileBusiness.WriteFileServer(objFileData, ref eMessage);
-                if (kt)
+                if (string.IsNullOrEmpty(sourcePath)) return "";
+                if (File.Exists(sourcePath))
                 {
-                    _log.Trace("Đẩy file thành công lên server: " + eMessage);
+                    string eMessage = "";
+                    byte[] _byteFile = File.ReadAllBytes(sourcePath);
+                    FileData objFileData = new FileData();
+                    objFileData.FileGroup = "CDHA";
+                    objFileData.FileName = Path.GetFileName(sourcePath);
+                    objFileData.FilePath = string.Format("{0}/{1}", objLuotkham.MaLuotkham, txtidchidinhchitiet.Text);
+                    objFileData.FileBase64 = Convert.ToBase64String(_byteFile, 0, _byteFile.Length,
+                        Base64FormattingOptions.InsertLineBreaks);
+                    bool kt = fileBusiness.WriteFileServer(objFileData, ref eMessage);
+                    if (kt)
+                    {
+                        _log.Trace("Đẩy file thành công lên server: " + eMessage);
+                    }
+                    else
+                    {
+                        _log.Error("Đẩy file không thành công lên server: " + eMessage);
+                    }
+                    return objFileData.FilePath + "/" + objFileData.FileName;
+
                 }
                 else
                 {
-                    _log.Error("Đẩy file không thành công lên server: " + eMessage);
+                    _log.Trace("Không tồn tại file theo url:  " + sourcePath);
+                    return "";
                 }
+
                 //if (Utility.DoTrim(sourcePath) == "" || !File.Exists(sourcePath)) return "";
                 //string newDirName = txtidchidinhchitiet.Text;
                 //string ftpCurrentDirectory = FtpClientCurrentDirectory + newDirName;
@@ -1438,7 +1507,7 @@ namespace VNS.HIS.UI.Forms.CanLamSang
                 //string uploadDirectory = string.Format("{0}/{1}", ftpCurrentDirectory, fileName);
                 //FtpClient.CurrentDirectory = FtpClientCurrentDirectory;
                 //FtpClient.Upload(sourcePath, uploadDirectory);
-                return objFileData.FilePath +"/"+objFileData.FileName;
+
             }
             catch (Exception ex)
             {
@@ -1456,17 +1525,17 @@ namespace VNS.HIS.UI.Forms.CanLamSang
                 objFileData.FileGroup = "CDHA";
                 objFileData.FileName = sFileName;
                 objFileData.FilePath = string.Format("{0}/{1}", objLuotkham.MaLuotkham, txtidchidinhchitiet.Text);
-                objFileData.FileBase64 = Convert.ToBase64String(_byteFile, 0, _byteFile.Length, 
+                objFileData.FileBase64 = Convert.ToBase64String(_byteFile, 0, _byteFile.Length,
                     Base64FormattingOptions.InsertLineBreaks);
-                bool kt = fileBusiness.WriteFileServer(objFileData,ref eMessage);
+                bool kt = fileBusiness.WriteFileServer(objFileData, ref eMessage);
                 if (kt)
                 {
                     _log.Trace("Đẩy file thành công lên server: " + eMessage);
-                } 
+                }
                 else
                 {
                     _log.Error("Đẩy file không thành công lên server: " + eMessage);
-                }    
+                }
                 //if (Utility.DoTrim(sourcePath) == "" || !File.Exists(sourcePath)) return "";
                 //string newDirName = txtidchidinhchitiet.Text;
                 //string ftpCurrentDirectory = FtpClientCurrentDirectory + newDirName;
@@ -1534,15 +1603,15 @@ namespace VNS.HIS.UI.Forms.CanLamSang
                         _objKcbChidinhclsChitiet.ImgPath4 = UploadFile(Utility.sDbnull(pic4.Tag, ""), Utility.sDbnull(pic4.Tag, ""));
 
                         Utility.SetMsg(lblMsg, "Đang cập nhật ảnh trên Local...", false);
-                        Try2CopyImages2Local(Utility.sDbnull(pic1.Tag, ""), _objKcbChidinhclsChitiet.ImgPath1,ref _localpath1);
+                        Try2CopyImages2Local(Utility.sDbnull(pic1.Tag, ""), _objKcbChidinhclsChitiet.ImgPath1, ref _localpath1);
                         Try2CopyImages2Local(Utility.sDbnull(pic2.Tag, ""), _objKcbChidinhclsChitiet.ImgPath2, ref _localpath2);
                         Try2CopyImages2Local(Utility.sDbnull(pic3.Tag, ""), _objKcbChidinhclsChitiet.ImgPath3, ref _localpath3);
-                        Try2CopyImages2Local(Utility.sDbnull(pic4.Tag, ""), _objKcbChidinhclsChitiet.ImgPath4,  ref _localpath4);
+                        Try2CopyImages2Local(Utility.sDbnull(pic4.Tag, ""), _objKcbChidinhclsChitiet.ImgPath4, ref _localpath4);
 
                         imgBox1.Tag = _localpath1;
                         imgBox2.Tag = _localpath2;
                         imgBox3.Tag = _localpath3;
-                        imgBox4.Tag = _localpath4; 
+                        imgBox4.Tag = _localpath4;
 
                         Utility.SetMsg(lblMsg, "Đang xóa ảnh khỏi Local...", false);
                         Try2DelImageOnLocal(local1);
@@ -1573,7 +1642,7 @@ namespace VNS.HIS.UI.Forms.CanLamSang
                 _objKcbChidinhclsChitiet.IdBacsiThuchien = globalVariables.gv_intIDNhanvien;  // đây sẽ là người đọc kết quả 
                 _objKcbChidinhclsChitiet.TenMaytao = Utility.sDbnull(txtmaysieuam.myCode, "");
                 _objKcbChidinhclsChitiet.KetQua = txtketluan.Text.Trim();
-                _objKcbChidinhclsChitiet.TrangThai = (byte?) (chkXacnhan.Checked ? 4 : 3);
+                _objKcbChidinhclsChitiet.TrangThai = (byte?)(chkXacnhan.Checked ? 4 : 3);
                 _objKcbChidinhclsChitiet.NguoiThuchien = Utility.sDbnull(txtnguoithuchien.MyCode);// đây sẽ là người thực hiện 
                 _objKcbChidinhclsChitiet.NgayThuchien = _objKcbChidinhclsChitiet.NgayThuchien ?? THU_VIEN_CHUNG.GetSysDateTime();
                 return _objKcbChidinhclsChitiet;
@@ -1594,7 +1663,7 @@ namespace VNS.HIS.UI.Forms.CanLamSang
                 Utility.SetMsg(lblMsg, "Bạn cần chọn dịch vụ cần nhập kết quả trước khi Lưu", true);
                 TabInfo.SelectedTab = tabDanhsach;
                 return false;
-            }  
+            }
             //if (_objKcbChidinhclsChitiet.NgayBatdauTh != null
             //    && (_objKcbChidinhclsChitiet.NgayBatdauTh - THU_VIEN_CHUNG.GetSysDateTime()).Value.TotalMinutes <= Utility.Int32Dbnull(THU_VIEN_CHUNG.Laygiatrithamsohethong("HINHANH_THOIGIAN_THUCHIEN", "3", false)))
             //{
@@ -1635,7 +1704,7 @@ namespace VNS.HIS.UI.Forms.CanLamSang
                         cmdPrintRadio_Click(cmdPrintRadio, e);
                     cmdsaveEkip.PerformClick();
                     BeginExam();
-                } 
+                }
             }
             catch (Exception ex)
             {
@@ -1643,7 +1712,7 @@ namespace VNS.HIS.UI.Forms.CanLamSang
                 throw;
             }
         }
-     
+
         private bool SaveResult()
         {
             try
@@ -1658,6 +1727,7 @@ namespace VNS.HIS.UI.Forms.CanLamSang
                 if (_actionResult == ActionResult.Success)
                 {
                     UpdateDataTable(objAssignDetail);
+                    UploadAndRegisterAllFiles();
                     string jSonString = Utility.MyClassToJson(objAssignDetail);
                     THU_VIEN_CHUNG.Log(this.Name, globalVariables.UserName, string.Format("Cập nhập thành công thông tin thực hiện CDHA: {0} ", jSonString), action.Update, "UI");
                 }
@@ -1665,7 +1735,7 @@ namespace VNS.HIS.UI.Forms.CanLamSang
                     return false;
                 return true;
             }
-            catch(Exception ex)
+            catch (Exception ex)
             {
                 _log.Trace("SaveResult: " + ex.Message);
                 return false;
@@ -1729,7 +1799,7 @@ namespace VNS.HIS.UI.Forms.CanLamSang
                 dr["snguoi_thuchien"] = txtnguoithuchien.Text;
                 dr["nguoi_thuchien"] = txtnguoithuchien.MyCode;
                 dr["ten_maytao"] = txtmaysieuam.myCode;
-              
+
                 //_mDKcbChidinhclsChitiet.AcceptChanges();
             }
             catch (Exception ex)
@@ -1763,12 +1833,12 @@ namespace VNS.HIS.UI.Forms.CanLamSang
                                       DmucNhanvien.Columns.MaNhanvien,
                                       DmucNhanvien.Columns.TenNhanvien
                                   });
-               DataBinding.BindDataCombobox(cboObjectType, THU_VIEN_CHUNG.LaydanhsachDoituongKcb(),
-               DmucDoituongkcb.Columns.IdDoituongKcb, DmucDoituongkcb.Columns.TenDoituongKcb, "---Đối tượng KCB---",
-               true); 
-                txtmaysieuam.Init(); 
+                DataBinding.BindDataCombobox(cboObjectType, THU_VIEN_CHUNG.LaydanhsachDoituongKcb(),
+                DmucDoituongkcb.Columns.IdDoituongKcb, DmucDoituongkcb.Columns.TenDoituongKcb, "---Đối tượng KCB---",
+                true);
+                txtmaysieuam.Init();
                 txtVitrithuchien.Init();
-                txtNhanvien.Init(data, new List<string>() {DmucNhanvien.Columns.IdNhanvien, DmucNhanvien.Columns.MaNhanvien, DmucNhanvien.Columns.TenNhanvien});
+                txtNhanvien.Init(data, new List<string>() { DmucNhanvien.Columns.IdNhanvien, DmucNhanvien.Columns.MaNhanvien, DmucNhanvien.Columns.TenNhanvien });
                 LoadMauKetQua();
             }
             catch (Exception ex)
@@ -1785,9 +1855,9 @@ namespace VNS.HIS.UI.Forms.CanLamSang
                        .IsEqualTo(1)
                        .ExecuteDataSet()
                        .Tables[0];
-            txtdanhmucketqua.Init(dt, new List<string>() { DynamicValue.Columns.Id, DynamicValue.Columns.Ma, DynamicValue.Columns.Giatri }); 
+            txtdanhmucketqua.Init(dt, new List<string>() { DynamicValue.Columns.Id, DynamicValue.Columns.Ma, DynamicValue.Columns.Giatri });
             txtdanhmucketqua.SetId(-1);
-          
+
         }
         private string GetAsssignDetailStatus(int assginDetailStatus)
         {
@@ -1812,7 +1882,7 @@ namespace VNS.HIS.UI.Forms.CanLamSang
             }
             return assginDetailStatusName;
         }
-        
+
         private void LoadImage(ImgBox pImage, string mylocalImage, string imgPath)
         {
             string eMessage = "";
@@ -1833,7 +1903,7 @@ namespace VNS.HIS.UI.Forms.CanLamSang
                     objFileData.FilePath = imgPath;
                     objFileData.FileBase64 = "";
                     FileDetail fileDetail = fileBusiness.GetFileServer(objFileData, ref eMessage);
-                    if(fileDetail != null)
+                    if (fileDetail != null)
                     {
                         string sPath1 = string.Format(@"{0}\{1}", _baseDirectory, imgPath);
                         File.WriteAllBytes(sPath1, fileDetail.fileByte);
@@ -1841,7 +1911,7 @@ namespace VNS.HIS.UI.Forms.CanLamSang
                         pImage.LoadIMg();
                         pImage.Tag = sPath1;
                         _log.Trace("load anh thu 1");
-                    }                         
+                    }
                     else //Ảnh trên chính máy tính này
                     {
                         pImage.fullName = imgPath;
@@ -1986,13 +2056,13 @@ namespace VNS.HIS.UI.Forms.CanLamSang
             int sourceWidth = imgToResize.Width;
             int sourceHeight = imgToResize.Height;
 
-            float nPercentW = (size.Width/(float) sourceWidth);
-            float nPercentH = (size.Height/(float) sourceHeight);
+            float nPercentW = (size.Width / (float)sourceWidth);
+            float nPercentH = (size.Height / (float)sourceHeight);
 
             float nPercent = nPercentH < nPercentW ? nPercentH : nPercentW;
 
-            var destWidth = (int) (sourceWidth*nPercent);
-            var destHeight = (int) (sourceHeight*nPercent);
+            var destWidth = (int)(sourceWidth * nPercent);
+            var destHeight = (int)(sourceHeight * nPercent);
 
             var b = new Bitmap(destWidth, destHeight);
             Graphics g = Graphics.FromImage(b);
@@ -2016,7 +2086,7 @@ namespace VNS.HIS.UI.Forms.CanLamSang
                 cmdSave.Enabled = !string.IsNullOrEmpty(txtMaluotkham.Text);
                 cmdSaveAndAccept.Enabled = !string.IsNullOrEmpty(txtMaluotkham.Text);
                 cmdPrintRadio.Enabled = !string.IsNullOrEmpty(txtMaluotkham.Text);
-                cmdSaveBookMark.Enabled = !string.IsNullOrEmpty(txtMaluotkham.Text); 
+                cmdSaveBookMark.Enabled = !string.IsNullOrEmpty(txtMaluotkham.Text);
                 ModifyButtonAssignDetail_Status();
             }
             catch (Exception exception)
@@ -2027,20 +2097,20 @@ namespace VNS.HIS.UI.Forms.CanLamSang
 
         #endregion
 
-       //// private void InPhieuHinhAnh(int idChitietchidinh)
-       // {
-       //     //m_dtReportHinhanh =
-       //     //    SPs.YhhqPhieuHinhAnh(id_chitietchidinh).GetDataSet().Tables[0];
-       //     //if (m_dtReportHinhanh.Rows.Count <= 0)
-       //     //{
-       //     //    Utility.ShowMsg("Không tìm thấy thông tin của bản ghi", "Thông báo");
-       //     //    return;
-       //     //}
-       //     //Utility.UpdateLogotoDatatable(ref m_dtReportHinhanh);
-       //     //ProcessData_SIEUAM(ref m_dtReportHinhanh);
-       //     //BC_HinhAnh.HA_PhieuKetQua(mabaocao, m_dtReportHinhanh,
-       //     //    txtTieuDe.Text, globalVariables.SysDate);
-       // }
+        //// private void InPhieuHinhAnh(int idChitietchidinh)
+        // {
+        //     //m_dtReportHinhanh =
+        //     //    SPs.YhhqPhieuHinhAnh(id_chitietchidinh).GetDataSet().Tables[0];
+        //     //if (m_dtReportHinhanh.Rows.Count <= 0)
+        //     //{
+        //     //    Utility.ShowMsg("Không tìm thấy thông tin của bản ghi", "Thông báo");
+        //     //    return;
+        //     //}
+        //     //Utility.UpdateLogotoDatatable(ref m_dtReportHinhanh);
+        //     //ProcessData_SIEUAM(ref m_dtReportHinhanh);
+        //     //BC_HinhAnh.HA_PhieuKetQua(mabaocao, m_dtReportHinhanh,
+        //     //    txtTieuDe.Text, globalVariables.SysDate);
+        // }
 
         private void cmdSaveAndAccept_Click(object sender, EventArgs e)
         {
@@ -2054,6 +2124,7 @@ namespace VNS.HIS.UI.Forms.CanLamSang
         }
         private void frm_quanlycacphongchucnang_FormClosing(object sender, FormClosingEventArgs e)
         {
+            StopFolderWatcher();
             // SaveConfigCls();
         }
         private void radChuaXacNhan_CheckedChanged(object sender, EventArgs e)
@@ -2106,14 +2177,14 @@ namespace VNS.HIS.UI.Forms.CanLamSang
                     cboLaserPrinters.Focus();
                     return;
                 }
-                DataRow[] arrDr =  _mDKcbChidinhclsChitiet.Select("id_chitietchidinh=" +  Utility.Int32Dbnull(txtidchidinhchitiet.Text, -1));
+                DataRow[] arrDr = _mDKcbChidinhclsChitiet.Select("id_chitietchidinh=" + Utility.Int32Dbnull(txtidchidinhchitiet.Text, -1));
                 _dtData = _mDKcbChidinhclsChitiet.Clone();
                 if (arrDr.Length > 0)
                     _dtData = arrDr.CopyToDataTable();
-                if (!_dtData.Columns.Contains("img1")) _dtData.Columns.Add("img1", typeof (byte[]));
-                if (!_dtData.Columns.Contains("img2")) _dtData.Columns.Add("img2", typeof (byte[]));
-                if (!_dtData.Columns.Contains("img3")) _dtData.Columns.Add("img3", typeof (byte[]));
-                if (!_dtData.Columns.Contains("img4")) _dtData.Columns.Add("img4", typeof (byte[]));
+                if (!_dtData.Columns.Contains("img1")) _dtData.Columns.Add("img1", typeof(byte[]));
+                if (!_dtData.Columns.Contains("img2")) _dtData.Columns.Add("img2", typeof(byte[]));
+                if (!_dtData.Columns.Contains("img3")) _dtData.Columns.Add("img3", typeof(byte[]));
+                if (!_dtData.Columns.Contains("img4")) _dtData.Columns.Add("img4", typeof(byte[]));
                 if (!_dtData.Columns.Contains("noi_dung")) _dtData.Columns.Add("noi_dung", typeof(string));
                 if (!_dtData.Columns.Contains("ket_luan")) _dtData.Columns.Add("ket_luan", typeof(string));
 
@@ -2160,8 +2231,8 @@ namespace VNS.HIS.UI.Forms.CanLamSang
                         objKetquaHa.ContentHtml = webBrowser1.Document.InvokeScript("getValue").ToString();
                         objKetquaHa.IdMauketqua = -1;
                         objKetquaHa.TrucNc = Utility.sDbnull(txttrucnc.Text);
-                        objKetquaHa.MatVongmac = Utility.sDbnull(txtvongmac.Text); 
-                        objKetquaHa.MatDichkinh = Utility.sDbnull(txtdichkinh.Text); 
+                        objKetquaHa.MatVongmac = Utility.sDbnull(txtvongmac.Text);
+                        objKetquaHa.MatDichkinh = Utility.sDbnull(txtdichkinh.Text);
                         objKetquaHa.Save();
                         if (!_dtData.Columns.Contains("Rtf")) _dtData.Columns.Add("Rtf", typeof(string));
                         if (!_dtData.Columns.Contains("ket_luan")) _dtData.Columns.Add("ket_luan", typeof(string));
@@ -2201,8 +2272,8 @@ namespace VNS.HIS.UI.Forms.CanLamSang
                     "ID_BENHNHAN",
                     "TEN_BENHNHAN",
                     "DIA_CHI",
-                    "DOITUONG_KCB", 
-                    "NGHE_NGHIEP", 
+                    "DOITUONG_KCB",
+                    "NGHE_NGHIEP",
                     "DIEN_THOAI",
                     "NOI_CHIDINH",
                     "BACSY_CHIDINH",
@@ -2217,8 +2288,8 @@ namespace VNS.HIS.UI.Forms.CanLamSang
                     "Ket_qua",
                     "KET_LUAN",
                     "DE_NGHI",
-                    "NGAYTHANGNAM",  
-                    "NGAYTHUCHIEN", 
+                    "NGAYTHANGNAM",
+                    "NGAYTHUCHIEN",
                     "sNGAYTHUCHIEN",
                     "DIADIEM_THOIGIAN",
                     "img1",
@@ -2236,7 +2307,7 @@ namespace VNS.HIS.UI.Forms.CanLamSang
                     Utility.sDbnull(drData["ID_BENHNHAN"], ""),
                     Utility.sDbnull(drData["TEN_BENHNHAN"], ""),
                     Utility.sDbnull(drData["dia_chi"], ""),
-                    Utility.sDbnull(drData["ten_doituong_kcb"], ""), 
+                    Utility.sDbnull(drData["ten_doituong_kcb"], ""),
                     Utility.sDbnull(drData["nghe_nghiep"], ""),
                     Utility.sDbnull(drData["dien_thoai"], ""),
                     Utility.sDbnull(drData["ten_phongchidinh"], ""),
@@ -2252,8 +2323,8 @@ namespace VNS.HIS.UI.Forms.CanLamSang
                     webBrowser1.Document.InvokeScript("getValue").ToString(),
                     txtketluan.Text,
                     "",
-                    Utility.FormatDateTime(globalVariables.SysDate),  
-                    Utility.FormatDateTime(Convert.ToDateTime(drData["ngay_thuchien"])), 
+                    Utility.FormatDateTime(globalVariables.SysDate),
+                    Utility.FormatDateTime(Convert.ToDateTime(drData["ngay_thuchien"])),
                     Utility.FormatTimeWithLocation(Convert.ToDateTime(drData["ngay_thuchien"]), globalVariables.gv_strDiadiem),
                     Utility.FormatTimeWithLocation(globalVariables.SysDate, globalVariables.gv_strDiadiem),
                     Utility.sDbnull(drData["img1"], ""),
@@ -2280,7 +2351,7 @@ namespace VNS.HIS.UI.Forms.CanLamSang
                 string filenameKetqua = string.Format("{0}_{1}_{2}_{3}_{4}_{5}", globalVariables.SysDate.ToString("yyyyMMddHHmmss"),
                     Utility.Bodau(txtTenBN.Text.Trim()).Replace(" ", ""), Utility.sDbnull(txtMaluotkham.Text),
                     Utility.sDbnull(_objKcbChidinhclsChitiet.IdChitietchidinh),
-                    Utility.sDbnull(_objKcbChidinhclsChitiet.IdChitietdichvu), Utility.sDbnull(txtMauchuan.Text.Trim())); 
+                    Utility.sDbnull(_objKcbChidinhclsChitiet.IdChitietdichvu), Utility.sDbnull(txtMauchuan.Text.Trim()));
                 //save kieu ftp 
                 string fileurlKetqua = PropertyLib._FTPProperties.KetQuaFolder + "\\" + filenameKetqua;
                 if (File.Exists(maubaocao))
@@ -2306,8 +2377,8 @@ namespace VNS.HIS.UI.Forms.CanLamSang
                     {
                         File.Delete(fileurlKetqua);
                     }
-                     if(THU_VIEN_CHUNG.Laygiatrithamsohethong("HINHANH_DOC_READONLY","0", false) == "1")   _doc.Protect(ProtectionType.ReadOnly);
-                    _doc.Save(fileurlKetqua,  SaveFormat.Doc);
+                    if (THU_VIEN_CHUNG.Laygiatrithamsohethong("HINHANH_DOC_READONLY", "0", false) == "1") _doc.Protect(ProtectionType.ReadOnly);
+                    _doc.Save(fileurlKetqua, SaveFormat.Doc);
                     string pdfFile = "";
                     try
                     {
@@ -2324,13 +2395,13 @@ namespace VNS.HIS.UI.Forms.CanLamSang
                     try
                     {
                         //filepathServer =  UploadFileResult(fileurlKetqua, Path.GetFileName(fileurlKetqua));
-                        filepathServer=  UploadFileResult(pdfFile, Path.GetFileName(pdfFile));
+                        filepathServer = UploadFileResult(pdfFile, Path.GetFileName(pdfFile));
                     }
                     catch (Exception ex)
                     {
                         _log.Trace(ex);
                     }
-                    
+
                     #region Ghi file kết quả word vào CSDL
                     string filePath = pdfFile;
                     string filename = Path.GetFileName(filePath);
@@ -2357,7 +2428,7 @@ namespace VNS.HIS.UI.Forms.CanLamSang
                     objKetquaHa.ContentHtml = webBrowser1.Document.InvokeScript("getValue").ToString();
                     objKetquaHa.TrucNc = Utility.sDbnull(txttrucnc.Text);
                     objKetquaHa.MatVongmac = Utility.sDbnull(txtvongmac.Text);
-                    objKetquaHa.MatDichkinh = Utility.sDbnull(txtdichkinh.Text); 
+                    objKetquaHa.MatDichkinh = Utility.sDbnull(txtdichkinh.Text);
                     objKetquaHa.Save();
                     #endregion 
                     if (chkPreview.Checked)
@@ -2397,8 +2468,8 @@ namespace VNS.HIS.UI.Forms.CanLamSang
         }
         private bool ConvertDocToPdfUsingWord(string docPath, string pdfPath)
         {
-        Microsoft.Office.Interop.Word.Application wordApp = null;
-        Microsoft.Office.Interop.Word.Document wordDoc = null;
+            Microsoft.Office.Interop.Word.Application wordApp = null;
+            Microsoft.Office.Interop.Word.Document wordDoc = null;
             try
             {
                 wordApp = new Microsoft.Office.Interop.Word.Application();
@@ -2431,6 +2502,9 @@ namespace VNS.HIS.UI.Forms.CanLamSang
                 GC.WaitForPendingFinalizers();
             }
         }
+     
+        
+        
         private void Try2SetDefaultPrinter4Computer(string printerName)
         {
             SetDefaultPrinter(printerName);
@@ -2497,7 +2571,7 @@ namespace VNS.HIS.UI.Forms.CanLamSang
                 if (_dtData.Rows[0][fieldName.ToLower().Replace("imgpath", "img")] == null ||
                     _dtData.Rows[0][fieldName.ToLower().Replace("imgpath", "img")].Equals(DBNull.Value))
                     return null;
-                return (byte[]) _dtData.Rows[0][fieldName.ToLower().Replace("imgpath", "img")];
+                return (byte[])_dtData.Rows[0][fieldName.ToLower().Replace("imgpath", "img")];
             }
             catch (Exception ex)
             {
@@ -2577,7 +2651,7 @@ namespace VNS.HIS.UI.Forms.CanLamSang
                     double height = -1;
 
                     // Check if the image is inserted into table cell.
-                    var cell = (Cell) builder.CurrentParagraph.GetAncestor(typeof (Cell));
+                    var cell = (Cell)builder.CurrentParagraph.GetAncestor(typeof(Cell));
 
                     if (cell != null)
                     {
@@ -2595,7 +2669,7 @@ namespace VNS.HIS.UI.Forms.CanLamSang
                     }
 
                     // Check if the image is inserted into a textbox.
-                    var shape = (Shape) builder.CurrentParagraph.GetAncestor(typeof (Shape));
+                    var shape = (Shape)builder.CurrentParagraph.GetAncestor(typeof(Shape));
 
                     if ((shape != null) && (shape.ShapeType == ShapeType.TextBox))
                     {
@@ -2785,11 +2859,11 @@ namespace VNS.HIS.UI.Forms.CanLamSang
         {
             string size = "0 Bytes";
             if (byteCount >= 1073741824.0)
-                size = String.Format("{0:##.##}", byteCount/1073741824.0) + " GB";
+                size = String.Format("{0:##.##}", byteCount / 1073741824.0) + " GB";
             else if (byteCount >= 1048576.0)
-                size = String.Format("{0:##.##}", byteCount/1048576.0) + " MB";
+                size = String.Format("{0:##.##}", byteCount / 1048576.0) + " MB";
             else if (byteCount >= 1024.0)
-                size = String.Format("{0:##.##}", byteCount/1024.0) + " KB";
+                size = String.Format("{0:##.##}", byteCount / 1024.0) + " KB";
             else if (byteCount > 0 && byteCount < 1024.0)
                 size = byteCount + " Bytes";
 
@@ -2837,7 +2911,7 @@ namespace VNS.HIS.UI.Forms.CanLamSang
         private void cmdPrintOld_Click(object sender, EventArgs e)
         {
             KcbKetquaHa objKetQuaha = new Select().From(KcbKetquaHa.Schema).ExecuteSingle<KcbKetquaHa>();
-          //  string fileName = Path.GetTempFileName() + ".doc";
+            //  string fileName = Path.GetTempFileName() + ".doc";
             String connStr = "Data Source=.; Initial Catalog=VMS_2408; User ID=sa;Password=123456;";
             SqlConnection cn = new SqlConnection(connStr);
             SqlDataAdapter adap = new SqlDataAdapter("select * from kcb_ketqua_ha", cn);
@@ -2867,7 +2941,7 @@ namespace VNS.HIS.UI.Forms.CanLamSang
                     timer1.Start();
                     txtMauchuan.Text = objDynamicValue.MaDoc;
                     DocChuan = objDynamicValue.MaDoc;
-                    txtketluan._Text = Utility.sDbnull(objDynamicValue.KetLuan,"");
+                    txtketluan._Text = Utility.sDbnull(objDynamicValue.KetLuan, "");
                 }
             }
         }
@@ -2893,12 +2967,12 @@ namespace VNS.HIS.UI.Forms.CanLamSang
         private void cmdCreateNewPres_Click(object sender, EventArgs e)
         {
             if (objLuotkham != null)
-            ThemMoiDonThuoc();
+                ThemMoiDonThuoc();
         }
 
         private void cmdUpdatePres_Click(object sender, EventArgs e)
         {
-           
+
             UpdateDonThuoc();
         }
 
@@ -2974,7 +3048,7 @@ namespace VNS.HIS.UI.Forms.CanLamSang
                 return false;
             }
 
-            
+
             foreach (GridEXRow gridExRow in grdPresDetail.GetCheckedRows())
             {
                 if (gridExRow.RowType == RowType.Record)
@@ -3007,8 +3081,8 @@ namespace VNS.HIS.UI.Forms.CanLamSang
         }
 
         private void grdList_SelectionChanged(object sender, EventArgs e)
-        { 
-            if(!Utility.isValidGrid(grdList)) return;
+        {
+            if (!Utility.isValidGrid(grdList)) return;
             var dr = grdList.CurrentRow.DataRow as DataRowView;
             //Fill Infor
             Utility.SetMsg(lblMsg, "Đang nạp thông tin bệnh nhân...", false);
@@ -3048,7 +3122,7 @@ namespace VNS.HIS.UI.Forms.CanLamSang
             }
             objBenhnhan = KcbDanhsachBenhnhan.FetchByID(objLuotkham.IdBenhnhan);
         }
-        private void  LayThongTinDonThuoc(int IdBenhnhan, string MaLuotkham , int  idchidinhchitiet)
+        private void LayThongTinDonThuoc(int IdBenhnhan, string MaLuotkham, int idchidinhchitiet)
         {
             m_dtPresDetail = _KCB_THAMKHAM.LayDSachThuocTheoIdChidinhChitiet(IdBenhnhan, MaLuotkham, idchidinhchitiet);
             Utility.SetDataSourceForDataGridEx(grdPresDetail, m_dtPresDetail, false, true, "", KcbDonthuocChitiet.Columns.SttIn);
@@ -3065,7 +3139,7 @@ namespace VNS.HIS.UI.Forms.CanLamSang
             //{
             //    SearchData();
             //}
-           
+
         }
 
         private void chkAutoSend_CheckedChanged(object sender, EventArgs e)
@@ -3090,8 +3164,8 @@ namespace VNS.HIS.UI.Forms.CanLamSang
                       : dtpNgayBatDauThucHien.Value;
 
                     new Update(KcbChidinhclsChitiet.Schema)
-                        .Set(KcbChidinhclsChitiet.Columns.NgayBatdauTh).EqualTo(dtpNgayBatDauThucHien.Value) 
-                        .Set(KcbChidinhclsChitiet.Columns.NguoiThuchien).EqualTo(txtnguoithuchien.MyCode) 
+                        .Set(KcbChidinhclsChitiet.Columns.NgayBatdauTh).EqualTo(dtpNgayBatDauThucHien.Value)
+                        .Set(KcbChidinhclsChitiet.Columns.NguoiThuchien).EqualTo(txtnguoithuchien.MyCode)
                         .Set(KcbChidinhclsChitiet.Columns.TenMaytao).EqualTo(txtmaysieuam.myCode)
                         .Where(KcbChidinhclsChitiet.Columns.IdChitietchidinh).IsEqualTo(_objKcbChidinhclsChitiet.IdChitietchidinh)
                         .Execute();
@@ -3135,8 +3209,8 @@ namespace VNS.HIS.UI.Forms.CanLamSang
                     _objKcbChidinhclsChitiet.TenMaytao = Utility.sDbnull(txtmaysieuam.MyCode);
                 }
             }
-           
-         
+
+
         }
 
         private void cmdBatdauthuchien_Click(object sender, EventArgs e)
@@ -3147,7 +3221,7 @@ namespace VNS.HIS.UI.Forms.CanLamSang
                 {
                     dtpNgayBatDauThucHien.Value = dtpNgayBatDauThucHien.IsNullDate
                       ? THU_VIEN_CHUNG.GetSysDateTime()
-                      : dtpNgayBatDauThucHien.Value; 
+                      : dtpNgayBatDauThucHien.Value;
 
                     new Update(KcbChidinhclsChitiet.Schema)
                         .Set(KcbChidinhclsChitiet.Columns.NgayBatdauTh).EqualTo(dtpNgayBatDauThucHien.Value)
@@ -3161,7 +3235,7 @@ namespace VNS.HIS.UI.Forms.CanLamSang
                         txtTendichvu.Text, _objKcbChidinhclsChitiet.MaLuotkham,
                         _objKcbChidinhclsChitiet.IdChitietchidinh, globalVariables.UserName),
                         action.Update);
-                  
+
                     DataRow dr = _mDKcbChidinhclsChitiet.Select(VKcbChidinhcl.Columns.IdChitietchidinh + "=" +
                                                  txtidchidinhchitiet.Text)[0];
                     dr[KcbChidinhclsChitiet.Columns.NgayBatdauTh] = Utility.sDbnull(dr[KcbChidinhclsChitiet.Columns.NgayBatdauTh], "") == "" ? THU_VIEN_CHUNG.GetSysDateTime() : dr[KcbChidinhclsChitiet.Columns.NgayBatdauTh];
@@ -3197,23 +3271,88 @@ namespace VNS.HIS.UI.Forms.CanLamSang
                     _objKcbChidinhclsChitiet.TenMaytao = Utility.sDbnull(txtmaysieuam.MyCode);
                 }
             }
-           
+
         }
 
         private void cmdCapture_Click(object sender, EventArgs e)
         {
-            tabKetQua.SelectedTab = uiTabHinhanh;
             try
             {
-                
+                long idChitiet = Utility.Int64Dbnull(txtidchidinhchitiet.Text, 0);
+                if (idChitiet <= 0)
+                {
+                    Utility.ShowMsg("Chưa chọn ca chỉ định!");
+                    return;
+                }
+
+                // 1) Xác định màn hình cần chụp
+                //    - PrimaryScreen: màn hình chính
+                //    - Nếu máy siêu âm ở màn thứ 2, dùng Screen.AllScreens[1]
+                //    - Hoặc đưa vào SysConfig "MANHINH_CHUP" để cấu hình được
+                Screen targetScreen = Screen.PrimaryScreen;
+                int configMonitor = Utility.Int32Dbnull(THU_VIEN_CHUNG.Laygiatrithamsohethong("HINHANH_MONITORINDEX", "0", true), 0);
+                if (configMonitor >= 0 && configMonitor < Screen.AllScreens.Length)
+                    targetScreen = Screen.AllScreens[configMonitor];
+
+                // 2) Chụp màn hình
+                Bitmap captured = CaptureScreen(targetScreen);
+
+                // 3) Lưu vào folder ca với tên theo timestamp
+                string folder = GetCaseFolder(idChitiet);
+                EnsureFolderExists(folder);
+
+                string fileName = $"capture_{DateTime.Now:yyyyMMdd_HHmmss_fff}.jpg";
+                string fullPath = Path.Combine(folder, fileName);
+
+                // Lưu JPEG chất lượng 90 để giảm size
+                SaveJpeg(captured, fullPath, quality: 90);
+                captured.Dispose();
+
+                // 4) Chuyển sang tab hình ảnh để user thấy ngay
+                tabKetQua.SelectedTab = uiTabHinhanh;
+
+                // FileSystemWatcher đã start trong LoadFilesForCurrentCase() sẽ tự
+                // bắt sự kiện Created và gọi AddThumbFromPath().
+                // Nhưng để chắc chắn (watcher có độ trễ), add thủ công luôn:
+                System.Threading.Thread.Sleep(150); // đợi file flush xong
+                var dbFiles = GetDbFiles(idChitiet);
+                AddThumbFromPath(fullPath, dbFiles);
+
+                Utility.SetMsg(lblMsg, $"Đã chụp: {fileName}", false);
             }
             catch (Exception ex)
             {
-                Utility.ShowMsg(ex.Message);
+                _log.Trace("cmdCapture_Click: " + ex.Message);
+                Utility.ShowMsg("Lỗi chụp màn hình: " + ex.Message);
             }
-           
         }
 
+        /// <summary>Chụp snapshot 1 Screen dưới dạng Bitmap</summary>
+        private static Bitmap CaptureScreen(Screen screen)
+        {
+            var bounds = screen.Bounds;
+            var bmp = new Bitmap(bounds.Width, bounds.Height, System.Drawing.Imaging.PixelFormat.Format32bppArgb);
+            using (var g = Graphics.FromImage(bmp))
+            {
+                g.CopyFromScreen(bounds.X, bounds.Y, 0, 0, bounds.Size,
+                                 CopyPixelOperation.SourceCopy);
+            }
+            return bmp;
+        }
+
+        /// <summary>Save JPEG với quality chỉ định (0-100)</summary>
+        private static void SaveJpeg(Bitmap bmp, string path, long quality)
+        {
+            var jpegEncoder = System.Drawing.Imaging.ImageCodecInfo
+                .GetImageEncoders()
+                .First(c => c.FormatID == System.Drawing.Imaging.ImageFormat.Jpeg.Guid);
+
+            var encoderParams = new System.Drawing.Imaging.EncoderParameters(1);
+            encoderParams.Param[0] = new System.Drawing.Imaging.EncoderParameter(
+                System.Drawing.Imaging.Encoder.Quality, quality);
+
+            bmp.Save(path, jpegEncoder, encoderParams);
+        }
         private void label24_Click(object sender, EventArgs e)
         {
 
@@ -3222,8 +3361,8 @@ namespace VNS.HIS.UI.Forms.CanLamSang
         private void cmdaddekip_Click(object sender, EventArgs e)
         {
             try
-            { 
-                if(!InValidDataEkip()) return; 
+            {
+                if (!InValidDataEkip()) return;
 
                 DataRow drRow = dtKetquaEkip.NewRow();
                 drRow["id_ekip"] = "-1";
@@ -3255,9 +3394,9 @@ namespace VNS.HIS.UI.Forms.CanLamSang
             }
             if (objNhanvien == null)
             {
-                Utility.ShowMsg("Không tồn tại nhân viên trong hệ thống!", "Cảnh báo", MessageBoxIcon.Warning); 
+                Utility.ShowMsg("Không tồn tại nhân viên trong hệ thống!", "Cảnh báo", MessageBoxIcon.Warning);
                 return false;
-            } 
+            }
 
             return true;
         }
@@ -3274,8 +3413,8 @@ namespace VNS.HIS.UI.Forms.CanLamSang
                             .IsEqualTo(Utility.Int32Dbnull(row.Cells[KcbKetquaEkip.Columns.IdEkip].Value, -1))
                             .Execute();
                     }
-                    row.Delete(); 
-                    
+                    row.Delete();
+
                 }
             }
             catch (Exception ex)
@@ -3303,20 +3442,20 @@ namespace VNS.HIS.UI.Forms.CanLamSang
         private void cmdsaveEkip_Click(object sender, EventArgs e)
         {
             try
-            { 
+            {
                 List<KcbKetquaEkip> lstList = new List<KcbKetquaEkip>();
                 string eMessage = "";
                 foreach (GridEXRow gridExRow in grdEkip.GetDataRows())
                 {
                     KcbKetquaEkip objEkip = new KcbKetquaEkip();
-                    objEkip.IdEkip = Utility.Int32Dbnull(gridExRow.Cells[KcbKetquaEkip.Columns.IdEkip].Value, -1); 
-                    objEkip.IdChitietchidinh = Utility.Int32Dbnull(gridExRow.Cells[KcbKetquaEkip.Columns.IdChitietchidinh].Value, -1); 
-                    objEkip.IdNhanvien = Utility.Int32Dbnull(gridExRow.Cells[KcbKetquaEkip.Columns.IdNhanvien].Value, -1); 
-                    objEkip.TenNhanvien = Utility.sDbnull(gridExRow.Cells[KcbKetquaEkip.Columns.TenNhanvien].Value, -1); 
-                    objEkip.MaCchn = Utility.sDbnull(gridExRow.Cells[KcbKetquaEkip.Columns.MaCchn].Value, -1); 
+                    objEkip.IdEkip = Utility.Int32Dbnull(gridExRow.Cells[KcbKetquaEkip.Columns.IdEkip].Value, -1);
+                    objEkip.IdChitietchidinh = Utility.Int32Dbnull(gridExRow.Cells[KcbKetquaEkip.Columns.IdChitietchidinh].Value, -1);
+                    objEkip.IdNhanvien = Utility.Int32Dbnull(gridExRow.Cells[KcbKetquaEkip.Columns.IdNhanvien].Value, -1);
+                    objEkip.TenNhanvien = Utility.sDbnull(gridExRow.Cells[KcbKetquaEkip.Columns.TenNhanvien].Value, -1);
+                    objEkip.MaCchn = Utility.sDbnull(gridExRow.Cells[KcbKetquaEkip.Columns.MaCchn].Value, -1);
                     objEkip.VitriThuchien = Utility.sDbnull(gridExRow.Cells[KcbKetquaEkip.Columns.VitriThuchien].Value, -1);
-                    objEkip.TenVitri = Utility.sDbnull(gridExRow.Cells[KcbKetquaEkip.Columns.TenVitri].Value, -1); 
-                    objEkip.SttThuchien = Utility.Int32Dbnull(gridExRow.Cells[KcbKetquaEkip.Columns.SttThuchien].Value, -1); 
+                    objEkip.TenVitri = Utility.sDbnull(gridExRow.Cells[KcbKetquaEkip.Columns.TenVitri].Value, -1);
+                    objEkip.SttThuchien = Utility.Int32Dbnull(gridExRow.Cells[KcbKetquaEkip.Columns.SttThuchien].Value, -1);
                     lstList.Add(objEkip);
                 }
                 if (!grdEkip.GetDataRows().Any())
@@ -3329,7 +3468,7 @@ namespace VNS.HIS.UI.Forms.CanLamSang
                 ActionResult _actionResult = new KCB_HinhAnh().InsertEkipThuchien(lstList, ref eMessage);
                 if (_actionResult == ActionResult.Success)
                 {
-                    THU_VIEN_CHUNG.Log(this.Name, globalVariables.UserName, "Thêm mới thành công Ekip cho dịch vụ có ID chi tiết chỉ định: " + txtidchidinhchitiet.Text, action.Add, "UI"); 
+                    THU_VIEN_CHUNG.Log(this.Name, globalVariables.UserName, "Thêm mới thành công Ekip cho dịch vụ có ID chi tiết chỉ định: " + txtidchidinhchitiet.Text, action.Add, "UI");
                     LoadThongtinthuchien(Utility.Int32Dbnull(txtidchidinhchitiet.Text));
                 }
             }
@@ -3349,6 +3488,609 @@ namespace VNS.HIS.UI.Forms.CanLamSang
             if (tabKetQua.SelectedTab == uiTabKetQuaChitiet)
                 webBrowser1.Visible = true;
             else webBrowser1.Visible = false;
+        }
+
+
+        #region Các field cần khai báo thêm trong class (đặt gần txtPath.Text)
+        // -----------------------------------------------------------------------------
+        /// <summary>Panel chứa thumbnail — tự tạo trong code hoặc kéo từ designer vào uiTabHinhanh</summary>
+        //private FlowLayoutPanel flowThumbs;
+
+        /// <summary>Watcher theo dõi folder của id_chitietchidinh hiện tại</summary>
+        private FileSystemWatcher _folderWatcher;
+
+        /// <summary>Giới hạn số ảnh in lên phiếu (khớp với 4 pic sẵn có)</summary>
+        private const int MAX_PRINT_IMAGES = 4;
+
+        /// <summary>Kích thước thumbnail (có thể đưa vào SysConfig sau này)</summary>
+        private static readonly Size THUMB_SIZE = new Size(160, 120);
+
+        /// <summary>Id ca đang xem — cập nhật mỗi khi chọn bệnh nhân</summary>
+        private long _currentIdChitietchidinh;
+        #endregion
+       
+        #region 1) HANDLER CHECKBOX UPLOAD (mới)
+        /// <summary>
+        /// User tick/bỏ tick checkbox Upload trên thumbnail.
+        /// Không cần làm gì ngay — khi Save sẽ dựa vào trạng thái checkbox này.
+        /// Có thể log hoặc cập nhật counter hiển thị trên toolbar nếu muốn.
+        /// </summary>
+        private void Thumb_UploadCheckedChanged(object sender, EventArgs e)
+        {
+            // Optional: hiển thị số lượng được chọn upload
+            int uploadCount = flowThumbs.Controls.OfType<ucThumbFile>()
+                                                 .Count(t => t.IsPickedForUpload && !t.IsUploaded);
+            Utility.SetMsg(lblMsg, $"Đã chọn {uploadCount} file để đẩy lên server", false);
+        }
+
+
+        //#region 2) SAVE - UPLOAD CÁC ẢNH ĐƯỢC TICK + INSERT DB
+        ///// <summary>
+        ///// Gọi trong SaveResult() sau khi PerformActionUpdate thành công.
+        ///// CHỈ upload những thumb có chkUpload = true và chưa IsUploaded.
+        ///// Dùng hàm UploadFile() SẴN CÓ trong form (không viết lại FTP).
+        ///// </summary>
+        //private void UploadAndRegisterAllFiles()
+        //{
+        //    long idChitiet = Utility.Int64Dbnull(txtidchidinhchitiet.Text, 0);
+        //    if (idChitiet <= 0) return;
+
+        //    var toUpload = flowThumbs.Controls.OfType<ucThumbFile>()
+        //        .Where(t => t.IsPickedForUpload && !t.IsUploaded)
+        //        .ToList();
+
+        //    if (toUpload.Count == 0) return;
+
+        //    Cursor = Cursors.WaitCursor;
+        //    int done = 0, total = toUpload.Count, failed = 0;
+        //    try
+        //    {
+        //        foreach (var thumb in toUpload)
+        //        {
+        //            try
+        //            {
+        //                // ---- a) Upload qua hàm sẵn có của form ----
+        //                //    UploadFile trả về link dạng "{MaLuotkham}/{id_chitietchidinh}/{filename}"
+        //                //    hoặc chuỗi rỗng nếu thất bại.
+        //                string remoteLink = UploadFile(thumb.FilePath, thumb.FileName);
+        //                if (string.IsNullOrEmpty(remoteLink))
+        //                {
+        //                    failed++;
+        //                    _log.Trace($"Upload thất bại: {thumb.FilePath}");
+        //                    continue;
+        //                }
+        //                thumb.LinkUrl = remoteLink;
+
+        //                // ---- b) Insert record vào kcb_hinhanh_file ----
+        //                long newId = InsertHinhanhFileRecord(
+        //                    idChitiet: idChitiet,
+        //                    filePath: thumb.FilePath,
+        //                    fileName: thumb.FileName,
+        //                    fileType: GetFileType(thumb.FilePath),
+        //                    linkUrl: remoteLink,
+        //                    nguoiTao: globalVariables.UserName
+        //                );
+        //                thumb.IdFile = newId;
+        //                thumb.IsUploaded = true; // đổi label "Đã đẩy ✓" + disable
+
+        //                done++;
+        //                Utility.SetMsg(lblMsg, $"Đang đẩy file... {done}/{total}", false);
+        //                Application.DoEvents(); // cho UI cập nhật
+        //            }
+        //            catch (Exception ex)
+        //            {
+        //                failed++;
+        //                _log.Trace($"Upload 1 file lỗi: {thumb.FilePath} - {ex.Message}");
+        //            }
+        //        }
+
+        //        string summary = $"Đã đẩy {done}/{total} file lên server";
+        //        if (failed > 0) summary += $" (thất bại {failed})";
+        //        Utility.SetMsg(lblMsg, summary, false);
+        //    }
+        //    finally
+        //    {
+        //        Cursor = Cursors.Default;
+        //    }
+        //}
+
+        //private static string GetFileType(string path)
+        //{
+        //    string ext = Path.GetExtension(path).ToLowerInvariant().TrimStart('.');
+        //    if (ucThumbFile.IsVideoFile(path)) return "VIDEO/" + ext.ToUpper();
+        //    if (ucThumbFile.IsImageFile(path)) return "IMAGE/" + ext.ToUpper();
+        //    return ext.ToUpper();
+        //}
+        //#endregion
+
+        private static string EscapeSql(string s) => (s ?? "").Replace("'", "''");
+        #endregion
+
+
+        #region 2) LOAD THUMBNAIL TỪ FOLDER THEO id_chitietchidinh
+        /// <summary>
+        /// Gọi hàm này mỗi khi người dùng chọn 1 ca khác trong grid.
+        /// Thường đặt trong handler chọn dòng grdList, ngay sau khi đã set txtidchidinhchitiet.Text.
+        /// </summary>
+        private void LoadFilesForCurrentCase()
+        {
+            _currentIdChitietchidinh = Utility.Int64Dbnull(txtidchidinhchitiet.Text, 0);
+            if (_currentIdChitietchidinh <= 0)
+            {
+                ClearThumbs();
+                StopFolderWatcher();
+                return;
+            }
+
+            string folder = GetCaseFolder(_currentIdChitietchidinh);
+            EnsureFolderExists(folder);
+
+            // 1. Clear UI cũ trước
+            ClearThumbs();
+
+            // 2. Load file local — chấp nhận cả ảnh + video
+            var files = Directory.EnumerateFiles(folder)
+                .Where(ucThumbFile.IsSupportedFile)
+                .OrderBy(f => File.GetCreationTime(f)) // cũ → mới (có thể đảo nếu thích)
+                .ToList();
+
+            // 3. Load các record đã có trong DB để đồng bộ IdFile + LinkUrl
+            //    (tránh insert trùng khi Save lại)
+            var dbFiles = GetDbFiles(_currentIdChitietchidinh);
+
+            foreach (string path in files)
+                AddThumbFromPath(path, dbFiles);
+
+            // 4. Khôi phục trạng thái "đã chọn in" từ pic1..pic4 (nếu có)
+            RestorePrintSelectionFromPictureBoxes();
+
+            // 5. Start watcher cho folder này
+            StartFolderWatcher(folder);
+
+            Utility.SetMsg(lblMsg, $"Đã load {files.Count} file từ {folder}", false);
+        }
+
+        private string GetCaseFolder(long idChitiet)
+            => Path.Combine(txtPath.Text, idChitiet.ToString());
+
+        private void EnsureFolderExists(string folder)
+        {
+            try { if (!Directory.Exists(folder)) Directory.CreateDirectory(folder); }
+            catch (Exception ex) { _log.Trace("EnsureFolderExists: " + ex.Message); }
+        }
+
+        private void ClearThumbs()
+        {
+            foreach (Control c in flowThumbs.Controls) c.Dispose();
+            flowThumbs.Controls.Clear();
+        }
+
+        private void AddThumbFromPath(string path, DataTable dbFiles)
+        {
+            // Nếu đã có thumb cho path này thì bỏ qua (chống duplicate từ watcher)
+            foreach (ucThumbFile existing in flowThumbs.Controls.OfType<ucThumbFile>())
+                if (string.Equals(existing.FilePath, path, StringComparison.OrdinalIgnoreCase))
+                    return;
+
+            var thumb = new ucThumbFile(path, THUMB_SIZE);
+
+            // Ghép DB info (nếu đã từng upload)
+            if (dbFiles != null)
+            {
+                DataRow[] match = dbFiles.Select($"file_name = '{EscapeSql(thumb.FileName)}'");
+                if (match.Length > 0)
+                {
+                    thumb.IdFile = Utility.Int64Dbnull(match[0]["id_file"], 0);
+                    thumb.LinkUrl = Utility.sDbnull(match[0]["link_url"], "");
+                }
+            }
+
+            thumb.PrintCheckedChanged += Thumb_PrintCheckedChanged;
+            thumb.DoubleClicked += Thumb_DoubleClicked;
+            thumb.UploadCheckedChanged += Thumb_UploadCheckedChanged;
+            flowThumbs.Controls.Add(thumb);
+        }
+
+        #endregion 
+       
+        
+        #region 3) FileSystemWatcher - tự bắt file mới khi máy siêu âm chụp thêm
+        private void StartFolderWatcher(string folder)
+        {
+            StopFolderWatcher();
+            if (!Directory.Exists(folder)) return;
+
+            _folderWatcher = new FileSystemWatcher(folder)
+            {
+                IncludeSubdirectories = false,
+                NotifyFilter = NotifyFilters.FileName | NotifyFilters.LastWrite | NotifyFilters.Size,
+                InternalBufferSize = 64 * 1024 // max cho phép — tránh mất event khi chụp liên tục
+            };
+            _folderWatcher.Created += OnFileCreated;
+            _folderWatcher.Deleted += OnFileDeleted;
+            _folderWatcher.Renamed += OnFileRenamed;
+            _folderWatcher.EnableRaisingEvents = true;
+        }
+
+        private void StopFolderWatcher()
+        {
+            if (_folderWatcher == null) return;
+            _folderWatcher.EnableRaisingEvents = false;
+            _folderWatcher.Created -= OnFileCreated;
+            _folderWatcher.Deleted -= OnFileDeleted;
+            _folderWatcher.Renamed -= OnFileRenamed;
+            _folderWatcher.Dispose();
+            _folderWatcher = null;
+        }
+
+        // LƯU Ý: Event watcher chạy trên thread khác UI → phải BeginInvoke
+        private void OnFileCreated(object sender, FileSystemEventArgs e)
+        {
+            if (InvokeRequired) { BeginInvoke(new Action(() => OnFileCreated(sender, e))); return; }
+            if (!ucThumbFile.IsSupportedFile(e.FullPath)) return;
+
+            // Đợi file ghi xong rồi mới load — máy chụp có thể mất vài giây ghi JPEG/video lớn
+            if (!WaitForFileReady(e.FullPath, 10000)) return;
+
+            var dbFiles = GetDbFiles(_currentIdChitietchidinh);
+            AddThumbFromPath(e.FullPath, dbFiles);
+        }
+
+        private void OnFileDeleted(object sender, FileSystemEventArgs e)
+        {
+            if (InvokeRequired) { BeginInvoke(new Action(() => OnFileDeleted(sender, e))); return; }
+            RemoveThumbByPath(e.FullPath);
+        }
+
+        private void OnFileRenamed(object sender, RenamedEventArgs e)
+        {
+            if (InvokeRequired) { BeginInvoke(new Action(() => OnFileRenamed(sender, e))); return; }
+            RemoveThumbByPath(e.OldFullPath);
+            if (ucThumbFile.IsSupportedFile(e.FullPath))
+            {
+                var dbFiles = GetDbFiles(_currentIdChitietchidinh);
+                AddThumbFromPath(e.FullPath, dbFiles);
+            }
+        }
+
+        private void RemoveThumbByPath(string path)
+        {
+            var thumb = flowThumbs.Controls.OfType<ucThumbFile>()
+                .FirstOrDefault(t => string.Equals(t.FilePath, path, StringComparison.OrdinalIgnoreCase));
+            if (thumb != null)
+            {
+                flowThumbs.Controls.Remove(thumb);
+                thumb.Dispose();
+            }
+        }
+
+        /// <summary>Đợi file được ghi xong (không còn bị lock exclusive)</summary>
+        private static bool WaitForFileReady(string path, int timeoutMs)
+        {
+            var sw = System.Diagnostics.Stopwatch.StartNew();
+            while (sw.ElapsedMilliseconds < timeoutMs)
+            {
+                try
+                {
+                    using (var fs = File.Open(path, FileMode.Open, FileAccess.Read, FileShare.None))
+                        return fs.Length > 0;
+                }
+                catch (IOException) { System.Threading.Thread.Sleep(250); }
+                catch (UnauthorizedAccessException) { System.Threading.Thread.Sleep(250); }
+            }
+            return false;
+        }
+        #endregion
+
+
+        #region 4) CHỌN TỐI ĐA 4 ẢNH ĐỂ IN — gán vào pic1..pic4
+        private void Thumb_PrintCheckedChanged(object sender, EventArgs e)
+        {
+            var thumb = (ucThumbFile)sender;
+
+            // Không cho tick video để in (hoặc bỏ check này nếu report hỗ trợ video)
+            if (thumb.IsPickedForPrint && thumb.IsVideo)
+            {
+                thumb.IsPickedForPrint = false;
+                Utility.ShowMsg("Không thể chọn video để in lên phiếu. Chỉ chọn ảnh.");
+                return;
+            }
+
+            // Đếm số lượng ảnh đang chọn (không kể chính nó nếu vừa bỏ)
+            var picked = flowThumbs.Controls.OfType<ucThumbFile>()
+                                            .Where(t => t.IsPickedForPrint)
+                                            .ToList();
+
+            if (picked.Count > MAX_PRINT_IMAGES)
+            {
+                thumb.IsPickedForPrint = false;
+                Utility.ShowMsg($"Chỉ được chọn tối đa {MAX_PRINT_IMAGES} ảnh để in lên phiếu.");
+                return;
+            }
+
+            // Đánh số thứ tự 1..4 cho các ảnh được chọn
+            for (int i = 0; i < picked.Count; i++)
+                picked[i].PrintOrder = i + 1;
+
+            // Bỏ badge cho ảnh vừa bị untick
+            if (!thumb.IsPickedForPrint) thumb.PrintOrder = 0;
+
+            // Đổ ảnh đã chọn vào pic1..pic4 (giữ nguyên logic in cũ)
+            ApplyPickedImagesToPictureBoxes(picked);
+        }
+
+        private void ApplyPickedImagesToPictureBoxes(System.Collections.Generic.List<ucThumbFile> picked)
+        {
+            // Ghép pic (ElementHost) với imgBox (WPF ImgBox là Child của pic)
+            var pics = new[] { pic1, pic2, pic3, pic4 };
+            var boxes = new[] { imgBox1, imgBox2, imgBox3, imgBox4 };
+
+            for (int i = 0; i < pics.Length; i++)
+            {
+                if (i < picked.Count)
+                {
+                    string path = picked[i].FilePath;
+
+                    // 1) Load ảnh vào WPF ImgBox đúng theo pattern LoadImage() sẵn có
+                    boxes[i].fullName = path;
+                    boxes[i].LoadIMg();
+                    boxes[i].Tag = path;
+
+                    // 2) Lưu path vào Tag của ElementHost (code save đang đọc pic.Tag)
+                    pics[i].Tag = path;
+                }
+                else
+                {
+                    // Clear ô trống
+                    boxes[i]._img.Source = null;  // xóa ảnh WPF
+                    boxes[i].Tag = "";
+                    pics[i].Tag = "";
+                }
+            }
+
+            chkSaveImg.Checked = true;
+        }
+
+        /// <summary>Khi load lại ca cũ, khôi phục trạng thái chọn dựa vào pic1..pic4.Tag</summary>
+        private void RestorePrintSelectionFromPictureBoxes()
+        {
+            var existing = new[] { pic1.Tag, pic2.Tag, pic3.Tag, pic4.Tag }
+                           .Select(o => Utility.sDbnull(o, ""))
+                           .Where(s => !string.IsNullOrEmpty(s))
+                           .ToList();
+
+            int order = 1;
+            foreach (string path in existing)
+            {
+                var thumb = flowThumbs.Controls.OfType<ucThumbFile>()
+                    .FirstOrDefault(t => string.Equals(Path.GetFileName(t.FilePath),
+                                                       Path.GetFileName(path),
+                                                       StringComparison.OrdinalIgnoreCase));
+                if (thumb != null)
+                {
+                    thumb.IsPickedForPrint = true;
+                    thumb.PrintOrder = order++;
+                }
+            }
+        }
+        #endregion
+
+
+        #region 5) DOUBLE-CLICK MỞ FILE GỐC
+        private void Thumb_DoubleClicked(object sender, EventArgs e)
+        {
+            var thumb = (ucThumbFile)sender;
+            try
+            {
+                System.Diagnostics.Process.Start(new System.Diagnostics.ProcessStartInfo
+                {
+                    FileName = thumb.FilePath,
+                    UseShellExecute = true
+                });
+            }
+            catch (Exception ex) { Utility.ShowMsg("Không mở được file: " + ex.Message); }
+        }
+        #endregion
+
+
+        #region 6) UPLOAD TẤT CẢ FILE + INSERT vào kcb_hinhanh_file
+        /// <summary>
+        /// Gọi hàm này trong quy trình Save (sau khi PerformActionUpdate thành công).
+        /// Upload mọi file local chưa có LinkUrl và insert record DB.
+        /// </summary>
+        private void UploadAndRegisterAllFiles()
+        {
+            if (_currentIdChitietchidinh <= 0) return;
+
+            var thumbs = flowThumbs.Controls.OfType<ucThumbFile>().ToList();
+            if (thumbs.Count == 0) return;
+
+            Cursor = Cursors.WaitCursor;
+            try
+            {
+                int done = 0, total = thumbs.Count;
+                foreach (var thumb in thumbs)
+                {
+                    // File đã có IdFile → bỏ qua (đã sync trước đó)
+                    if (thumb.IdFile.HasValue && thumb.IdFile.Value > 0) { done++; continue; }
+
+                    // 1) Upload lên FTP/UNC — dùng lại logic sẵn có của form
+                    string remoteUrl = UploadFileToStorage(thumb.FilePath, _currentIdChitietchidinh);
+                    if (string.IsNullOrEmpty(remoteUrl))
+                    {
+                        _log.Trace($"Upload thất bại: {thumb.FilePath}");
+                        continue;
+                    }
+                    thumb.LinkUrl = remoteUrl;
+
+                    // 2) Insert record vào kcb_hinhanh_file
+                    long newId = InsertHinhanhFileRecord(
+                        idChitiet: _currentIdChitietchidinh,
+                        filePath: thumb.FilePath,
+                        fileName: thumb.FileName,
+                        fileType: GetFileType(thumb.FilePath),
+                        linkUrl: remoteUrl,
+                        nguoiTao: globalVariables.UserName
+                    );
+                    thumb.IdFile = newId;
+
+                    done++;
+                    Utility.SetMsg(lblMsg, $"Đang đồng bộ hình ảnh... {done}/{total}", false);
+                }
+                Utility.SetMsg(lblMsg, $"Đã đồng bộ {done}/{total} file lên server", false);
+            }
+            catch (Exception ex)
+            {
+                _log.Trace("UploadAndRegisterAllFiles: " + ex.Message);
+                Utility.ShowMsg("Lỗi đồng bộ file: " + ex.Message);
+            }
+            finally
+            {
+                Cursor = Cursors.Default;
+            }
+        }
+
+        private static string GetFileType(string path)
+        {
+            string ext = Path.GetExtension(path).ToLowerInvariant().TrimStart('.');
+            if (ucThumbFile.IsVideoFile(path)) return "VIDEO/" + ext.ToUpper();
+            if (ucThumbFile.IsImageFile(path)) return "IMAGE/" + ext.ToUpper();
+            return ext.ToUpper();
+        }
+
+        /// <summary>
+        /// Upload 1 file lên FTP/UNC dựa vào config sẵn có (PropertyLib._FTPProperties).
+        /// Trả về URL/đường dẫn remote (lưu vào link_url). Thay implementation thực tế
+        /// bằng hàm upload FTP đã có trong dự án của bạn.
+        /// </summary>
+        private string UploadFileToStorage(string localPath, long idChitiet)
+        {
+            try
+            {
+                string fileName = Path.GetFileName(localPath);
+
+                // --- CASE 1: dùng UNC share (đơn giản nhất, nhiều BV xài) -----------
+                if (!string.IsNullOrEmpty(PropertyLib._FTPProperties.UNCPath))
+                {
+                    string remoteDir = Path.Combine(PropertyLib._FTPProperties.UNCPath,
+                                                    idChitiet.ToString());
+                    if (!Directory.Exists(remoteDir)) Directory.CreateDirectory(remoteDir);
+
+                    string dest = Path.Combine(remoteDir, fileName);
+                    if (!File.Exists(dest))
+                        File.Copy(localPath, dest, overwrite: false);
+                    return dest; // link_url = đường dẫn UNC
+                }
+
+                // --- CASE 2: dùng FTP -----------------------------------------------
+                // TODO: thay bằng hàm FTP của dự án (FTPclient.Upload...). Ví dụ khung:
+                /*
+                using (var ftp = new FTPclient(PropertyLib._FTPProperties.IPAddress,
+                                               PropertyLib._FTPProperties.UID,
+                                               PropertyLib._FTPProperties.PWD))
+                {
+                    string remoteDir = $"/{idChitiet}";
+                    ftp.EnsureDirectory(remoteDir);
+                    string remotePath = $"{remoteDir}/{fileName}";
+                    ftp.UploadFile(localPath, remotePath);
+                    return $"ftp://{PropertyLib._FTPProperties.IPAddress}{remotePath}";
+                }
+                */
+
+                return null;
+            }
+            catch (Exception ex)
+            {
+                _log.Trace("UploadFileToStorage: " + ex.Message);
+                return null;
+            }
+        }
+
+        /// <summary>Insert 1 record vào kcb_hinhanh_file qua stored procedure spHinhanhFile_Insert</summary>
+        private long InsertHinhanhFileRecord(long idChitiet, string filePath, string fileName,
+                                             string fileType, string linkUrl, string nguoiTao)
+        {
+            int id_file = -1;
+            StoredProcedure sp = SPs.SpHinhanhFileInsert(idChitiet, filePath, fileName, fileType, linkUrl, nguoiTao, id_file);
+            return sp.Execute();
+
+            // ADAPT: gọi đúng cách dự án đang dùng (SubSonic / Dapper / ADO.NET...)
+            // Ví dụ SubSonic (pattern thường thấy trong codebase VNS):
+            /*
+            using (var cmd = new SubSonic.StoredProcedure("spHinhanhFile_Insert"))
+            {
+                cmd.Command.AddParameter("@id_chitietchidinh", idChitiet, DbType.Int64);
+                cmd.Command.AddParameter("@file_path", filePath, DbType.String);
+                cmd.Command.AddParameter("@file_name", fileName, DbType.String);
+                cmd.Command.AddParameter("@file_type", fileType, DbType.String);
+                cmd.Command.AddParameter("@link_url",  linkUrl,  DbType.String);
+                cmd.Command.AddParameter("@nguoi_tao", nguoiTao, DbType.String);
+                cmd.Command.AddOutputParameter("@id_file", DbType.Int64);
+                cmd.Execute();
+                return Convert.ToInt64(cmd.Command.Parameters["@id_file"].ParameterValue);
+            }
+            */
+
+            // Hoặc nếu bạn muốn đi qua BLL KCB_HinhAnh, thêm method trong đó rồi gọi:
+            // ActionResult actionResult =  new KCB_HinhAnh().InsertHinhanhFile(idChitiet, filePath, fileName, fileType, linkUrl, nguoiTao); 
+            //switch actionResult
+            //return 0; // placeholder — bạn nối vào DAL/BLL thực tế của dự án
+        }
+
+        /// <summary>Lấy danh sách file đã lưu trong DB cho ca này (match theo file_name)</summary>
+        private DataTable GetDbFiles(long idChitiet)
+        {
+            if (idChitiet <= 0) return null;
+            try
+            {
+                return SPs.SpHinhanhFileGetByIdChitiet(idChitiet).GetDataSet().Tables[0];
+            }
+            catch (Exception ex) { _log.Trace("GetDbFiles: " + ex.Message); return null; }
+        }
+
+        #endregion
+
+        #region 7) TÍCH HỢP VÀO FORM LIFECYCLE
+        // (A) Trong hàm khởi tạo form, sau dòng FlowHinhanh(); thêm:
+        //     InitThumbPanel();
+        //
+        // (B) Trong handler chọn dòng grid (nơi đang set txtidchidinhchitiet.Text),
+        //     thêm cuối hàm:
+        //     LoadFilesForCurrentCase();
+        //
+        // (C) Trong hàm SaveResult (hoặc nơi bấm Save), sau khi
+        //     _actionResult == ActionResult.Success, gọi:
+        //     UploadAndRegisterAllFiles();
+        //
+        // (D) Trong FormClosing / Dispose, gọi:
+        //     StopFolderWatcher();
+        #endregion
+
+        private void cmdPath_Click(object sender, EventArgs e)
+        {
+            if (folderBrowserDialog1.ShowDialog() == DialogResult.OK)
+            {
+                txtPath.Text = folderBrowserDialog1.SelectedPath;
+                var file = new StreamWriter(Application.StartupPath + "\\PathCDHA.txt");
+                file.WriteLine(txtPath.Text.Trim());
+                file.Close();
+            }
+        }
+
+        private void cmdOpenFolder_Click(object sender, EventArgs e)
+        {
+            string duongdan = File.ReadAllText(Application.StartupPath + "\\PathCDHA.txt");
+            if (!File.Exists(duongdan))
+            {
+                Process.Start("explorer.exe", duongdan);
+            }
+        }
+
+        private void cboScreenCapture_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            appConfig.SelectedScreen = Utility.sDbnull(cboScreenCapture.SelectedIndex,0); 
+           var json = JsonConvert.SerializeObject(appConfig, Formatting.Indented);
+            File.WriteAllText(_pathConfig, json);
         }
     }
 }

@@ -102,7 +102,7 @@
             this.baocaO_TIEUDE1.Phimtat = "";
             this.baocaO_TIEUDE1.PicImg = ((System.Drawing.Image)(resources.GetObject("baocaO_TIEUDE1.PicImg")));
             this.baocaO_TIEUDE1.ShortcutAlignment = System.Drawing.ContentAlignment.MiddleCenter;
-            this.baocaO_TIEUDE1.ShortcutFont = new System.Drawing.Font("Arial", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.baocaO_TIEUDE1.ShortcutFont = new System.Drawing.Font("Arial", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.baocaO_TIEUDE1.showHelp = false;
             this.baocaO_TIEUDE1.Size = new System.Drawing.Size(992, 31);
             this.baocaO_TIEUDE1.TabIndex = 2;
@@ -126,7 +126,7 @@
             this.pnlSearch.Controls.Add(this.lbFromDate);
             this.pnlSearch.Controls.Add(this.dtpFromDate);
             this.pnlSearch.Dock = System.Windows.Forms.DockStyle.Top;
-            this.pnlSearch.Font = new System.Drawing.Font("Arial", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.pnlSearch.Font = new System.Drawing.Font("Arial", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.pnlSearch.Location = new System.Drawing.Point(0, 31);
             this.pnlSearch.Name = "pnlSearch";
             this.pnlSearch.Size = new System.Drawing.Size(992, 87);
@@ -144,7 +144,7 @@
             // txtKCBBD
             // 
             this.txtKCBBD._backcolor = System.Drawing.Color.FromArgb(((int)(((byte)(192)))), ((int)(((byte)(255)))), ((int)(((byte)(255)))));
-            this.txtKCBBD._Font = new System.Drawing.Font("Arial", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.txtKCBBD._Font = new System.Drawing.Font("Arial", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.txtKCBBD.AutoCompleteList = ((System.Collections.Generic.List<string>)(resources.GetObject("txtKCBBD.AutoCompleteList")));
             this.txtKCBBD.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.txtKCBBD.CaseSensitive = false;
@@ -189,7 +189,7 @@
             // txtTinhthanh
             // 
             this.txtTinhthanh._backcolor = System.Drawing.Color.FromArgb(((int)(((byte)(192)))), ((int)(((byte)(255)))), ((int)(((byte)(255)))));
-            this.txtTinhthanh._Font = new System.Drawing.Font("Arial", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.txtTinhthanh._Font = new System.Drawing.Font("Arial", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.txtTinhthanh.AutoCompleteList = ((System.Collections.Generic.List<string>)(resources.GetObject("txtTinhthanh.AutoCompleteList")));
             this.txtTinhthanh.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.txtTinhthanh.CaseSensitive = false;
@@ -422,7 +422,7 @@
             this.pnlfunctions.Controls.Add(this.dtpNgayIn);
             this.pnlfunctions.Controls.Add(this.label5);
             this.pnlfunctions.Dock = System.Windows.Forms.DockStyle.Bottom;
-            this.pnlfunctions.Font = new System.Drawing.Font("Arial", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.pnlfunctions.Font = new System.Drawing.Font("Arial", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.pnlfunctions.Location = new System.Drawing.Point(0, 490);
             this.pnlfunctions.Name = "pnlfunctions";
             this.pnlfunctions.Size = new System.Drawing.Size(992, 55);
@@ -486,7 +486,7 @@
             // tabGrid
             // 
             this.tabGrid.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.tabGrid.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.tabGrid.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.tabGrid.Location = new System.Drawing.Point(0, 0);
             this.tabGrid.Name = "tabGrid";
             this.tabGrid.Size = new System.Drawing.Size(992, 372);
@@ -511,7 +511,7 @@
             grdListTH_DesignTimeLayout.LayoutString = resources.GetString("grdListTH_DesignTimeLayout.LayoutString");
             this.grdListTH.DesignTimeLayout = grdListTH_DesignTimeLayout;
             this.grdListTH.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.grdListTH.Font = new System.Drawing.Font("Arial", 10F);
+            this.grdListTH.Font = new System.Drawing.Font("Arial", 9F);
             this.grdListTH.GroupByBoxVisible = false;
             this.grdListTH.Location = new System.Drawing.Point(0, 0);
             this.grdListTH.Name = "grdListTH";
@@ -541,10 +541,10 @@
             this.grdListCT.FilterRowFormatStyle.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(255)))), ((int)(((byte)(255)))), ((int)(((byte)(192)))));
             this.grdListCT.FilterRowUpdateMode = Janus.Windows.GridEX.FilterRowUpdateMode.WhenValueChanges;
             this.grdListCT.FocusCellDisplayMode = Janus.Windows.GridEX.FocusCellDisplayMode.UseSelectedFormatStyle;
-            this.grdListCT.Font = new System.Drawing.Font("Arial", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.grdListCT.Font = new System.Drawing.Font("Arial", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.grdListCT.GroupByBoxVisible = false;
             this.grdListCT.GroupRowFormatStyle.BackColorGradient = System.Drawing.Color.FromArgb(((int)(((byte)(255)))), ((int)(((byte)(224)))), ((int)(((byte)(192)))));
-            this.grdListCT.GroupRowFormatStyle.Font = new System.Drawing.Font("Arial", 10F, System.Drawing.FontStyle.Bold);
+            this.grdListCT.GroupRowFormatStyle.Font = new System.Drawing.Font("Arial", 9F, System.Drawing.FontStyle.Bold);
             this.grdListCT.GroupRowFormatStyle.FontBold = Janus.Windows.GridEX.TriState.True;
             this.grdListCT.GroupRowFormatStyle.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(0)))), ((int)(((byte)(64)))));
             this.grdListCT.GroupTotalRowFormatStyle.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(192)))), ((int)(((byte)(255)))), ((int)(((byte)(192)))));
@@ -568,7 +568,7 @@
             this.Controls.Add(this.pnlfunctions);
             this.Controls.Add(this.pnlSearch);
             this.Controls.Add(this.pnlHeader);
-            this.Font = new System.Drawing.Font("Arial", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.Font = new System.Drawing.Font("Arial", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.Name = "BHYT_05A";
             this.Size = new System.Drawing.Size(992, 545);
             this.pnlHeader.ResumeLayout(false);

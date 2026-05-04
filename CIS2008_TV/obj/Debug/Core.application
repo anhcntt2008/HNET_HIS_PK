@@ -7,14 +7,14 @@
     <framework targetVersion="4.0" profile="Full" supportedRuntime="4.0.30319" />
   </compatibleFrameworks>
   <dependency>
-    <dependentAssembly dependencyType="install" codebase="Core.exe.manifest" size="48066">
+    <dependentAssembly dependencyType="install" codebase="Core.exe.manifest" size="49397">
       <assemblyIdentity name="Core.exe" version="1.0.0.4" publicKeyToken="0000000000000000" language="neutral" processorArchitecture="msil" type="win32" />
       <hash>
         <dsig:Transforms>
           <dsig:Transform Algorithm="urn:schemas-microsoft-com:HashTransforms.Identity" />
         </dsig:Transforms>
         <dsig:DigestMethod Algorithm="http://www.w3.org/2000/09/xmldsig#sha1" />
-        <dsig:DigestValue>jPzAvTNHndt7gURpffaF4iToP4k=</dsig:DigestValue>
+        <dsig:DigestValue>0udgyPlQa5ACuSk4N7Hcm+aOTT4=</dsig:DigestValue>
       </hash>
     </dependentAssembly>
   </dependency>

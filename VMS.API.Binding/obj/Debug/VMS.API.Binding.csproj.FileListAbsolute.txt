@@ -49,3 +49,13 @@ D:\Personal\HNET.HIS\HISLink\VMS.API.Binding\obj\Debug\VMS.API.Binding.csproj.Co
 D:\Personal\HNET.HIS\HISLink\VMS.API.Binding\obj\Debug\VMS.API.Binding.csproj.CopyComplete
 D:\Personal\HNET.HIS\HISLink\VMS.API.Binding\obj\Debug\VMS.API.Binding.dll
 D:\Personal\HNET.HIS\HISLink\VMS.API.Binding\obj\Debug\VMS.API.Binding.pdb
+D:\Personal\HNET.HIS\HISLink\Running\VMS.API.Binding.dll.config
+D:\Personal\HNET.HIS\HISLink\Running\VMS.API.Binding.dll
+D:\Personal\HNET.HIS\HISLink\Running\VMS.API.Binding.pdb
+D:\Personal\HNET.HIS\HISLink\HNET_HIS_PK\VMS.API.Binding\obj\Debug\VMS.API.Binding.csproj.AssemblyReference.cache
+D:\Personal\HNET.HIS\HISLink\HNET_HIS_PK\VMS.API.Binding\obj\Debug\VMS.API.Binding.Properties.Resources.resources
+D:\Personal\HNET.HIS\HISLink\HNET_HIS_PK\VMS.API.Binding\obj\Debug\VMS.API.Binding.csproj.GenerateResource.cache
+D:\Personal\HNET.HIS\HISLink\HNET_HIS_PK\VMS.API.Binding\obj\Debug\VMS.API.Binding.csproj.CoreCompileInputs.cache
+D:\Personal\HNET.HIS\HISLink\HNET_HIS_PK\VMS.API.Binding\obj\Debug\VMS.API.Binding.csproj.CopyComplete
+D:\Personal\HNET.HIS\HISLink\HNET_HIS_PK\VMS.API.Binding\obj\Debug\VMS.API.Binding.dll
+D:\Personal\HNET.HIS\HISLink\HNET_HIS_PK\VMS.API.Binding\obj\Debug\VMS.API.Binding.pdb

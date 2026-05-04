@@ -73,3 +73,16 @@ D:\VMS\HISLink\SEAM_HIS\VMS.HIS.BA\obj\Debug\VMS.HIS.BA.csproj.GenerateResource.
 D:\VMS\HISLink\SEAM_HIS\VMS.HIS.BA\obj\Debug\VMS.HIS.BA.dll.licenses
 D:\VMS\HISLink\SEAM_HIS\VMS.HIS.BA\obj\Debug\VMS.HIS.BA.dll
 D:\VMS\HISLink\SEAM_HIS\VMS.HIS.BA\obj\Debug\VMS.HIS.BA.pdb
+D:\Personal\HNET.HIS\HISLink\Running\VMS.HIS.BA.dll
+D:\Personal\HNET.HIS\HISLink\Running\VMS.HIS.BA.pdb
+D:\Personal\HNET.HIS\HISLink\HNET_HIS_PK\VMS.HIS.BA\obj\Debug\VMS.HIS.BA.csproj.AssemblyReference.cache
+D:\Personal\HNET.HIS\HISLink\HNET_HIS_PK\VMS.HIS.BA\obj\Debug\VMS.HIS.BA.Form1.resources
+D:\Personal\HNET.HIS\HISLink\HNET_HIS_PK\VMS.HIS.BA\obj\Debug\VMS.HIS.BA.Forms.FrmHoSoCayThuocTranhThai.resources
+D:\Personal\HNET.HIS\HISLink\HNET_HIS_PK\VMS.HIS.BA\obj\Debug\VMS.HIS.BA.Forms.Frm_Danhsachbenhan.resources
+D:\Personal\HNET.HIS\HISLink\HNET_HIS_PK\VMS.HIS.BA\obj\Debug\VMS.HIS.BA.Properties.Resources.resources
+D:\Personal\HNET.HIS\HISLink\HNET_HIS_PK\VMS.HIS.BA\obj\Debug\VMS.HIS.BA.csproj.GenerateResource.cache
+D:\Personal\HNET.HIS\HISLink\HNET_HIS_PK\VMS.HIS.BA\obj\Debug\VMS.HIS.BA.dll.licenses
+D:\Personal\HNET.HIS\HISLink\HNET_HIS_PK\VMS.HIS.BA\obj\Debug\VMS.HIS.BA.csproj.CoreCompileInputs.cache
+D:\Personal\HNET.HIS\HISLink\HNET_HIS_PK\VMS.HIS.BA\obj\Debug\VMS.HIS.BA.csproj.CopyComplete
+D:\Personal\HNET.HIS\HISLink\HNET_HIS_PK\VMS.HIS.BA\obj\Debug\VMS.HIS.BA.dll
+D:\Personal\HNET.HIS\HISLink\HNET_HIS_PK\VMS.HIS.BA\obj\Debug\VMS.HIS.BA.pdb

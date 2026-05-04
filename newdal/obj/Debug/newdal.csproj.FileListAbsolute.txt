@@ -41,3 +41,11 @@ D:\Personal\SEAM.HIS\HISLink\newdal\obj\Debug\VNS.Dal.pdb
 D:\Personal\SEAM.HIS\HISLink\newdal\obj\Debug\newdal.csproj.CoreCompileInputs.cache
 D:\Personal\SEAM.HIS\HISLink\newdal\obj\Debug\newdal.csproj.CopyComplete
 D:\Personal\SEAM.HIS\HISLink\newdal\obj\Debug\newdal.csproj.AssemblyReference.cache
+D:\Personal\HNET.HIS\HISLink\HNET_HIS_PK\newdal\obj\Debug\newdal.csproj.CoreCompileInputs.cache
+D:\Personal\HNET.HIS\HISLink\HNET_HIS_PK\newdal\obj\Debug\VNS.Dal.dll
+D:\Personal\HNET.HIS\HISLink\HNET_HIS_PK\newdal\obj\Debug\VNS.Dal.pdb
+D:\Personal\HNET.HIS\HISLink\Running\VNS.Dal.dll.config
+D:\Personal\HNET.HIS\HISLink\Running\VNS.Dal.dll
+D:\Personal\HNET.HIS\HISLink\Running\VNS.Dal.pdb
+D:\Personal\HNET.HIS\HISLink\HNET_HIS_PK\newdal\obj\Debug\newdal.csproj.CopyComplete
+D:\Personal\HNET.HIS\HISLink\HNET_HIS_PK\newdal\obj\Debug\newdal.csproj.AssemblyReference.cache

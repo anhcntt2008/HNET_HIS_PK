@@ -10,3 +10,15 @@ D:\Personal\SEAM.HIS\HISLink\VMS.MultiReport\obj\Debug\VMS.MultiReport.pdb
 D:\Personal\SEAM.HIS\HISLink\VMS.MultiReport\obj\Debug\VMS.MultiReport.csproj.AssemblyReference.cache
 D:\Personal\SEAM.HIS\HISLink\VMS.MultiReport\obj\Debug\VMS.MultiReport.csproj.CoreCompileInputs.cache
 D:\Personal\SEAM.HIS\HISLink\VMS.MultiReport\obj\Debug\VMS.MultiReport.csproj.CopyComplete
+D:\Personal\HNET.HIS\HISLink\Running\VMS.MultiReport.dll
+D:\Personal\HNET.HIS\HISLink\Running\VMS.MultiReport.pdb
+D:\Personal\HNET.HIS\HISLink\HNET_HIS_PK\VMS.MultiReport\obj\Debug\VMS.MultiReport.csproj.AssemblyReference.cache
+D:\Personal\HNET.HIS\HISLink\HNET_HIS_PK\VMS.MultiReport\obj\Debug\VMS.MultiReport.frmMultiReportQueryEditor_V2.resources
+D:\Personal\HNET.HIS\HISLink\HNET_HIS_PK\VMS.MultiReport\obj\Debug\VMS.MultiReport.frmMultiReport_V2.resources
+D:\Personal\HNET.HIS\HISLink\HNET_HIS_PK\VMS.MultiReport\obj\Debug\VMS.MultiReport.Properties.Resources.resources
+D:\Personal\HNET.HIS\HISLink\HNET_HIS_PK\VMS.MultiReport\obj\Debug\VMS.MultiReport.csproj.GenerateResource.cache
+D:\Personal\HNET.HIS\HISLink\HNET_HIS_PK\VMS.MultiReport\obj\Debug\VMS.MultiReport.dll.licenses
+D:\Personal\HNET.HIS\HISLink\HNET_HIS_PK\VMS.MultiReport\obj\Debug\VMS.MultiReport.csproj.CoreCompileInputs.cache
+D:\Personal\HNET.HIS\HISLink\HNET_HIS_PK\VMS.MultiReport\obj\Debug\VMS.MultiReport.csproj.CopyComplete
+D:\Personal\HNET.HIS\HISLink\HNET_HIS_PK\VMS.MultiReport\obj\Debug\VMS.MultiReport.dll
+D:\Personal\HNET.HIS\HISLink\HNET_HIS_PK\VMS.MultiReport\obj\Debug\VMS.MultiReport.pdb

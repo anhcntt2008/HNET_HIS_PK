@@ -64,9 +64,6 @@
     <Reference Include="VNS.Libs">
       <HintPath>..\..\Running\VNS.Libs.dll</HintPath>
     </Reference>
-    <Reference Include="VNS.HIS.DAL">
-      <HintPath>..\..\Running\VNS.HIS.DAL.dll</HintPath>
-    </Reference>
     <Reference Include="CrystalDecisions.CrystalReports.Engine, Version=13.0.2000.0, Culture=neutral, PublicKeyToken=692fbea5521e1304, processorArchitecture=MSIL">
       <SpecificVersion>False</SpecificVersion>
     </Reference>

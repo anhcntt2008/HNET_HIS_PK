@@ -30,6 +30,9 @@
         {
             this.components = new System.ComponentModel.Container();
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(BHYT_102));
+            Janus.Windows.EditControls.UIComboBoxItem uiComboBoxItem1 = new Janus.Windows.EditControls.UIComboBoxItem();
+            Janus.Windows.EditControls.UIComboBoxItem uiComboBoxItem2 = new Janus.Windows.EditControls.UIComboBoxItem();
+            Janus.Windows.EditControls.UIComboBoxItem uiComboBoxItem3 = new Janus.Windows.EditControls.UIComboBoxItem();
             Janus.Windows.EditControls.UIComboBoxItem uiComboBoxItem4 = new Janus.Windows.EditControls.UIComboBoxItem();
             Janus.Windows.EditControls.UIComboBoxItem uiComboBoxItem5 = new Janus.Windows.EditControls.UIComboBoxItem();
             Janus.Windows.EditControls.UIComboBoxItem uiComboBoxItem6 = new Janus.Windows.EditControls.UIComboBoxItem();
@@ -49,12 +52,11 @@
             Janus.Windows.GridEX.GridEXLayout grExcel9324_DesignTimeLayout = new Janus.Windows.GridEX.GridEXLayout();
             Janus.Windows.GridEX.GridEXLayout grdExcel_DesignTimeLayout = new Janus.Windows.GridEX.GridEXLayout();
             Janus.Windows.GridEX.GridEXLayout grdList_DesignTimeLayout = new Janus.Windows.GridEX.GridEXLayout();
-            Janus.Windows.EditControls.UIComboBoxItem uiComboBoxItem1 = new Janus.Windows.EditControls.UIComboBoxItem();
-            Janus.Windows.EditControls.UIComboBoxItem uiComboBoxItem2 = new Janus.Windows.EditControls.UIComboBoxItem();
-            Janus.Windows.EditControls.UIComboBoxItem uiComboBoxItem3 = new Janus.Windows.EditControls.UIComboBoxItem();
             this.pnlHeader = new System.Windows.Forms.Panel();
             this.baocaO_TIEUDE1 = new VNS.HIS.UI.FORMs.BAOCAO.BHYT.UserControls.BAOCAO_TIEUDE();
             this.pnlSearch = new System.Windows.Forms.Panel();
+            this.label6 = new System.Windows.Forms.Label();
+            this.cbonoitru = new Janus.Windows.EditControls.UIComboBox();
             this.radChonNam = new Janus.Windows.EditControls.UIRadioButton();
             this.radChonQuy = new Janus.Windows.EditControls.UIRadioButton();
             this.radChonNgay = new Janus.Windows.EditControls.UIRadioButton();
@@ -80,6 +82,9 @@
             this.optTonghop = new System.Windows.Forms.RadioButton();
             this.pnlfunctions = new System.Windows.Forms.Panel();
             this.uiGroupBox1 = new Janus.Windows.EditControls.UIGroupBox();
+            this.radTheo79AHD2012 = new System.Windows.Forms.RadioButton();
+            this.radTheo3360 = new System.Windows.Forms.RadioButton();
+            this.radTheo79AHD2018 = new System.Windows.Forms.RadioButton();
             this.prgBar = new System.Windows.Forms.ProgressBar();
             this.cmdExcel = new Janus.Windows.EditControls.UIButton();
             this.cmdPrint = new Janus.Windows.EditControls.UIButton();
@@ -92,11 +97,6 @@
             this.toolTip1 = new System.Windows.Forms.ToolTip(this.components);
             this.saveFileDialog1 = new System.Windows.Forms.SaveFileDialog();
             this.gridEXExporter1 = new Janus.Windows.GridEX.Export.GridEXExporter(this.components);
-            this.radTheo79AHD2018 = new System.Windows.Forms.RadioButton();
-            this.radTheo3360 = new System.Windows.Forms.RadioButton();
-            this.radTheo79AHD2012 = new System.Windows.Forms.RadioButton();
-            this.cbonoitru = new Janus.Windows.EditControls.UIComboBox();
-            this.label6 = new System.Windows.Forms.Label();
             this.pnlHeader.SuspendLayout();
             this.pnlSearch.SuspendLayout();
             this.groupBox3.SuspendLayout();
@@ -128,7 +128,7 @@
             this.baocaO_TIEUDE1.Phimtat = "";
             this.baocaO_TIEUDE1.PicImg = ((System.Drawing.Image)(resources.GetObject("baocaO_TIEUDE1.PicImg")));
             this.baocaO_TIEUDE1.ShortcutAlignment = System.Drawing.ContentAlignment.MiddleCenter;
-            this.baocaO_TIEUDE1.ShortcutFont = new System.Drawing.Font("Arial", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.baocaO_TIEUDE1.ShortcutFont = new System.Drawing.Font("Arial", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.baocaO_TIEUDE1.showHelp = false;
             this.baocaO_TIEUDE1.Size = new System.Drawing.Size(1024, 31);
             this.baocaO_TIEUDE1.TabIndex = 0;
@@ -156,11 +156,47 @@
             this.pnlSearch.Controls.Add(this.cmdSearch);
             this.pnlSearch.Controls.Add(this.label1);
             this.pnlSearch.Dock = System.Windows.Forms.DockStyle.Top;
-            this.pnlSearch.Font = new System.Drawing.Font("Arial", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.pnlSearch.Font = new System.Drawing.Font("Arial", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.pnlSearch.Location = new System.Drawing.Point(0, 35);
             this.pnlSearch.Name = "pnlSearch";
             this.pnlSearch.Size = new System.Drawing.Size(1024, 125);
             this.pnlSearch.TabIndex = 1;
+            // 
+            // label6
+            // 
+            this.label6.Location = new System.Drawing.Point(488, 47);
+            this.label6.Name = "label6";
+            this.label6.Size = new System.Drawing.Size(78, 20);
+            this.label6.TabIndex = 69;
+            this.label6.Text = "Loại KCB";
+            this.label6.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
+            // 
+            // cbonoitru
+            // 
+            this.cbonoitru.Font = new System.Drawing.Font("Arial", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            uiComboBoxItem1.FormatStyle.Alpha = 0;
+            uiComboBoxItem1.IsSeparator = false;
+            uiComboBoxItem1.Text = "Tất cả";
+            uiComboBoxItem1.Value = ((short)(-1));
+            uiComboBoxItem2.FormatStyle.Alpha = 0;
+            uiComboBoxItem2.IsSeparator = false;
+            uiComboBoxItem2.Text = "Ngoại trú";
+            uiComboBoxItem2.Value = ((short)(0));
+            uiComboBoxItem3.FormatStyle.Alpha = 0;
+            uiComboBoxItem3.IsSeparator = false;
+            uiComboBoxItem3.Text = "Nội trú";
+            uiComboBoxItem3.Value = ((short)(1));
+            this.cbonoitru.Items.AddRange(new Janus.Windows.EditControls.UIComboBoxItem[] {
+            uiComboBoxItem1,
+            uiComboBoxItem2,
+            uiComboBoxItem3});
+            this.cbonoitru.Location = new System.Drawing.Point(573, 46);
+            this.cbonoitru.Name = "cbonoitru";
+            this.cbonoitru.SelectedIndex = 0;
+            this.cbonoitru.Size = new System.Drawing.Size(113, 21);
+            this.cbonoitru.TabIndex = 68;
+            this.cbonoitru.Text = "Tất cả";
+            this.cbonoitru.VisualStyle = Janus.Windows.UI.VisualStyle.Office2003;
             // 
             // radChonNam
             // 
@@ -213,7 +249,7 @@
             // 
             this.dtpNam.DropDownCalendar.Name = "";
             this.dtpNam.DropDownCalendar.VisualStyle = Janus.Windows.CalendarCombo.VisualStyle.Office2003;
-            this.dtpNam.Font = new System.Drawing.Font("Arial", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.dtpNam.Font = new System.Drawing.Font("Arial", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.dtpNam.Location = new System.Drawing.Point(573, 14);
             this.dtpNam.Name = "dtpNam";
             this.dtpNam.ShowUpDown = true;
@@ -226,7 +262,7 @@
             // 
             // cboQuy
             // 
-            this.cboQuy.Font = new System.Drawing.Font("Arial", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.cboQuy.Font = new System.Drawing.Font("Arial", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             uiComboBoxItem4.FormatStyle.Alpha = 0;
             uiComboBoxItem4.IsSeparator = false;
             uiComboBoxItem4.Text = "Quý 1";
@@ -258,7 +294,7 @@
             // 
             // cboThang
             // 
-            this.cboThang.Font = new System.Drawing.Font("Arial", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.cboThang.Font = new System.Drawing.Font("Arial", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             uiComboBoxItem8.FormatStyle.Alpha = 0;
             uiComboBoxItem8.IsSeparator = false;
             uiComboBoxItem8.Text = "Tháng 1";
@@ -409,7 +445,7 @@
             // 
             this.label4.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
             | System.Windows.Forms.AnchorStyles.Right)));
-            this.label4.Font = new System.Drawing.Font("Arial", 10F, System.Drawing.FontStyle.Underline, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.label4.Font = new System.Drawing.Font("Arial", 9F, System.Drawing.FontStyle.Underline, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.label4.ForeColor = System.Drawing.Color.Navy;
             this.label4.Location = new System.Drawing.Point(32, 67);
             this.label4.Name = "label4";
@@ -533,7 +569,7 @@
             this.pnlfunctions.Controls.Add(this.groupBox1);
             this.pnlfunctions.Controls.Add(this.cmdPreview);
             this.pnlfunctions.Dock = System.Windows.Forms.DockStyle.Bottom;
-            this.pnlfunctions.Font = new System.Drawing.Font("Arial", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.pnlfunctions.Font = new System.Drawing.Font("Arial", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.pnlfunctions.Location = new System.Drawing.Point(0, 612);
             this.pnlfunctions.Name = "pnlfunctions";
             this.pnlfunctions.Size = new System.Drawing.Size(1024, 56);
@@ -549,6 +585,41 @@
             this.uiGroupBox1.Size = new System.Drawing.Size(184, 50);
             this.uiGroupBox1.TabIndex = 54;
             this.uiGroupBox1.VisualStyle = Janus.Windows.UI.Dock.PanelVisualStyle.Office2003;
+            // 
+            // radTheo79AHD2012
+            // 
+            this.radTheo79AHD2012.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left)));
+            this.radTheo79AHD2012.AutoSize = true;
+            this.radTheo79AHD2012.Location = new System.Drawing.Point(8, 7);
+            this.radTheo79AHD2012.Name = "radTheo79AHD2012";
+            this.radTheo79AHD2012.Size = new System.Drawing.Size(104, 19);
+            this.radTheo79AHD2012.TabIndex = 54;
+            this.radTheo79AHD2012.Text = "79A-HD(2012)";
+            this.radTheo79AHD2012.UseVisualStyleBackColor = true;
+            // 
+            // radTheo3360
+            // 
+            this.radTheo3360.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Right)));
+            this.radTheo3360.AutoSize = true;
+            this.radTheo3360.Checked = true;
+            this.radTheo3360.Location = new System.Drawing.Point(125, 10);
+            this.radTheo3360.Name = "radTheo3360";
+            this.radTheo3360.Size = new System.Drawing.Size(53, 19);
+            this.radTheo3360.TabIndex = 53;
+            this.radTheo3360.TabStop = true;
+            this.radTheo3360.Text = "3360";
+            this.radTheo3360.UseVisualStyleBackColor = true;
+            // 
+            // radTheo79AHD2018
+            // 
+            this.radTheo79AHD2018.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left)));
+            this.radTheo79AHD2018.AutoSize = true;
+            this.radTheo79AHD2018.Location = new System.Drawing.Point(8, 28);
+            this.radTheo79AHD2018.Name = "radTheo79AHD2018";
+            this.radTheo79AHD2018.Size = new System.Drawing.Size(104, 19);
+            this.radTheo79AHD2018.TabIndex = 52;
+            this.radTheo79AHD2018.Text = "79A-HD(2018)";
+            this.radTheo79AHD2018.UseVisualStyleBackColor = true;
             // 
             // prgBar
             // 
@@ -571,6 +642,7 @@
             this.cmdExcel.Text = "Excel";
             this.toolTip1.SetToolTip(this.cmdExcel, "Nhấn vào đây để xuất dữ liệu báo cáo ra file excel");
             this.cmdExcel.VisualStyle = Janus.Windows.UI.VisualStyle.Office2007;
+            this.cmdExcel.Click += new System.EventHandler(this.cmdExcel_Click_1);
             // 
             // cmdPrint
             // 
@@ -687,10 +759,10 @@
             this.grdList.FilterRowFormatStyle.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(255)))), ((int)(((byte)(255)))), ((int)(((byte)(192)))));
             this.grdList.FilterRowUpdateMode = Janus.Windows.GridEX.FilterRowUpdateMode.WhenValueChanges;
             this.grdList.FocusCellDisplayMode = Janus.Windows.GridEX.FocusCellDisplayMode.UseSelectedFormatStyle;
-            this.grdList.Font = new System.Drawing.Font("Arial", 10F);
+            this.grdList.Font = new System.Drawing.Font("Arial", 9F);
             this.grdList.GroupByBoxVisible = false;
             this.grdList.GroupMode = Janus.Windows.GridEX.GroupMode.Collapsed;
-            this.grdList.GroupRowFormatStyle.Font = new System.Drawing.Font("Arial", 10F, System.Drawing.FontStyle.Bold);
+            this.grdList.GroupRowFormatStyle.Font = new System.Drawing.Font("Arial", 9F, System.Drawing.FontStyle.Bold);
             this.grdList.GroupRowFormatStyle.FontBold = Janus.Windows.GridEX.TriState.True;
             this.grdList.GroupRowFormatStyle.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(0)))), ((int)(((byte)(64)))));
             this.grdList.GroupTotalRowFormatStyle.TextAlignment = Janus.Windows.GridEX.TextAlignment.Far;
@@ -710,76 +782,6 @@
             // gridEXExporter1
             // 
             this.gridEXExporter1.GridEX = this.grdExcel;
-            // 
-            // radTheo79AHD2018
-            // 
-            this.radTheo79AHD2018.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left)));
-            this.radTheo79AHD2018.AutoSize = true;
-            this.radTheo79AHD2018.Location = new System.Drawing.Point(8, 28);
-            this.radTheo79AHD2018.Name = "radTheo79AHD2018";
-            this.radTheo79AHD2018.Size = new System.Drawing.Size(104, 19);
-            this.radTheo79AHD2018.TabIndex = 52;
-            this.radTheo79AHD2018.Text = "79A-HD(2018)";
-            this.radTheo79AHD2018.UseVisualStyleBackColor = true;
-            // 
-            // radTheo3360
-            // 
-            this.radTheo3360.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Right)));
-            this.radTheo3360.AutoSize = true;
-            this.radTheo3360.Checked = true;
-            this.radTheo3360.Location = new System.Drawing.Point(125, 10);
-            this.radTheo3360.Name = "radTheo3360";
-            this.radTheo3360.Size = new System.Drawing.Size(53, 19);
-            this.radTheo3360.TabIndex = 53;
-            this.radTheo3360.TabStop = true;
-            this.radTheo3360.Text = "3360";
-            this.radTheo3360.UseVisualStyleBackColor = true;
-            // 
-            // radTheo79AHD2012
-            // 
-            this.radTheo79AHD2012.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left)));
-            this.radTheo79AHD2012.AutoSize = true;
-            this.radTheo79AHD2012.Location = new System.Drawing.Point(8, 7);
-            this.radTheo79AHD2012.Name = "radTheo79AHD2012";
-            this.radTheo79AHD2012.Size = new System.Drawing.Size(104, 19);
-            this.radTheo79AHD2012.TabIndex = 54;
-            this.radTheo79AHD2012.Text = "79A-HD(2012)";
-            this.radTheo79AHD2012.UseVisualStyleBackColor = true;
-            // 
-            // cbonoitru
-            // 
-            this.cbonoitru.Font = new System.Drawing.Font("Arial", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            uiComboBoxItem1.FormatStyle.Alpha = 0;
-            uiComboBoxItem1.IsSeparator = false;
-            uiComboBoxItem1.Text = "Tất cả";
-            uiComboBoxItem1.Value = ((short)(-1));
-            uiComboBoxItem2.FormatStyle.Alpha = 0;
-            uiComboBoxItem2.IsSeparator = false;
-            uiComboBoxItem2.Text = "Ngoại trú";
-            uiComboBoxItem2.Value = ((short)(0));
-            uiComboBoxItem3.FormatStyle.Alpha = 0;
-            uiComboBoxItem3.IsSeparator = false;
-            uiComboBoxItem3.Text = "Nội trú";
-            uiComboBoxItem3.Value = ((short)(1));
-            this.cbonoitru.Items.AddRange(new Janus.Windows.EditControls.UIComboBoxItem[] {
-            uiComboBoxItem1,
-            uiComboBoxItem2,
-            uiComboBoxItem3});
-            this.cbonoitru.Location = new System.Drawing.Point(573, 46);
-            this.cbonoitru.Name = "cbonoitru";
-            this.cbonoitru.Size = new System.Drawing.Size(113, 21);
-            this.cbonoitru.TabIndex = 68;
-            this.cbonoitru.Text = "Tất cả";
-            this.cbonoitru.VisualStyle = Janus.Windows.UI.VisualStyle.Office2003;
-            // 
-            // label6
-            // 
-            this.label6.Location = new System.Drawing.Point(488, 47);
-            this.label6.Name = "label6";
-            this.label6.Size = new System.Drawing.Size(78, 20);
-            this.label6.TabIndex = 69;
-            this.label6.Text = "Loại KCB";
-            this.label6.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
             // 
             // BHYT_102
             // 

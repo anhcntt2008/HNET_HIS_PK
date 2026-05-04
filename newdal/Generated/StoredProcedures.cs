@@ -8432,6 +8432,94 @@ namespace VNS.HIS.DAL{
         }
         
         /// <summary>
+        /// Creates an object wrapper for the SP_AuditLog_Insert Procedure
+        /// </summary>
+        public static StoredProcedure SpAuditLogInsert(string EventType, int? UserId, string Username, string FileName, string FileHash, string OutputPath, string Reason, string SignLocation, int? PageNumber, string SignatureFieldName, string MachineName, string WindowsUser, string IpAddress, bool? IsSuccess, string ErrorMessage, int? DurationMs, string BatchId, int? BatchStep)
+        {
+            SubSonic.StoredProcedure sp = new SubSonic.StoredProcedure("SP_AuditLog_Insert", DataService.GetInstance("ORM"), "dbo");
+        	
+            sp.Command.AddParameter("@EventType", EventType, DbType.String, null, null);
+        	
+            sp.Command.AddParameter("@UserId", UserId, DbType.Int32, 0, 10);
+        	
+            sp.Command.AddParameter("@Username", Username, DbType.String, null, null);
+        	
+            sp.Command.AddParameter("@FileName", FileName, DbType.String, null, null);
+        	
+            sp.Command.AddParameter("@FileHash", FileHash, DbType.String, null, null);
+        	
+            sp.Command.AddParameter("@OutputPath", OutputPath, DbType.String, null, null);
+        	
+            sp.Command.AddParameter("@Reason", Reason, DbType.String, null, null);
+        	
+            sp.Command.AddParameter("@SignLocation", SignLocation, DbType.String, null, null);
+        	
+            sp.Command.AddParameter("@PageNumber", PageNumber, DbType.Int32, 0, 10);
+        	
+            sp.Command.AddParameter("@SignatureFieldName", SignatureFieldName, DbType.String, null, null);
+        	
+            sp.Command.AddParameter("@MachineName", MachineName, DbType.String, null, null);
+        	
+            sp.Command.AddParameter("@WindowsUser", WindowsUser, DbType.String, null, null);
+        	
+            sp.Command.AddParameter("@IpAddress", IpAddress, DbType.String, null, null);
+        	
+            sp.Command.AddParameter("@IsSuccess", IsSuccess, DbType.Boolean, null, null);
+        	
+            sp.Command.AddParameter("@ErrorMessage", ErrorMessage, DbType.String, null, null);
+        	
+            sp.Command.AddParameter("@DurationMs", DurationMs, DbType.Int32, 0, 10);
+        	
+            sp.Command.AddParameter("@BatchId", BatchId, DbType.String, null, null);
+        	
+            sp.Command.AddParameter("@BatchStep", BatchStep, DbType.Int32, 0, 10);
+        	
+            return sp;
+        }
+        
+        /// <summary>
+        /// Creates an object wrapper for the SP_AuditLog_Query Procedure
+        /// </summary>
+        public static StoredProcedure SpAuditLogQuery(DateTime? FromDate, DateTime? ToDate, int? UserId, string Username, string EventType, string FileName, bool? OnlyFailed, string BatchId, int? Top)
+        {
+            SubSonic.StoredProcedure sp = new SubSonic.StoredProcedure("SP_AuditLog_Query", DataService.GetInstance("ORM"), "dbo");
+        	
+            sp.Command.AddParameter("@FromDate", FromDate, DbType.DateTime, null, null);
+        	
+            sp.Command.AddParameter("@ToDate", ToDate, DbType.DateTime, null, null);
+        	
+            sp.Command.AddParameter("@UserId", UserId, DbType.Int32, 0, 10);
+        	
+            sp.Command.AddParameter("@Username", Username, DbType.String, null, null);
+        	
+            sp.Command.AddParameter("@EventType", EventType, DbType.String, null, null);
+        	
+            sp.Command.AddParameter("@FileName", FileName, DbType.String, null, null);
+        	
+            sp.Command.AddParameter("@OnlyFailed", OnlyFailed, DbType.Boolean, null, null);
+        	
+            sp.Command.AddParameter("@BatchId", BatchId, DbType.String, null, null);
+        	
+            sp.Command.AddParameter("@Top", Top, DbType.Int32, 0, 10);
+        	
+            return sp;
+        }
+        
+        /// <summary>
+        /// Creates an object wrapper for the SP_AuditLog_Stats Procedure
+        /// </summary>
+        public static StoredProcedure SpAuditLogStats(DateTime? FromDate, DateTime? ToDate)
+        {
+            SubSonic.StoredProcedure sp = new SubSonic.StoredProcedure("SP_AuditLog_Stats", DataService.GetInstance("ORM"), "dbo");
+        	
+            sp.Command.AddParameter("@FromDate", FromDate, DbType.DateTime, null, null);
+        	
+            sp.Command.AddParameter("@ToDate", ToDate, DbType.DateTime, null, null);
+        	
+            return sp;
+        }
+        
+        /// <summary>
         /// Creates an object wrapper for the sp_BaoCao_ThongKeThoiGianKham Procedure
         /// </summary>
         public static StoredProcedure SpBaoCaoThongKeThoiGianKham(DateTime? TuNgay, DateTime? DenNgay, int? IdDoiTuong, int? IDPhong, string kieukham)
@@ -11238,6 +11326,120 @@ namespace VNS.HIS.DAL{
         }
         
         /// <summary>
+        /// Creates an object wrapper for the SP_Sign_User_ChangePassword Procedure
+        /// </summary>
+        public static StoredProcedure SpSignUserChangePassword(short? UserId, string OldPasswordHash, string NewPasswordSalt, string NewPasswordHash, string NewSignKeyData)
+        {
+            SubSonic.StoredProcedure sp = new SubSonic.StoredProcedure("SP_Sign_User_ChangePassword", DataService.GetInstance("ORM"), "dbo");
+        	
+            sp.Command.AddParameter("@UserId", UserId, DbType.Int16, 0, 5);
+        	
+            sp.Command.AddParameter("@OldPasswordHash", OldPasswordHash, DbType.String, null, null);
+        	
+            sp.Command.AddParameter("@NewPasswordSalt", NewPasswordSalt, DbType.String, null, null);
+        	
+            sp.Command.AddParameter("@NewPasswordHash", NewPasswordHash, DbType.String, null, null);
+        	
+            sp.Command.AddParameter("@NewSignKeyData", NewSignKeyData, DbType.String, null, null);
+        	
+            return sp;
+        }
+        
+        /// <summary>
+        /// Creates an object wrapper for the SP_Sign_User_DeleteSignatureImage Procedure
+        /// </summary>
+        public static StoredProcedure SpSignUserDeleteSignatureImage(short? UserId, string PasswordHash)
+        {
+            SubSonic.StoredProcedure sp = new SubSonic.StoredProcedure("SP_Sign_User_DeleteSignatureImage", DataService.GetInstance("ORM"), "dbo");
+        	
+            sp.Command.AddParameter("@UserId", UserId, DbType.Int16, 0, 5);
+        	
+            sp.Command.AddParameter("@PasswordHash", PasswordHash, DbType.String, null, null);
+        	
+            return sp;
+        }
+        
+        /// <summary>
+        /// Creates an object wrapper for the SP_Sign_User_GetSalt Procedure
+        /// </summary>
+        public static StoredProcedure SpSignUserGetSalt(string Username)
+        {
+            SubSonic.StoredProcedure sp = new SubSonic.StoredProcedure("SP_Sign_User_GetSalt", DataService.GetInstance("ORM"), "dbo");
+        	
+            sp.Command.AddParameter("@Username", Username, DbType.AnsiString, null, null);
+        	
+            return sp;
+        }
+        
+        /// <summary>
+        /// Creates an object wrapper for the SP_Sign_User_List Procedure
+        /// </summary>
+        public static StoredProcedure SpSignUserList()
+        {
+            SubSonic.StoredProcedure sp = new SubSonic.StoredProcedure("SP_Sign_User_List", DataService.GetInstance("ORM"), "");
+        	
+            return sp;
+        }
+        
+        /// <summary>
+        /// Creates an object wrapper for the SP_Sign_User_ListAll Procedure
+        /// </summary>
+        public static StoredProcedure SpSignUserListAll()
+        {
+            SubSonic.StoredProcedure sp = new SubSonic.StoredProcedure("SP_Sign_User_ListAll", DataService.GetInstance("ORM"), "");
+        	
+            return sp;
+        }
+        
+        /// <summary>
+        /// Creates an object wrapper for the SP_Sign_User_Login Procedure
+        /// </summary>
+        public static StoredProcedure SpSignUserLogin(string Username, string PasswordHash)
+        {
+            SubSonic.StoredProcedure sp = new SubSonic.StoredProcedure("SP_Sign_User_Login", DataService.GetInstance("ORM"), "dbo");
+        	
+            sp.Command.AddParameter("@Username", Username, DbType.AnsiString, null, null);
+        	
+            sp.Command.AddParameter("@PasswordHash", PasswordHash, DbType.String, null, null);
+        	
+            return sp;
+        }
+        
+        /// <summary>
+        /// Creates an object wrapper for the SP_Sign_User_Register Procedure
+        /// </summary>
+        public static StoredProcedure SpSignUserRegister(string Username, string PasswordSalt, string PasswordHash, string SignKeyData)
+        {
+            SubSonic.StoredProcedure sp = new SubSonic.StoredProcedure("SP_Sign_User_Register", DataService.GetInstance("ORM"), "dbo");
+        	
+            sp.Command.AddParameter("@Username", Username, DbType.AnsiString, null, null);
+        	
+            sp.Command.AddParameter("@PasswordSalt", PasswordSalt, DbType.String, null, null);
+        	
+            sp.Command.AddParameter("@PasswordHash", PasswordHash, DbType.String, null, null);
+        	
+            sp.Command.AddParameter("@SignKeyData", SignKeyData, DbType.String, null, null);
+        	
+            return sp;
+        }
+        
+        /// <summary>
+        /// Creates an object wrapper for the SP_Sign_User_UpdateSignatureImage Procedure
+        /// </summary>
+        public static StoredProcedure SpSignUserUpdateSignatureImage(short? UserId, string PasswordHash, byte[] SignatureImage)
+        {
+            SubSonic.StoredProcedure sp = new SubSonic.StoredProcedure("SP_Sign_User_UpdateSignatureImage", DataService.GetInstance("ORM"), "dbo");
+        	
+            sp.Command.AddParameter("@UserId", UserId, DbType.Int16, 0, 5);
+        	
+            sp.Command.AddParameter("@PasswordHash", PasswordHash, DbType.String, null, null);
+        	
+            sp.Command.AddParameter("@SignatureImage", SignatureImage, DbType.Binary, null, null);
+        	
+            return sp;
+        }
+        
+        /// <summary>
         /// Creates an object wrapper for the sp_t_biendong_thuoc_insert Procedure
         /// </summary>
         public static StoredProcedure SpTBiendongThuocInsert(long? idbiendong, string maphieu, short? idkho, int? idthuoc, DateTime? ngayhethan, decimal? soluong, decimal? sluongchia, decimal? dongia, decimal? thanhtien, decimal? phuthu, int? idphieuchitiet, int? idphieu, int? vat, string sohoadon, string manhacungcap, byte? maloaiphieu, string tenloaiphieu, DateTime? ngayhoadon, DateTime? ngaybiendong, short? idnhanvien, string nguoitao, DateTime? ngaytao, short? idkhoalinh, decimal? giaban, decimal? gianhap, string solo, long? idthuockho, long? idchuyen, string kieuthuocvattu, string motathem, string sochungtukemtheo, byte? noitru, byte? quaythuoc, decimal? giabhyt, decimal? giabhytcu, decimal? giaphuthudungtuyen, decimal? giaphuthutraituyen, byte? dutru, DateTime? ngaynhap, string kieubiendong, byte? thuocvay, long? idbenhnhan, short? iddoituongkcb, string maluotkham, string sodky, string soqdinhthau)
@@ -11620,6 +11822,124 @@ namespace VNS.HIS.DAL{
         }
         
         /// <summary>
+        /// Creates an object wrapper for the SP_User_ChangePassword Procedure
+        /// </summary>
+        public static StoredProcedure SpUserChangePassword(int? UserId, byte[] OldPasswordHash, byte[] NewPasswordHash, byte[] NewPasswordSalt, byte[] PrivateKeyEnc, byte[] PrivateKeyIV, byte[] PrivateKeySalt)
+        {
+            SubSonic.StoredProcedure sp = new SubSonic.StoredProcedure("SP_User_ChangePassword", DataService.GetInstance("ORM"), "dbo");
+        	
+            sp.Command.AddParameter("@UserId", UserId, DbType.Int32, 0, 10);
+        	
+            sp.Command.AddParameter("@OldPasswordHash", OldPasswordHash, DbType.Binary, null, null);
+        	
+            sp.Command.AddParameter("@NewPasswordHash", NewPasswordHash, DbType.Binary, null, null);
+        	
+            sp.Command.AddParameter("@NewPasswordSalt", NewPasswordSalt, DbType.Binary, null, null);
+        	
+            sp.Command.AddParameter("@PrivateKeyEnc", PrivateKeyEnc, DbType.Binary, null, null);
+        	
+            sp.Command.AddParameter("@PrivateKeyIV", PrivateKeyIV, DbType.Binary, null, null);
+        	
+            sp.Command.AddParameter("@PrivateKeySalt", PrivateKeySalt, DbType.Binary, null, null);
+        	
+            return sp;
+        }
+        
+        /// <summary>
+        /// Creates an object wrapper for the SP_User_DeleteSignatureImage Procedure
+        /// </summary>
+        public static StoredProcedure SpUserDeleteSignatureImage(int? UserId, byte[] PasswordHash)
+        {
+            SubSonic.StoredProcedure sp = new SubSonic.StoredProcedure("SP_User_DeleteSignatureImage", DataService.GetInstance("ORM"), "dbo");
+        	
+            sp.Command.AddParameter("@UserId", UserId, DbType.Int32, 0, 10);
+        	
+            sp.Command.AddParameter("@PasswordHash", PasswordHash, DbType.Binary, null, null);
+        	
+            return sp;
+        }
+        
+        /// <summary>
+        /// Creates an object wrapper for the SP_User_GetSalt Procedure
+        /// </summary>
+        public static StoredProcedure SpUserGetSalt(string Username)
+        {
+            SubSonic.StoredProcedure sp = new SubSonic.StoredProcedure("SP_User_GetSalt", DataService.GetInstance("ORM"), "dbo");
+        	
+            sp.Command.AddParameter("@Username", Username, DbType.String, null, null);
+        	
+            return sp;
+        }
+        
+        /// <summary>
+        /// Creates an object wrapper for the SP_User_List Procedure
+        /// </summary>
+        public static StoredProcedure SpUserList()
+        {
+            SubSonic.StoredProcedure sp = new SubSonic.StoredProcedure("SP_User_List", DataService.GetInstance("ORM"), "");
+        	
+            return sp;
+        }
+        
+        /// <summary>
+        /// Creates an object wrapper for the SP_User_Login Procedure
+        /// </summary>
+        public static StoredProcedure SpUserLogin(string Username, byte[] PasswordHash)
+        {
+            SubSonic.StoredProcedure sp = new SubSonic.StoredProcedure("SP_User_Login", DataService.GetInstance("ORM"), "dbo");
+        	
+            sp.Command.AddParameter("@Username", Username, DbType.String, null, null);
+        	
+            sp.Command.AddParameter("@PasswordHash", PasswordHash, DbType.Binary, null, null);
+        	
+            return sp;
+        }
+        
+        /// <summary>
+        /// Creates an object wrapper for the SP_User_Register Procedure
+        /// </summary>
+        public static StoredProcedure SpUserRegister(string Username, string FullName, byte[] PasswordHash, byte[] PasswordSalt, string PublicKey, byte[] PrivateKeyEnc, byte[] PrivateKeyIV, byte[] PrivateKeySalt, string CertificatePem)
+        {
+            SubSonic.StoredProcedure sp = new SubSonic.StoredProcedure("SP_User_Register", DataService.GetInstance("ORM"), "dbo");
+        	
+            sp.Command.AddParameter("@Username", Username, DbType.String, null, null);
+        	
+            sp.Command.AddParameter("@FullName", FullName, DbType.String, null, null);
+        	
+            sp.Command.AddParameter("@PasswordHash", PasswordHash, DbType.Binary, null, null);
+        	
+            sp.Command.AddParameter("@PasswordSalt", PasswordSalt, DbType.Binary, null, null);
+        	
+            sp.Command.AddParameter("@PublicKey", PublicKey, DbType.String, null, null);
+        	
+            sp.Command.AddParameter("@PrivateKeyEnc", PrivateKeyEnc, DbType.Binary, null, null);
+        	
+            sp.Command.AddParameter("@PrivateKeyIV", PrivateKeyIV, DbType.Binary, null, null);
+        	
+            sp.Command.AddParameter("@PrivateKeySalt", PrivateKeySalt, DbType.Binary, null, null);
+        	
+            sp.Command.AddParameter("@CertificatePem", CertificatePem, DbType.String, null, null);
+        	
+            return sp;
+        }
+        
+        /// <summary>
+        /// Creates an object wrapper for the SP_User_UpdateSignatureImage Procedure
+        /// </summary>
+        public static StoredProcedure SpUserUpdateSignatureImage(int? UserId, byte[] PasswordHash, byte[] SignatureImage)
+        {
+            SubSonic.StoredProcedure sp = new SubSonic.StoredProcedure("SP_User_UpdateSignatureImage", DataService.GetInstance("ORM"), "dbo");
+        	
+            sp.Command.AddParameter("@UserId", UserId, DbType.Int32, 0, 10);
+        	
+            sp.Command.AddParameter("@PasswordHash", PasswordHash, DbType.Binary, null, null);
+        	
+            sp.Command.AddParameter("@SignatureImage", SignatureImage, DbType.Binary, null, null);
+        	
+            return sp;
+        }
+        
+        /// <summary>
         /// Creates an object wrapper for the sp_xml_laydulieu_xml Procedure
         /// </summary>
         public static StoredProcedure SpXmlLaydulieuXml(DateTime? tungay, DateTime? denngay)
@@ -11880,6 +12200,54 @@ namespace VNS.HIS.DAL{
         	
             sp.Command.AddParameter("@LogUser", LogUser, DbType.String, null, null);
         	
+            return sp;
+        }
+        
+        /// <summary>
+        /// Creates an object wrapper for the spHinhanhFile_Delete Procedure
+        /// </summary>
+        public static StoredProcedure SpHinhanhFileDelete(long? idfile)
+        {
+            SubSonic.StoredProcedure sp = new SubSonic.StoredProcedure("spHinhanhFile_Delete", DataService.GetInstance("ORM"), "dbo");
+        	
+            sp.Command.AddParameter("@id_file", idfile, DbType.Int64, 0, 19);
+        	
+            return sp;
+        }
+        
+        /// <summary>
+        /// Creates an object wrapper for the spHinhanhFile_GetByIdChitiet Procedure
+        /// </summary>
+        public static StoredProcedure SpHinhanhFileGetByIdChitiet(long? idchitietchidinh)
+        {
+            SubSonic.StoredProcedure sp = new SubSonic.StoredProcedure("spHinhanhFile_GetByIdChitiet", DataService.GetInstance("ORM"), "dbo");
+        	
+            sp.Command.AddParameter("@id_chitietchidinh", idchitietchidinh, DbType.Int64, 0, 19);
+        	
+            return sp;
+        }
+        
+        /// <summary>
+        /// Creates an object wrapper for the spHinhanhFile_Insert Procedure
+        /// </summary>
+        public static StoredProcedure SpHinhanhFileInsert(long? idchitietchidinh, string filepath, string filename, string filetype, string linkurl, string nguoitao, long? idfile)
+        {
+            SubSonic.StoredProcedure sp = new SubSonic.StoredProcedure("spHinhanhFile_Insert", DataService.GetInstance("ORM"), "dbo");
+        	
+            sp.Command.AddParameter("@id_chitietchidinh", idchitietchidinh, DbType.Int64, 0, 19);
+        	
+            sp.Command.AddParameter("@file_path", filepath, DbType.String, null, null);
+        	
+            sp.Command.AddParameter("@file_name", filename, DbType.String, null, null);
+        	
+            sp.Command.AddParameter("@file_type", filetype, DbType.String, null, null);
+        	
+            sp.Command.AddParameter("@link_url", linkurl, DbType.String, null, null);
+        	
+            sp.Command.AddParameter("@nguoi_tao", nguoitao, DbType.String, null, null);
+        	
+            sp.Command.AddOutputParameter("@id_file", DbType.Int64, 0, 19);
+            
             return sp;
         }
         

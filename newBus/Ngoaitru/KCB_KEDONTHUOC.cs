@@ -387,7 +387,8 @@ namespace VNS.HIS.BusRule.Classes
                            objLuotkham.MadtuongSinhsong, objLuotkham.IpMaytao, objLuotkham.TenMaytao
                            , objLuotkham.IdLichsuDoituongKcb, objLuotkham.CachTao, objLuotkham.KieuKham,
                            objLuotkham.MotaThem, objLuotkham.NgayTao, objLuotkham.NguoiTao, objLuotkham.LastActionName,
-                           objLuotkham.SoBenhAn, "1", "1", objLuotkham.Canhbao, objLuotkham.LoaiDoituongKcb,globalVariables.MA_COSO, objLuotkham.SoChuyentuyen);
+                           objLuotkham.SoBenhAn, "1", "1", objLuotkham.Canhbao, 
+                           objLuotkham.LoaiDoituongKcb,globalVariables.MA_COSO, objLuotkham.SoChuyentuyen, objLuotkham.LydoKham);
 
                              sp.Execute();
                            

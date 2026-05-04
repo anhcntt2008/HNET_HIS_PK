@@ -1,34 +1,12 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Data;
-using System.Drawing;
-using System.Drawing.Printing;
-using System.IO;
 using System.Linq;
-using System.Text;
 using System.Windows.Forms;
-using CrystalDecisions.CrystalReports.Engine;
-using Janus.Windows.CalendarCombo;
-using Janus.Windows.EditControls;
 using Janus.Windows.GridEX;
-using Janus.Windows.GridEX.EditControls;
-using Janus.Windows.UI.Tab;
-using Microsoft.VisualBasic;
-using NLog;
 using SubSonic;
 using VNS.Libs;
 using VNS.HIS.DAL;
-
-using VNS.HIS.UI.NGOAITRU;
-using VNS.UI.QMS;
-using VNS.Properties;
-using VNS.HIS.BusRule.Classes;
-
-using VNS.HIS.UI.BENH_AN;
-using VNS.HIS.UI.Forms.NGOAITRU;
-using VNS.HIS.UI.NOITRU;
-using VNS.HIS.UI.DANHMUC;
-using VNS.HIS.Classes;
 
 namespace VNS.HIS.UI.Forms.CanLamSang
 {
@@ -143,21 +121,21 @@ namespace VNS.HIS.UI.Forms.CanLamSang
                             lstIdchidinhchitiet = (from p in lstData2Send
                                                    select Utility.sDbnull(p[KcbChidinhclsChitiet.Columns.IdChitietchidinh], 0)).Distinct().ToList<string>();
 
-                            int result = VMS.HIS.HLC.ASTM.RocheCommunication.WriteOrderMessage(THU_VIEN_CHUNG.Laygiatrithamsohethong("ASTM_ORDERS_FOLDER", @"\\192.168.1.254\Orders", false), dt2LIS);
-                            if (result == 0)//Thành công
-                            {
-                                SPs.HisLisCapnhatdulieuchuyensangLis(string.Join(",", lstIdchidinhchitiet.ToArray()),2,1).Execute();
-                                dsData.Tables[0].AsEnumerable()
-                                    .Where(c => lstIdchidinhchitiet.Contains(Utility.sDbnull(c.Field<long>(KcbChidinhclsChitiet.Columns.IdChitietchidinh))))
-                                    .ToList<DataRow>()
-                                    .ForEach(c1 => { c1["trang_thai"] = 2; c1["ten_trangthai"] = "Đang thực hiện"; });
-                                dsData.Tables[1].AsEnumerable()
-                                   .Where(c => lstIdchidinhchitiet.Contains(Utility.sDbnull(c.Field<long>(KcbChidinhclsChitiet.Columns.IdChitietchidinh))))
-                                   .ToList<DataRow>()
-                                   .ForEach(c1 => { c1["trang_thai"] = 2; c1["ten_trangthai"] = "Đang thực hiện"; });
-                                dsData.AcceptChanges();
-                                Utility.SetMsg(lblMsg, string.Format("Các dữ liệu dịch vụ cận lâm sàng của Bệnh nhân đã được gửi thành công sang LIS"), false);
-                            }
+                            //int result = VMS.HIS.HLC.ASTM.RocheCommunication.WriteOrderMessage(THU_VIEN_CHUNG.Laygiatrithamsohethong("ASTM_ORDERS_FOLDER", @"\\192.168.1.254\Orders", false), dt2LIS);
+                            //if (result == 0)//Thành công
+                            //{
+                            //    SPs.HisLisCapnhatdulieuchuyensangLis(string.Join(",", lstIdchidinhchitiet.ToArray()),2,1).Execute();
+                            //    dsData.Tables[0].AsEnumerable()
+                            //        .Where(c => lstIdchidinhchitiet.Contains(Utility.sDbnull(c.Field<long>(KcbChidinhclsChitiet.Columns.IdChitietchidinh))))
+                            //        .ToList<DataRow>()
+                            //        .ForEach(c1 => { c1["trang_thai"] = 2; c1["ten_trangthai"] = "Đang thực hiện"; });
+                            //    dsData.Tables[1].AsEnumerable()
+                            //       .Where(c => lstIdchidinhchitiet.Contains(Utility.sDbnull(c.Field<long>(KcbChidinhclsChitiet.Columns.IdChitietchidinh))))
+                            //       .ToList<DataRow>()
+                            //       .ForEach(c1 => { c1["trang_thai"] = 2; c1["ten_trangthai"] = "Đang thực hiện"; });
+                            //    dsData.AcceptChanges();
+                            //    Utility.SetMsg(lblMsg, string.Format("Các dữ liệu dịch vụ cận lâm sàng của Bệnh nhân đã được gửi thành công sang LIS"), false);
+                            //}
                         }
                         else
                         {

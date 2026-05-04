@@ -63,7 +63,7 @@
             // 
             this.lblShortcutGuide.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left)
                         | System.Windows.Forms.AnchorStyles.Right)));
-            this.lblShortcutGuide.Font = new System.Drawing.Font("Arial", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblShortcutGuide.Font = new System.Drawing.Font("Arial", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lblShortcutGuide.Location = new System.Drawing.Point(3, 22);
             this.lblShortcutGuide.Name = "lblShortcutGuide";
             this.lblShortcutGuide.Size = new System.Drawing.Size(612, 20);

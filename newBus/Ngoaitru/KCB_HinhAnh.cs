@@ -214,6 +214,26 @@ namespace VNS.HIS.BusRule.Classes
            return ServerPath;
 
        }
+         
+       //public ActionResult InsertHinhanhFile (idChitiet, filePath, fileName, fileType, linkUrl, nguoiTao)
+       // {
+       //     try
+       //     {
+       //         using (var scope = new TransactionScope())
+       //         {
+       //             using (var sp = new SharedDbConnectionScope())
+       //             {
+                        
+       //             }
+       //             scope.Complete();
+       //             return ActionResult.Success;
+       //         }
+       //     }
+       //     catch (Exception exception)
+       //     {
+       //         return ActionResult.Error;
+       //     }
+       // }
        public ActionResult UpdateSysConfigRadio(SysConfigRadio objConfigRadio)
        {
             try

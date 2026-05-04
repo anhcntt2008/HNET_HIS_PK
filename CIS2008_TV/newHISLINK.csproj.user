@@ -13,7 +13,7 @@
   </PropertyGroup>
   <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Debug|AnyCPU'">
     <StartAction>Program</StartAction>
-    <StartProgram>D:\Personal\SEAM.HIS\Running\Core.exe</StartProgram>
+    <StartProgram>D:\Personal\HNET.HIS\HISLink\Running\Core.exe</StartProgram>
   </PropertyGroup>
   <PropertyGroup>
     <EnableSecurityDebugging>false</EnableSecurityDebugging>

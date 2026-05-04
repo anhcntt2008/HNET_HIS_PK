@@ -18,3 +18,14 @@ D:\Personal\HNET.HIS\HISLink\VMS.HIS.Sign\obj\Debug\VMS.HIS.Sign.dll
 D:\Personal\HNET.HIS\HISLink\VMS.HIS.Sign\obj\Debug\VMS.HIS.Sign.pdb
 D:\Personal\HNET.HIS\Running\VMS.HIS.Sign.pdb
 D:\Personal\HNET.HIS\HISLink\VMS.HIS.Sign\obj\Debug\VMS.HIS.Sign.csproj.AssemblyReference.cache
+D:\Personal\HNET.HIS\HISLink\Running\VMS.HIS.Sign.dll
+D:\Personal\HNET.HIS\HISLink\Running\VMS.HIS.Sign.pdb
+D:\Personal\HNET.HIS\HISLink\HNET_HIS_PK\VMS.HIS.Sign\obj\Debug\VMS.HIS.Sign.csproj.AssemblyReference.cache
+D:\Personal\HNET.HIS\HISLink\HNET_HIS_PK\VMS.HIS.Sign\obj\Debug\VMS.HIS.Sign.AuditLogViewer.resources
+D:\Personal\HNET.HIS\HISLink\HNET_HIS_PK\VMS.HIS.Sign\obj\Debug\VMS.HIS.Sign.frm_Preview_Sign.resources
+D:\Personal\HNET.HIS\HISLink\HNET_HIS_PK\VMS.HIS.Sign\obj\Debug\VMS.HIS.Sign.Properties.Resources.resources
+D:\Personal\HNET.HIS\HISLink\HNET_HIS_PK\VMS.HIS.Sign\obj\Debug\VMS.HIS.Sign.csproj.GenerateResource.cache
+D:\Personal\HNET.HIS\HISLink\HNET_HIS_PK\VMS.HIS.Sign\obj\Debug\VMS.HIS.Sign.csproj.CoreCompileInputs.cache
+D:\Personal\HNET.HIS\HISLink\HNET_HIS_PK\VMS.HIS.Sign\obj\Debug\VMS.HIS.Sign.csproj.CopyComplete
+D:\Personal\HNET.HIS\HISLink\HNET_HIS_PK\VMS.HIS.Sign\obj\Debug\VMS.HIS.Sign.dll
+D:\Personal\HNET.HIS\HISLink\HNET_HIS_PK\VMS.HIS.Sign\obj\Debug\VMS.HIS.Sign.pdb

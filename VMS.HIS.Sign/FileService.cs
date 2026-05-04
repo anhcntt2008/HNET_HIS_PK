@@ -9,29 +9,29 @@ using VNS.Libs;
 
 namespace VMS.HIS.Sign
 {
-    /// <summary>
-    /// DTO ứng với API hiện tại của hệ thống VMS HIS
-    /// </summary>
-    public class FileData
-    {
-        public string FilePath { get; set; }
-        public string FileName { get; set; }
-        public string FileGroup { get; set; }
-        public string FileBase64 { get; set; }
-    }
+    ///// <summary>
+    ///// DTO ứng với API hiện tại của hệ thống VMS HIS
+    ///// </summary>
+    //public class FileData
+    //{
+    //    public string FilePath { get; set; }
+    //    public string FileName { get; set; }
+    //    public string FileGroup { get; set; }
+    //    public string FileBase64 { get; set; }
+    //}
 
-    public class FileDetail
-    {
-        public byte[] fileByte { get; set; }
-        public string fileName { get; set; }
-    }
+    //public class FileDetail
+    //{
+    //    public byte[] fileByte { get; set; }
+    //    public string fileName { get; set; }
+    //}
 
-    public class ResponseFile
-    {
-        public bool IsSuccess { get; set; }
-        public string Messge { get; set; }
-        public object data { get; set; }
-    }
+    //public class ResponseFile
+    //{
+    //    public bool IsSuccess { get; set; }
+    //    public string Messge { get; set; }
+    //    public object data { get; set; }
+    //}
 
     /// <summary>
     /// Service giao tiếp với File Server qua HTTP API.

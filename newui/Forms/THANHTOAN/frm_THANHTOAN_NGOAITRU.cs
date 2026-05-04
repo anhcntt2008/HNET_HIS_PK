@@ -32,7 +32,7 @@ using VNS.HIS.UI.HOADONDO;
 using VNS.HIS.UI.DANHMUC;
 using VNS.HIS.UI.Forms.Cauhinh;
 using KCB_BHYT = VNS.HIS.BusRule.Class.KCB_BHYT;
-using VMS.HIS.HLC.ASTM;
+//using VMS.HIS.HLC.ASTM;
 
 namespace VNS.HIS.UI.THANHTOAN
 {
@@ -3617,81 +3617,6 @@ namespace VNS.HIS.UI.THANHTOAN
                         .And(KcbChidinhclsChitiet.Columns.IdBenhnhan).IsEqualTo(objLuotkham.IdBenhnhan)
                         .And(KcbChidinhclsChitiet.Columns.MaLuotkham).IsEqualTo(objLuotkham.MaLuotkham)
                         .Execute();
-                        DataSet dsData =
-                                  SPs.HisLisLaydulieuchuyensangLis(dtInput_Date.Value.ToString("dd/MM/yyyy"),
-                                                                   objLuotkham.IdBenhnhan, objLuotkham.MaLuotkham).
-                                      GetDataSet();
-                        DataTable dt2Lis = dsData.Tables[1].Copy();
-                        List<long> lstIchidinh = (from q in grdThongTinChuaThanhToan.GetDataRows()
-                                                  select
-                                                      Utility.Int64Dbnull(
-                                                          q.Cells["id_phieu"].Value, 0)).
-                            ToList
-                            <long>();
-                        List<DataRow> lstData2Send = (from p in dsData.Tables[0].AsEnumerable()
-                                                      where
-                                                          lstIchidinh.Contains(
-                                                              Utility.Int64Dbnull(
-                                                                  p.Field<Int64>("id_chidinh")))
-                                                          && Utility.Int64Dbnull(p["trang_thai"], 0) == 1
-                                                      select p).ToList<DataRow>();
-                        List<DataRow> lstData2SendReal = (from p in dsData.Tables[1].AsEnumerable()
-                                                           where
-                                                               lstIchidinh.Contains(
-                                                                   Utility.Int64Dbnull(
-                                                                       p.Field<Int64>("id_chidinh")))
-                                                               && Utility.Int64Dbnull(p["trang_thai"], 0) == 1
-                                                           select p).ToList<DataRow>();
-                        if (lstData2Send.Any())
-                        {
-                            dt2Lis = lstData2SendReal.CopyToDataTable();
-                            lstIdchidinhchitiet = (from p in lstData2Send
-                                                   select
-                                                       Utility.sDbnull(
-                                                          p.Field<Int64>("id_chidinh"), 0))
-                                .
-                                Distinct().ToList();
-                            int recoder =
-                                RocheCommunication.WriteOrderMessage(
-                                    THU_VIEN_CHUNG.Laygiatrithamsohethong("ASTM_ORDERS_FOLDER",
-                                                                          @"\\192.168.1.254\Orders", false),
-                                    dt2Lis);
-                            if (recoder == 0) //Thành công
-                            {
-                                SPs.HisLisCapnhatdulieuchuyensangLis(
-                                    string.Join(",", lstIdchidinhchitiet.ToArray()), 2, 1).Execute();
-                                dsData.Tables[0].AsEnumerable()
-                                    .Where(
-                                        c =>
-                                        lstIdchidinhchitiet.Contains(
-                                            Utility.sDbnull(
-                                                c.Field<long>("id_chidinh"))))
-                                    .ToList()
-                                    .ForEach(c1 =>
-                                    {
-                                        c1["trang_thai"] = 2;
-                                        //   c1["ten_trangthai"] = "Đang thực hiện";
-                                    });
-                                dsData.Tables[1].AsEnumerable()
-                                    .Where(
-                                        c =>
-                                        lstIdchidinhchitiet.Contains(
-                                            Utility.sDbnull(
-                                                c.Field<long>("id_chidinh"))))
-                                    .ToList()
-                                    .ForEach(c1 =>
-                                    {
-                                        c1["trang_thai"] = 2;
-                                        // c1["ten_trangthai"] = "Đang thực hiện";
-                                    });
-                                dsData.AcceptChanges();
-                                Utility.SetMsg(lblMessage,
-                                               string.Format(
-                                                   "Các dữ liệu dịch vụ cận lâm sàng của Bệnh nhân đã được gửi thành công sang LIS"),
-                                               false);
-                            }
-                        }
-
                         Utility.SetMsg(lblMessage, string.Format("Bạn vừa chuyển CLS thành công {0} dịch vụ", result.ToString()), false);
                     }
                 }

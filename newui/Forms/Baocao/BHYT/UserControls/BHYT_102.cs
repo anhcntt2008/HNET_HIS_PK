@@ -1361,5 +1361,9 @@ namespace VNS.HIS.UI.FORMs.BAOCAO.BHYT.UserControls
             dtpToDate.Value = globalVariables.SysDate;
         }
 
+        private void cmdExcel_Click_1(object sender, EventArgs e)
+        {
+
+        }
     }
 }

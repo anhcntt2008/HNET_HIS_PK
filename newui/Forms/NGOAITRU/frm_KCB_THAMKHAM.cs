@@ -122,7 +122,8 @@ namespace VNS.HIS.UI.NGOAITRU
                 KeyPreview = true;
                 Args = sthamso;
                 log = LogManager.GetCurrentClassLogger();
-                dtToDate.Value = dtFromDate.Value = dtInput_Date.Value  = dtpNgayhenkham.Value = dtpngayketthuc.Value = dtpngaykedon.Value  = THU_VIEN_CHUNG.GetSysDateTime();
+                dtToDate.Value = dtFromDate.Value = dtInput_Date.Value  = dtpNgayhenkham.Value = dtpngayketthuc.Value = 
+                    dtpngaykedon.Value  = THU_VIEN_CHUNG.GetSysDateTime();
                 LoadLaserPrinters();  
                 isQms = THU_VIEN_CHUNG.Laygiatrithamsohethong("QMS_KICHHOAT", "0", false) == "1";
                 if (isQms)
@@ -254,6 +255,7 @@ namespace VNS.HIS.UI.NGOAITRU
             txtMauKQ._OnEnterMe += txtMauKQ__OnEnterMe;
           
             tabdonthuocngoai.TabVisible = THU_VIEN_CHUNG.Laygiatrithamsohethong("KCB_THAMKHAM_DONTHUOC_NGOAI", "0", false) == "1";
+            tabPageChidinhThuoc.TabVisible =  Utility.Coquyen("thamkham_coquyen_kedon");
             dtpngayketthuc.ReadOnly = dtpngaykedon.ReadOnly = !Utility.Coquyen("quyen_hieuchinh_ngayketthuc");
             cmdupdatengay.Visible = globalVariables.IsAdmin;
 

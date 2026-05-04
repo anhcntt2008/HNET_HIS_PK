@@ -166,6 +166,8 @@ namespace VNS.HIS.DAL
         
 		public static readonly string KcbDonthuocNgoai = @"kcb_donthuoc_ngoai";
         
+		public static readonly string KcbHinhanhFile = @"kcb_hinhanh_file";
+        
 		public static readonly string KcbKetquaCl = @"kcb_ketqua_cls";
         
 		public static readonly string KcbKetquaEkip = @"kcb_ketqua_ekip";
@@ -343,6 +345,10 @@ namespace VNS.HIS.DAL
 		public static readonly string QheThuoctuongduong = @"qhe_thuoctuongduong";
         
 		public static readonly string QmsGoiLoa = @"QMS_GoiLoa";
+        
+		public static readonly string SignAuditLog = @"SignAuditLog";
+        
+		public static readonly string SignUser = @"SignUsers";
         
 		public static readonly string SmsLog = @"SmsLog";
         
@@ -943,6 +949,11 @@ namespace VNS.HIS.DAL
             get { return DataService.GetSchema("kcb_donthuoc_ngoai", "ORM"); }
 		}
         
+		public static TableSchema.Table KcbHinhanhFile
+		{
+            get { return DataService.GetSchema("kcb_hinhanh_file", "ORM"); }
+		}
+        
 		public static TableSchema.Table KcbKetquaCl
 		{
             get { return DataService.GetSchema("kcb_ketqua_cls", "ORM"); }
@@ -1386,6 +1397,16 @@ namespace VNS.HIS.DAL
 		public static TableSchema.Table QmsGoiLoa
 		{
             get { return DataService.GetSchema("QMS_GoiLoa", "ORM"); }
+		}
+        
+		public static TableSchema.Table SignAuditLog
+		{
+            get { return DataService.GetSchema("SignAuditLog", "ORM"); }
+		}
+        
+		public static TableSchema.Table SignUser
+		{
+            get { return DataService.GetSchema("SignUsers", "ORM"); }
 		}
         
 		public static TableSchema.Table SmsLog

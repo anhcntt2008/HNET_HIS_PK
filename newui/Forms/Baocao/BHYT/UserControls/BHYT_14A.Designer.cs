@@ -124,7 +124,7 @@
             this.pnlfunctions.Controls.Add(this.dtPrintDate);
             this.pnlfunctions.Controls.Add(this.groupBox1);
             this.pnlfunctions.Dock = System.Windows.Forms.DockStyle.Bottom;
-            this.pnlfunctions.Font = new System.Drawing.Font("Arial", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.pnlfunctions.Font = new System.Drawing.Font("Arial", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.pnlfunctions.Location = new System.Drawing.Point(0, 545);
             this.pnlfunctions.Name = "pnlfunctions";
             this.pnlfunctions.Size = new System.Drawing.Size(1024, 55);
@@ -215,7 +215,7 @@
             this.baocaO_TIEUDE1.Phimtat = "";
             this.baocaO_TIEUDE1.PicImg = ((System.Drawing.Image)(resources.GetObject("baocaO_TIEUDE1.PicImg")));
             this.baocaO_TIEUDE1.ShortcutAlignment = System.Drawing.ContentAlignment.MiddleCenter;
-            this.baocaO_TIEUDE1.ShortcutFont = new System.Drawing.Font("Arial", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.baocaO_TIEUDE1.ShortcutFont = new System.Drawing.Font("Arial", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.baocaO_TIEUDE1.showHelp = false;
             this.baocaO_TIEUDE1.Size = new System.Drawing.Size(1024, 31);
             this.baocaO_TIEUDE1.TabIndex = 3;
@@ -234,7 +234,7 @@
             this.pnlSearch.Controls.Add(this.dtpFromDate);
             this.pnlSearch.Controls.Add(this.label1);
             this.pnlSearch.Dock = System.Windows.Forms.DockStyle.Top;
-            this.pnlSearch.Font = new System.Drawing.Font("Arial", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.pnlSearch.Font = new System.Drawing.Font("Arial", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.pnlSearch.Location = new System.Drawing.Point(0, 31);
             this.pnlSearch.Name = "pnlSearch";
             this.pnlSearch.Size = new System.Drawing.Size(1024, 52);
@@ -243,7 +243,7 @@
             // txtNhomBHYT
             // 
             this.txtNhomBHYT._backcolor = System.Drawing.Color.FromArgb(((int)(((byte)(192)))), ((int)(((byte)(255)))), ((int)(((byte)(255)))));
-            this.txtNhomBHYT._Font = new System.Drawing.Font("Arial", 10F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.txtNhomBHYT._Font = new System.Drawing.Font("Arial", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.txtNhomBHYT.AutoCompleteList = ((System.Collections.Generic.List<string>)(resources.GetObject("txtNhomBHYT.AutoCompleteList")));
             this.txtNhomBHYT.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.txtNhomBHYT.CaseSensitive = false;
@@ -408,7 +408,7 @@
             this.Controls.Add(this.pnlSearch);
             this.Controls.Add(this.pnlfunctions);
             this.Controls.Add(this.pnlHeader);
-            this.Font = new System.Drawing.Font("Arial", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.Font = new System.Drawing.Font("Arial", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.Name = "BHYT_14A";
             this.Size = new System.Drawing.Size(1024, 600);
             this.pnlfunctions.ResumeLayout(false);

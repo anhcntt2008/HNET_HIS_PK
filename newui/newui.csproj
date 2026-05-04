@@ -844,6 +844,9 @@
     <Compile Include="Forms\CanLamSang\frm_ViewImages.Designer.cs">
       <DependentUpon>frm_ViewImages.cs</DependentUpon>
     </Compile>
+    <Compile Include="Forms\CanLamSang\UCs\02b_ucThumbFile_v2.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
     <Compile Include="Forms\Danhmuc\frm_Add_ThamSoHeThong.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -1563,12 +1566,6 @@
     </Compile>
     <Compile Include="Forms\NGOAITRU\frm_KCB_MokhoaBenhnhan.Designer.cs">
       <DependentUpon>frm_KCB_MokhoaBenhnhan.cs</DependentUpon>
-    </Compile>
-    <Compile Include="Forms\NGOAITRU\frm_KCB_PhieuKham_DinhDuong.cs">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Include="Forms\NGOAITRU\frm_KCB_PhieuKham_DinhDuong.Designer.cs">
-      <DependentUpon>frm_KCB_PhieuKham_DinhDuong.cs</DependentUpon>
     </Compile>
     <Compile Include="Forms\NGOAITRU\frm_KCB_THAMKHAM.cs">
       <SubType>Form</SubType>
@@ -2474,6 +2471,9 @@
     <EmbeddedResource Include="Forms\CanLamSang\frm_ViewImages.resx">
       <DependentUpon>frm_ViewImages.cs</DependentUpon>
     </EmbeddedResource>
+    <EmbeddedResource Include="Forms\CanLamSang\UCs\02b_ucThumbFile_v2.resx">
+      <DependentUpon>02b_ucThumbFile_v2.cs</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="Forms\Danhmuc\frm_Add_ThamSoHeThong.resx">
       <DependentUpon>frm_Add_ThamSoHeThong.cs</DependentUpon>
     </EmbeddedResource>
@@ -2837,9 +2837,6 @@
     <EmbeddedResource Include="Forms\NGOAITRU\frm_KCB_MokhoaBenhnhan.resx">
       <DependentUpon>frm_KCB_MokhoaBenhnhan.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="Forms\NGOAITRU\frm_KCB_PhieuKham_DinhDuong.resx">
-      <DependentUpon>frm_KCB_PhieuKham_DinhDuong.cs</DependentUpon>
-    </EmbeddedResource>
     <EmbeddedResource Include="Forms\NGOAITRU\frm_KCB_THAMKHAM.resx">
       <DependentUpon>frm_KCB_THAMKHAM.cs</DependentUpon>
     </EmbeddedResource>
@@ -3143,7 +3140,6 @@
     </Compile>
   </ItemGroup>
   <ItemGroup>
-    <Folder Include="Forms\CanLamSang\UCs\" />
     <Folder Include="Forms\THANHTOAN\backup\" />
   </ItemGroup>
   <ItemGroup>
@@ -3164,10 +3160,6 @@
     </BootstrapperPackage>
   </ItemGroup>
   <ItemGroup>
-    <ProjectReference Include="..\KetnoiHISLIS\VMS.HIS.HLC.ASTM.csproj">
-      <Project>{d7a35cd5-3c31-4ed2-a063-d843ec0a9775}</Project>
-      <Name>VMS.HIS.HLC.ASTM</Name>
-    </ProjectReference>
     <ProjectReference Include="..\newBus\newBus.csproj">
       <Project>{a99e7072-450c-430d-ac3d-63cbb74c01ad}</Project>
       <Name>newBus</Name>

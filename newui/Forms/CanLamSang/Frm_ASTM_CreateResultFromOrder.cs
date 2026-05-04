@@ -7,7 +7,7 @@ using System.IO;
 using System.Linq;
 using System.Text;
 using System.Windows.Forms;
-using VMS.HIS.HLC.ASTM;
+//using VMS.HIS.HLC.ASTM;
 using VNS.Libs;
 
 namespace VNS.HIS.UI.Forms.CanLamSang
@@ -34,9 +34,9 @@ namespace VNS.HIS.UI.Forms.CanLamSang
             {
                 if (txtFileName.myCode != "-1")
                 {
-                    dt = RocheCommunication.ReadOrders(txtFileName.myCode);
-                    Utility.SetDataSourceForDataGridEx_Basic(grdList, dt, true, true, "1=1", "");
-                    Utility.focusCell(grdList, "KQ");
+                    //dt = RocheCommunication.ReadOrders(txtFileName.myCode);
+                    //Utility.SetDataSourceForDataGridEx_Basic(grdList, dt, true, true, "1=1", "");
+                    //Utility.focusCell(grdList, "KQ");
                 }
             }
             catch (Exception ex)
@@ -49,7 +49,7 @@ namespace VNS.HIS.UI.Forms.CanLamSang
 
         private void cmdCreate_Click(object sender, EventArgs e)
         {
-            RocheCommunication.WriteResultMessage(Utility.Laygiatrithamsohethong("ASTM_RESULTS_FOLDER", @"\\192.168.1.254\Results\", false), dt);
+            //RocheCommunication.WriteResultMessage(Utility.Laygiatrithamsohethong("ASTM_RESULTS_FOLDER", @"\\192.168.1.254\Results\", false), dt);
         }
 
         private void cmdRefresh_Click(object sender, EventArgs e)

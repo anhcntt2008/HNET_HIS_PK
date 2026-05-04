@@ -93,7 +93,7 @@
             // lblPhimtat
             // 
             this.lblPhimtat.Dock = System.Windows.Forms.DockStyle.Bottom;
-            this.lblPhimtat.Font = new System.Drawing.Font("Arial", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblPhimtat.Font = new System.Drawing.Font("Arial", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lblPhimtat.Location = new System.Drawing.Point(67, 33);
             this.lblPhimtat.Name = "lblPhimtat";
             this.lblPhimtat.Size = new System.Drawing.Size(827, 21);

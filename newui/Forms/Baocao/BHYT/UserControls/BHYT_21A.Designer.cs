@@ -127,7 +127,7 @@
             this.baocaO_TIEUDE1.Phimtat = "";
             this.baocaO_TIEUDE1.PicImg = ((System.Drawing.Image)(resources.GetObject("baocaO_TIEUDE1.PicImg")));
             this.baocaO_TIEUDE1.ShortcutAlignment = System.Drawing.ContentAlignment.MiddleCenter;
-            this.baocaO_TIEUDE1.ShortcutFont = new System.Drawing.Font("Arial", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.baocaO_TIEUDE1.ShortcutFont = new System.Drawing.Font("Arial", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.baocaO_TIEUDE1.showHelp = false;
             this.baocaO_TIEUDE1.Size = new System.Drawing.Size(1024, 43);
             this.baocaO_TIEUDE1.TabIndex = 4;
@@ -162,7 +162,7 @@
             this.pnlSearch.Controls.Add(this.dtpToDate);
             this.pnlSearch.Controls.Add(this.dtpFromDate);
             this.pnlSearch.Dock = System.Windows.Forms.DockStyle.Top;
-            this.pnlSearch.Font = new System.Drawing.Font("Arial", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.pnlSearch.Font = new System.Drawing.Font("Arial", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.pnlSearch.Location = new System.Drawing.Point(0, 48);
             this.pnlSearch.Name = "pnlSearch";
             this.pnlSearch.Size = new System.Drawing.Size(1024, 81);
@@ -172,7 +172,7 @@
             // 
             this.chktuyen.Checked = true;
             this.chktuyen.CheckState = System.Windows.Forms.CheckState.Checked;
-            this.chktuyen.Font = new System.Drawing.Font("Arial", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.chktuyen.Font = new System.Drawing.Font("Arial", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.chktuyen.ForeColor = System.Drawing.Color.Black;
             this.chktuyen.Location = new System.Drawing.Point(612, 15);
             this.chktuyen.Name = "chktuyen";
@@ -196,7 +196,7 @@
             // 
             // cboQuy
             // 
-            this.cboQuy.Font = new System.Drawing.Font("Arial", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.cboQuy.Font = new System.Drawing.Font("Arial", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             uiComboBoxItem58.FormatStyle.Alpha = 0;
             uiComboBoxItem58.IsSeparator = false;
             uiComboBoxItem58.Text = "Quý 1";
@@ -265,7 +265,7 @@
             // 
             this.dtpNam.DropDownCalendar.Name = "";
             this.dtpNam.DropDownCalendar.VisualStyle = Janus.Windows.CalendarCombo.VisualStyle.Office2003;
-            this.dtpNam.Font = new System.Drawing.Font("Arial", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.dtpNam.Font = new System.Drawing.Font("Arial", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.dtpNam.Location = new System.Drawing.Point(461, 18);
             this.dtpNam.Name = "dtpNam";
             this.dtpNam.ShowUpDown = true;
@@ -278,7 +278,7 @@
             // 
             // cboThang
             // 
-            this.cboThang.Font = new System.Drawing.Font("Arial", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.cboThang.Font = new System.Drawing.Font("Arial", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             uiComboBoxItem62.FormatStyle.Alpha = 0;
             uiComboBoxItem62.IsSeparator = false;
             uiComboBoxItem62.Text = "Tháng 1";
@@ -351,7 +351,7 @@
             // cboTuyen
             // 
             this.cboTuyen.ComboStyle = Janus.Windows.EditControls.ComboStyle.DropDownList;
-            this.cboTuyen.Font = new System.Drawing.Font("Arial", 10F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.cboTuyen.Font = new System.Drawing.Font("Arial", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             uiComboBoxItem74.FormatStyle.Alpha = 0;
             uiComboBoxItem74.IsSeparator = false;
             uiComboBoxItem74.Text = "Tất cả";
@@ -379,7 +379,7 @@
             // cboObjectType
             // 
             this.cboObjectType.ComboStyle = Janus.Windows.EditControls.ComboStyle.DropDownList;
-            this.cboObjectType.Font = new System.Drawing.Font("Arial", 10F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.cboObjectType.Font = new System.Drawing.Font("Arial", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.cboObjectType.Location = new System.Drawing.Point(875, 44);
             this.cboObjectType.Name = "cboObjectType";
             this.cboObjectType.Size = new System.Drawing.Size(10, 21);
@@ -391,7 +391,7 @@
             // txtNhomBHYT
             // 
             this.txtNhomBHYT._backcolor = System.Drawing.Color.FromArgb(((int)(((byte)(192)))), ((int)(((byte)(255)))), ((int)(((byte)(255)))));
-            this.txtNhomBHYT._Font = new System.Drawing.Font("Arial", 10F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.txtNhomBHYT._Font = new System.Drawing.Font("Arial", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.txtNhomBHYT._TextAlign = System.Windows.Forms.HorizontalAlignment.Left;
             this.txtNhomBHYT.AddValues = true;
             this.txtNhomBHYT.AutoCompleteList = ((System.Collections.Generic.List<string>)(resources.GetObject("txtNhomBHYT.AutoCompleteList")));
@@ -430,7 +430,7 @@
             // 
             // txtKCBBDCode
             // 
-            this.txtKCBBDCode.Font = new System.Drawing.Font("Arial", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.txtKCBBDCode.Font = new System.Drawing.Font("Arial", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.txtKCBBDCode.Location = new System.Drawing.Point(869, 43);
             this.txtKCBBDCode.Name = "txtKCBBDCode";
             this.txtKCBBDCode.Size = new System.Drawing.Size(10, 21);
@@ -440,7 +440,7 @@
             // 
             // label1
             // 
-            this.label1.Font = new System.Drawing.Font("Arial", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.label1.Font = new System.Drawing.Font("Arial", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.label1.ForeColor = System.Drawing.Color.Black;
             this.label1.Location = new System.Drawing.Point(872, 42);
             this.label1.Name = "label1";
@@ -452,7 +452,7 @@
             // 
             // txtTPCode
             // 
-            this.txtTPCode.Font = new System.Drawing.Font("Arial", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.txtTPCode.Font = new System.Drawing.Font("Arial", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.txtTPCode.Location = new System.Drawing.Point(869, 44);
             this.txtTPCode.Name = "txtTPCode";
             this.txtTPCode.Size = new System.Drawing.Size(10, 21);
@@ -462,7 +462,7 @@
             // 
             // chkKhacMa
             // 
-            this.chkKhacMa.Font = new System.Drawing.Font("Arial", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.chkKhacMa.Font = new System.Drawing.Font("Arial", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.chkKhacMa.ForeColor = System.Drawing.Color.Black;
             this.chkKhacMa.Location = new System.Drawing.Point(612, 44);
             this.chkKhacMa.Name = "chkKhacMa";
@@ -475,7 +475,7 @@
             // txtKCBBD
             // 
             this.txtKCBBD._backcolor = System.Drawing.Color.FromArgb(((int)(((byte)(192)))), ((int)(((byte)(255)))), ((int)(((byte)(255)))));
-            this.txtKCBBD._Font = new System.Drawing.Font("Arial", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.txtKCBBD._Font = new System.Drawing.Font("Arial", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.txtKCBBD._TextAlign = System.Windows.Forms.HorizontalAlignment.Left;
             this.txtKCBBD.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
             | System.Windows.Forms.AnchorStyles.Right)));
@@ -488,7 +488,7 @@
             this.txtKCBBD.Drug_ID = null;
             this.txtKCBBD.ExtraWidth = 0;
             this.txtKCBBD.FillValueAfterSelect = false;
-            this.txtKCBBD.Font = new System.Drawing.Font("Arial", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.txtKCBBD.Font = new System.Drawing.Font("Arial", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.txtKCBBD.Location = new System.Drawing.Point(710, 45);
             this.txtKCBBD.MaxHeight = 289;
             this.txtKCBBD.MinTypedCharacters = 2;
@@ -516,7 +516,7 @@
             // txtTinhthanh
             // 
             this.txtTinhthanh._backcolor = System.Drawing.Color.FromArgb(((int)(((byte)(192)))), ((int)(((byte)(255)))), ((int)(((byte)(255)))));
-            this.txtTinhthanh._Font = new System.Drawing.Font("Arial", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.txtTinhthanh._Font = new System.Drawing.Font("Arial", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.txtTinhthanh._TextAlign = System.Windows.Forms.HorizontalAlignment.Left;
             this.txtTinhthanh.AutoCompleteList = ((System.Collections.Generic.List<string>)(resources.GetObject("txtTinhthanh.AutoCompleteList")));
             this.txtTinhthanh.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
@@ -527,7 +527,7 @@
             this.txtTinhthanh.Drug_ID = null;
             this.txtTinhthanh.ExtraWidth = 200;
             this.txtTinhthanh.FillValueAfterSelect = false;
-            this.txtTinhthanh.Font = new System.Drawing.Font("Arial", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.txtTinhthanh.Font = new System.Drawing.Font("Arial", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.txtTinhthanh.Location = new System.Drawing.Point(461, 46);
             this.txtTinhthanh.MaxHeight = 289;
             this.txtTinhthanh.MinTypedCharacters = 2;
@@ -554,7 +554,7 @@
             // 
             // label9
             // 
-            this.label9.Font = new System.Drawing.Font("Arial", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.label9.Font = new System.Drawing.Font("Arial", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.label9.Location = new System.Drawing.Point(379, 45);
             this.label9.Name = "label9";
             this.label9.Size = new System.Drawing.Size(76, 23);
@@ -564,7 +564,7 @@
             // 
             // label8
             // 
-            this.label8.Font = new System.Drawing.Font("Arial", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.label8.Font = new System.Drawing.Font("Arial", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.label8.Location = new System.Drawing.Point(869, 28);
             this.label8.Name = "label8";
             this.label8.Size = new System.Drawing.Size(10, 23);
@@ -575,7 +575,7 @@
             // 
             // label4
             // 
-            this.label4.Font = new System.Drawing.Font("Arial", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.label4.Font = new System.Drawing.Font("Arial", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.label4.ForeColor = System.Drawing.Color.RoyalBlue;
             this.label4.Location = new System.Drawing.Point(872, 44);
             this.label4.Name = "label4";
@@ -588,7 +588,7 @@
             // 
             this.groupBox1.Controls.Add(this.optChitiet);
             this.groupBox1.Controls.Add(this.optTonghop);
-            this.groupBox1.Font = new System.Drawing.Font("Arial", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.groupBox1.Font = new System.Drawing.Font("Arial", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.groupBox1.Location = new System.Drawing.Point(869, 54);
             this.groupBox1.Name = "groupBox1";
             this.groupBox1.Size = new System.Drawing.Size(10, 10);
@@ -621,7 +621,7 @@
             // cmdSearch
             // 
             this.cmdSearch.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
-            this.cmdSearch.Font = new System.Drawing.Font("Arial", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.cmdSearch.Font = new System.Drawing.Font("Arial", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.cmdSearch.Image = ((System.Drawing.Image)(resources.GetObject("cmdSearch.Image")));
             this.cmdSearch.ImageSize = new System.Drawing.Size(0, 0);
             this.cmdSearch.Location = new System.Drawing.Point(881, 18);
@@ -633,7 +633,7 @@
             // 
             // label3
             // 
-            this.label3.Font = new System.Drawing.Font("Arial", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.label3.Font = new System.Drawing.Font("Arial", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.label3.Location = new System.Drawing.Point(191, 42);
             this.label3.Name = "label3";
             this.label3.Size = new System.Drawing.Size(61, 23);
@@ -650,7 +650,7 @@
             // 
             this.dtpToDate.DropDownCalendar.Name = "";
             this.dtpToDate.DropDownCalendar.VisualStyle = Janus.Windows.CalendarCombo.VisualStyle.Office2007;
-            this.dtpToDate.Font = new System.Drawing.Font("Arial", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.dtpToDate.Font = new System.Drawing.Font("Arial", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.dtpToDate.Location = new System.Drawing.Point(268, 45);
             this.dtpToDate.Name = "dtpToDate";
             this.dtpToDate.ShowUpDown = true;
@@ -669,7 +669,7 @@
             this.dtpFromDate.DropDownCalendar.FirstDayOfWeek = Janus.Windows.CalendarCombo.CalendarDayOfWeek.Sunday;
             this.dtpFromDate.DropDownCalendar.Name = "";
             this.dtpFromDate.DropDownCalendar.VisualStyle = Janus.Windows.CalendarCombo.VisualStyle.Office2007;
-            this.dtpFromDate.Font = new System.Drawing.Font("Arial", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.dtpFromDate.Font = new System.Drawing.Font("Arial", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.dtpFromDate.Location = new System.Drawing.Point(86, 43);
             this.dtpFromDate.Name = "dtpFromDate";
             this.dtpFromDate.ShowUpDown = true;
@@ -688,7 +688,7 @@
             this.pnlfunctions.Controls.Add(this.dtpNgayIn);
             this.pnlfunctions.Controls.Add(this.label5);
             this.pnlfunctions.Dock = System.Windows.Forms.DockStyle.Bottom;
-            this.pnlfunctions.Font = new System.Drawing.Font("Arial", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.pnlfunctions.Font = new System.Drawing.Font("Arial", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.pnlfunctions.Location = new System.Drawing.Point(0, 499);
             this.pnlfunctions.Name = "pnlfunctions";
             this.pnlfunctions.Size = new System.Drawing.Size(1024, 69);
@@ -700,7 +700,7 @@
             this.uiGroupBox1.Controls.Add(this.radTheo3762);
             this.uiGroupBox1.Controls.Add(this.radTheo3360);
             this.uiGroupBox1.Controls.Add(this.radTheo20AHD);
-            this.uiGroupBox1.Font = new System.Drawing.Font("Arial", 10F);
+            this.uiGroupBox1.Font = new System.Drawing.Font("Arial", 9F);
             this.uiGroupBox1.Location = new System.Drawing.Point(477, 15);
             this.uiGroupBox1.Name = "uiGroupBox1";
             this.uiGroupBox1.Size = new System.Drawing.Size(138, 50);
@@ -824,9 +824,9 @@
             this.grdList.FilterMode = Janus.Windows.GridEX.FilterMode.Automatic;
             this.grdList.FilterRowFormatStyle.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(192)))), ((int)(((byte)(255)))), ((int)(((byte)(192)))));
             this.grdList.FilterRowUpdateMode = Janus.Windows.GridEX.FilterRowUpdateMode.WhenValueChanges;
-            this.grdList.Font = new System.Drawing.Font("Arial", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.grdList.Font = new System.Drawing.Font("Arial", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.grdList.GroupByBoxVisible = false;
-            this.grdList.GroupRowFormatStyle.Font = new System.Drawing.Font("Arial", 10F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.grdList.GroupRowFormatStyle.Font = new System.Drawing.Font("Arial", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.grdList.GroupRowFormatStyle.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(0)))), ((int)(((byte)(64)))));
             this.grdList.HeaderFormatStyle.FontBold = Janus.Windows.GridEX.TriState.False;
             this.grdList.Location = new System.Drawing.Point(0, 129);
@@ -884,9 +884,9 @@
             this.grdListPhanTuyen.FilterMode = Janus.Windows.GridEX.FilterMode.Automatic;
             this.grdListPhanTuyen.FilterRowFormatStyle.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(192)))), ((int)(((byte)(255)))), ((int)(((byte)(192)))));
             this.grdListPhanTuyen.FilterRowUpdateMode = Janus.Windows.GridEX.FilterRowUpdateMode.WhenValueChanges;
-            this.grdListPhanTuyen.Font = new System.Drawing.Font("Arial", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.grdListPhanTuyen.Font = new System.Drawing.Font("Arial", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.grdListPhanTuyen.GroupByBoxVisible = false;
-            this.grdListPhanTuyen.GroupRowFormatStyle.Font = new System.Drawing.Font("Arial", 10F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.grdListPhanTuyen.GroupRowFormatStyle.Font = new System.Drawing.Font("Arial", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.grdListPhanTuyen.GroupRowFormatStyle.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(0)))), ((int)(((byte)(64)))));
             this.grdListPhanTuyen.GroupTotals = Janus.Windows.GridEX.GroupTotals.Always;
             this.grdListPhanTuyen.HeaderFormatStyle.FontBold = Janus.Windows.GridEX.TriState.False;

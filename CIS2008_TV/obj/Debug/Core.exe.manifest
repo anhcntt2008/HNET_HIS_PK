@@ -4,7 +4,7 @@
   <description asmv2:iconFile="snapedit_1731987357031.ico" xmlns="urn:schemas-microsoft-com:asm.v1" />
   <application />
   <entryPoint>
-    <assemblyIdentity name="Core" version="1.0.9606.42371" language="neutral" processorArchitecture="msil" />
+    <assemblyIdentity name="Core" version="1.0.9607.19396" language="neutral" processorArchitecture="msil" />
     <commandLine file="Core.exe" parameters="" />
   </entryPoint>
   <trustInfo>
@@ -66,6 +66,18 @@
     </dependentAssembly>
   </dependency>
   <dependency>
+    <dependentAssembly dependencyType="install" allowDelayedBinding="true" codebase="BouncyCastle.Crypto.dll" size="2918960">
+      <assemblyIdentity name="BouncyCastle.Crypto" version="1.8.9.0" publicKeyToken="0E99375E54769942" language="neutral" processorArchitecture="msil" />
+      <hash>
+        <dsig:Transforms>
+          <dsig:Transform Algorithm="urn:schemas-microsoft-com:HashTransforms.Identity" />
+        </dsig:Transforms>
+        <dsig:DigestMethod Algorithm="http://www.w3.org/2000/09/xmldsig#sha1" />
+        <dsig:DigestValue>PFeW5lADaz1aq0qSaxEkwK/MxA0=</dsig:DigestValue>
+      </hash>
+    </dependentAssembly>
+  </dependency>
+  <dependency>
     <dependentAssembly dependencyType="install" allowDelayedBinding="true" codebase="C1.C1Excel.2.dll" size="460664">
       <assemblyIdentity name="C1.C1Excel.2" version="2.1.20111.185" publicKeyToken="79882D576C6336DA" language="neutral" processorArchitecture="msil" />
       <hash>
@@ -79,13 +91,13 @@
   </dependency>
   <dependency>
     <dependentAssembly dependencyType="install" allowDelayedBinding="true" codebase="Core.exe" size="377856">
-      <assemblyIdentity name="Core" version="1.0.9606.42371" language="neutral" processorArchitecture="msil" />
+      <assemblyIdentity name="Core" version="1.0.9607.19396" language="neutral" processorArchitecture="msil" />
       <hash>
         <dsig:Transforms>
           <dsig:Transform Algorithm="urn:schemas-microsoft-com:HashTransforms.Identity" />
         </dsig:Transforms>
         <dsig:DigestMethod Algorithm="http://www.w3.org/2000/09/xmldsig#sha1" />
-        <dsig:DigestValue>WQsJwG9ETpfrKCyj0hFdMag7jO4=</dsig:DigestValue>
+        <dsig:DigestValue>e2A18cFt32trKssZ+TGCukaDV8g=</dsig:DigestValue>
       </hash>
     </dependentAssembly>
   </dependency>
@@ -314,6 +326,18 @@
         </dsig:Transforms>
         <dsig:DigestMethod Algorithm="http://www.w3.org/2000/09/xmldsig#sha1" />
         <dsig:DigestValue>zcU81ByM6NNWsFej7OSD+RFv3ak=</dsig:DigestValue>
+      </hash>
+    </dependentAssembly>
+  </dependency>
+  <dependency>
+    <dependentAssembly dependencyType="install" allowDelayedBinding="true" codebase="itextsharp.dll" size="2592768">
+      <assemblyIdentity name="itextsharp" version="5.5.13.3" publicKeyToken="8354AE6D2174DDCA" language="neutral" processorArchitecture="msil" />
+      <hash>
+        <dsig:Transforms>
+          <dsig:Transform Algorithm="urn:schemas-microsoft-com:HashTransforms.Identity" />
+        </dsig:Transforms>
+        <dsig:DigestMethod Algorithm="http://www.w3.org/2000/09/xmldsig#sha1" />
+        <dsig:DigestValue>fO/uHS2AvEAXK3yfZ31szYdMEHc=</dsig:DigestValue>
       </hash>
     </dependentAssembly>
   </dependency>
@@ -738,26 +762,26 @@
     </dependentAssembly>
   </dependency>
   <dependency>
-    <dependentAssembly dependencyType="install" allowDelayedBinding="true" codebase="VNS.Dal.dll" size="3848704">
+    <dependentAssembly dependencyType="install" allowDelayedBinding="true" codebase="VNS.Dal.dll" size="3861504">
       <assemblyIdentity name="VNS.Dal" version="1.0.1.0" language="neutral" processorArchitecture="msil" />
       <hash>
         <dsig:Transforms>
           <dsig:Transform Algorithm="urn:schemas-microsoft-com:HashTransforms.Identity" />
         </dsig:Transforms>
         <dsig:DigestMethod Algorithm="http://www.w3.org/2000/09/xmldsig#sha1" />
-        <dsig:DigestValue>8g1sbMdvDTKiMJzRKUQLcT8C+v0=</dsig:DigestValue>
+        <dsig:DigestValue>Sn91l5AECt0O1Qe0LbAKZirJgtM=</dsig:DigestValue>
       </hash>
     </dependentAssembly>
   </dependency>
   <dependency>
     <dependentAssembly dependencyType="install" allowDelayedBinding="true" codebase="VNS.Libs.dll" size="559616">
-      <assemblyIdentity name="VNS.Libs" version="1.0.9593.23277" language="neutral" processorArchitecture="msil" />
+      <assemblyIdentity name="VNS.Libs" version="1.0.9607.19394" language="neutral" processorArchitecture="msil" />
       <hash>
         <dsig:Transforms>
           <dsig:Transform Algorithm="urn:schemas-microsoft-com:HashTransforms.Identity" />
         </dsig:Transforms>
         <dsig:DigestMethod Algorithm="http://www.w3.org/2000/09/xmldsig#sha1" />
-        <dsig:DigestValue>vwsZ90r1ZAqRme3TJclHVIeTUco=</dsig:DigestValue>
+        <dsig:DigestValue>PyrMp+DZz2tt9baARMHTsaVJWpE=</dsig:DigestValue>
       </hash>
     </dependentAssembly>
   </dependency>

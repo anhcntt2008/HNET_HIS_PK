@@ -33,10 +33,10 @@
             Janus.Windows.GridEX.GridEXLayout grdEkip_DesignTimeLayout = new Janus.Windows.GridEX.GridEXLayout();
             Janus.Windows.GridEX.GridEXLayout grdList_DesignTimeLayout = new Janus.Windows.GridEX.GridEXLayout();
             Janus.Windows.Common.Layouts.JanusLayoutReference grdList_DesignTimeLayout_Reference_0 = new Janus.Windows.Common.Layouts.JanusLayoutReference("GridEXLayoutData.RootTable.Columns.Column0.ButtonImage");
-            Janus.Windows.EditControls.UIComboBoxItem uiComboBoxItem1 = new Janus.Windows.EditControls.UIComboBoxItem();
-            Janus.Windows.EditControls.UIComboBoxItem uiComboBoxItem2 = new Janus.Windows.EditControls.UIComboBoxItem();
-            Janus.Windows.EditControls.UIComboBoxItem uiComboBoxItem3 = new Janus.Windows.EditControls.UIComboBoxItem();
-            Janus.Windows.EditControls.UIComboBoxItem uiComboBoxItem4 = new Janus.Windows.EditControls.UIComboBoxItem();
+            Janus.Windows.EditControls.UIComboBoxItem uiComboBoxItem5 = new Janus.Windows.EditControls.UIComboBoxItem();
+            Janus.Windows.EditControls.UIComboBoxItem uiComboBoxItem6 = new Janus.Windows.EditControls.UIComboBoxItem();
+            Janus.Windows.EditControls.UIComboBoxItem uiComboBoxItem7 = new Janus.Windows.EditControls.UIComboBoxItem();
+            Janus.Windows.EditControls.UIComboBoxItem uiComboBoxItem8 = new Janus.Windows.EditControls.UIComboBoxItem();
             Janus.Windows.GridEX.GridEXLayout grdPresDetail_DesignTimeLayout = new Janus.Windows.GridEX.GridEXLayout();
             this.statusStrip1 = new System.Windows.Forms.StatusStrip();
             this.toolStripStatusLabel1 = new System.Windows.Forms.ToolStripStatusLabel();
@@ -77,6 +77,7 @@
             this.txtNhanvien = new VNS.HIS.UCs.AutoCompleteTextbox();
             this.label15 = new System.Windows.Forms.Label();
             this.uiTabHinhanh = new Janus.Windows.UI.Tab.UITabPage();
+            this.lnkGetImagesFromFTP = new System.Windows.Forms.LinkLabel();
             this.uiTabvideo = new Janus.Windows.UI.Tab.UITabPage();
             this.uiTabPage2 = new Janus.Windows.UI.Tab.UITabPage();
             this.grpChiDinhCLS = new Janus.Windows.EditControls.UIGroupBox();
@@ -101,7 +102,6 @@
             this.label1 = new System.Windows.Forms.Label();
             this.lnkDelFTPImages = new System.Windows.Forms.LinkLabel();
             this.txtDiachiBHYT = new Janus.Windows.GridEX.EditControls.EditBox();
-            this.lnkGetImagesFromFTP = new System.Windows.Forms.LinkLabel();
             this.lnkAutoCorrect = new System.Windows.Forms.LinkLabel();
             this.label8 = new System.Windows.Forms.Label();
             this.chkInsaukhiluu = new Janus.Windows.EditControls.UICheckBox();
@@ -215,6 +215,16 @@
             this.toolTip1 = new System.Windows.Forms.ToolTip(this.components);
             this.timer1 = new System.Windows.Forms.Timer(this.components);
             this.timer2 = new System.Windows.Forms.Timer(this.components);
+            this.flowThumbs = new System.Windows.Forms.FlowLayoutPanel();
+            this.uiTabCauhinh = new Janus.Windows.UI.Tab.UITabPage();
+            this.panel1 = new System.Windows.Forms.Panel();
+            this.cmdOpenFolder = new Janus.Windows.EditControls.UIButton();
+            this.cmdPath = new Janus.Windows.EditControls.UIButton();
+            this.label36 = new System.Windows.Forms.Label();
+            this.txtPath = new Janus.Windows.GridEX.EditControls.EditBox();
+            this.folderBrowserDialog1 = new System.Windows.Forms.FolderBrowserDialog();
+            this.cboScreenCapture = new Janus.Windows.EditControls.UIComboBox();
+            this.label37 = new System.Windows.Forms.Label();
             this.statusStrip1.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.TabInfo)).BeginInit();
             this.TabInfo.SuspendLayout();
@@ -249,6 +259,8 @@
             this.pnlDonthuoc.SuspendLayout();
             this.uiTabPage1.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.uiGroupBox13)).BeginInit();
+            this.uiTabCauhinh.SuspendLayout();
+            this.panel1.SuspendLayout();
             this.SuspendLayout();
             // 
             // statusStrip1
@@ -317,6 +329,7 @@
             // tabCapNhap
             // 
             this.tabCapNhap.Controls.Add(this.tabKetQua);
+            this.tabCapNhap.Controls.Add(this.flowhinhanh);
             this.tabCapNhap.Controls.Add(this.grpChiDinhCLS);
             this.tabCapNhap.Controls.Add(this.grb1);
             this.tabCapNhap.Controls.Add(this.uiGroupBox8);
@@ -333,19 +346,20 @@
             this.tabKetQua.Font = new System.Drawing.Font("Arial", 9F);
             this.tabKetQua.Location = new System.Drawing.Point(0, 137);
             this.tabKetQua.Name = "tabKetQua";
-            this.tabKetQua.Size = new System.Drawing.Size(1262, 494);
+            this.tabKetQua.Size = new System.Drawing.Size(958, 494);
             this.tabKetQua.TabIndex = 544;
             this.tabKetQua.TabPages.AddRange(new Janus.Windows.UI.Tab.UITabPage[] {
             this.uiTabKetQuaChitiet,
             this.uiTabPage3,
             this.uiTabHinhanh,
             this.uiTabvideo,
-            this.uiTabPage2});
+            this.uiTabPage2,
+            this.uiTabCauhinh});
             this.tabKetQua.SelectedTabChanged += new Janus.Windows.UI.Tab.TabEventHandler(this.tabKetQua_SelectedTabChanged);
             // 
             // uiTabKetQuaChitiet
             // 
-            this.uiTabKetQuaChitiet.Controls.Add(this.flowhinhanh);
+            this.uiTabKetQuaChitiet.Controls.Add(this.webBrowser1);
             this.uiTabKetQuaChitiet.Controls.Add(this.label17);
             this.uiTabKetQuaChitiet.Controls.Add(this.txtketluan);
             this.uiTabKetQuaChitiet.Controls.Add(this.lnkMore);
@@ -353,7 +367,7 @@
             this.uiTabKetQuaChitiet.Name = "uiTabKetQuaChitiet";
             this.uiTabKetQuaChitiet.PanelFormatStyle.BackColor = System.Drawing.SystemColors.Control;
             this.uiTabKetQuaChitiet.PanelFormatStyle.BackColorGradient = System.Drawing.SystemColors.Control;
-            this.uiTabKetQuaChitiet.Size = new System.Drawing.Size(1258, 468);
+            this.uiTabKetQuaChitiet.Size = new System.Drawing.Size(954, 468);
             this.uiTabKetQuaChitiet.TabStop = true;
             this.uiTabKetQuaChitiet.Text = "Thông tin kết quả";
             // 
@@ -364,9 +378,9 @@
             this.flowhinhanh.Controls.Add(this.pic3);
             this.flowhinhanh.Controls.Add(this.pic4);
             this.flowhinhanh.Dock = System.Windows.Forms.DockStyle.Right;
-            this.flowhinhanh.Location = new System.Drawing.Point(954, 0);
+            this.flowhinhanh.Location = new System.Drawing.Point(958, 137);
             this.flowhinhanh.Name = "flowhinhanh";
-            this.flowhinhanh.Size = new System.Drawing.Size(304, 468);
+            this.flowhinhanh.Size = new System.Drawing.Size(304, 494);
             this.flowhinhanh.TabIndex = 530;
             // 
             // pic1
@@ -495,7 +509,7 @@
             this.txtketluan.RaiseEventEnter = false;
             this.txtketluan.RaiseEventEnterWhenEmpty = false;
             this.txtketluan.SelectedIndex = -1;
-            this.txtketluan.Size = new System.Drawing.Size(829, 30);
+            this.txtketluan.Size = new System.Drawing.Size(525, 30);
             this.txtketluan.splitChar = '@';
             this.txtketluan.splitCharIDAndCode = '#';
             this.txtketluan.TabIndex = 513;
@@ -528,7 +542,7 @@
             this.uiTabPage3.Controls.Add(this.panel3);
             this.uiTabPage3.Location = new System.Drawing.Point(1, 23);
             this.uiTabPage3.Name = "uiTabPage3";
-            this.uiTabPage3.Size = new System.Drawing.Size(1258, 468);
+            this.uiTabPage3.Size = new System.Drawing.Size(954, 468);
             this.uiTabPage3.TabStop = true;
             this.uiTabPage3.Text = "Kíp thực hiện";
             // 
@@ -539,7 +553,7 @@
             this.panel3.Dock = System.Windows.Forms.DockStyle.Fill;
             this.panel3.Location = new System.Drawing.Point(0, 0);
             this.panel3.Name = "panel3";
-            this.panel3.Size = new System.Drawing.Size(1258, 468);
+            this.panel3.Size = new System.Drawing.Size(954, 468);
             this.panel3.TabIndex = 0;
             // 
             // uiGroupBox2
@@ -548,7 +562,7 @@
             this.uiGroupBox2.Dock = System.Windows.Forms.DockStyle.Fill;
             this.uiGroupBox2.Location = new System.Drawing.Point(0, 71);
             this.uiGroupBox2.Name = "uiGroupBox2";
-            this.uiGroupBox2.Size = new System.Drawing.Size(1258, 397);
+            this.uiGroupBox2.Size = new System.Drawing.Size(954, 397);
             this.uiGroupBox2.TabIndex = 1;
             this.uiGroupBox2.Text = "Danh sách ekip thực hiện";
             // 
@@ -574,7 +588,7 @@
             this.grdEkip.RowHeaders = Janus.Windows.GridEX.InheritableBoolean.True;
             this.grdEkip.SelectedFormatStyle.BackColor = System.Drawing.SystemColors.Control;
             this.grdEkip.SelectedInactiveFormatStyle.BackColor = System.Drawing.SystemColors.Control;
-            this.grdEkip.Size = new System.Drawing.Size(1252, 377);
+            this.grdEkip.Size = new System.Drawing.Size(948, 377);
             this.grdEkip.TabIndex = 3;
             this.grdEkip.TotalRow = Janus.Windows.GridEX.InheritableBoolean.True;
             this.grdEkip.TotalRowFormatStyle.BackColor = System.Drawing.SystemColors.Info;
@@ -597,7 +611,7 @@
             this.uiGroupBox1.Dock = System.Windows.Forms.DockStyle.Top;
             this.uiGroupBox1.Location = new System.Drawing.Point(0, 0);
             this.uiGroupBox1.Name = "uiGroupBox1";
-            this.uiGroupBox1.Size = new System.Drawing.Size(1258, 71);
+            this.uiGroupBox1.Size = new System.Drawing.Size(954, 71);
             this.uiGroupBox1.TabIndex = 0;
             this.uiGroupBox1.Text = "Thông tin người thực hiện";
             // 
@@ -740,18 +754,30 @@
             // 
             // uiTabHinhanh
             // 
-            this.uiTabHinhanh.Controls.Add(this.lnkGetImagesFromFTP);
+            this.uiTabHinhanh.Controls.Add(this.flowThumbs);
             this.uiTabHinhanh.Location = new System.Drawing.Point(1, 23);
             this.uiTabHinhanh.Name = "uiTabHinhanh";
-            this.uiTabHinhanh.Size = new System.Drawing.Size(1258, 468);
+            this.uiTabHinhanh.Size = new System.Drawing.Size(954, 468);
             this.uiTabHinhanh.TabStop = true;
             this.uiTabHinhanh.Text = "Thông tin hình ảnh";
+            // 
+            // lnkGetImagesFromFTP
+            // 
+            this.lnkGetImagesFromFTP.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
+            this.lnkGetImagesFromFTP.Font = new System.Drawing.Font("Arial", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lnkGetImagesFromFTP.Location = new System.Drawing.Point(1113, 32);
+            this.lnkGetImagesFromFTP.Name = "lnkGetImagesFromFTP";
+            this.lnkGetImagesFromFTP.Size = new System.Drawing.Size(104, 23);
+            this.lnkGetImagesFromFTP.TabIndex = 508;
+            this.lnkGetImagesFromFTP.TabStop = true;
+            this.lnkGetImagesFromFTP.Text = "Lấy ảnh từ FTP";
+            this.lnkGetImagesFromFTP.Visible = false;
             // 
             // uiTabvideo
             // 
             this.uiTabvideo.Location = new System.Drawing.Point(1, 23);
             this.uiTabvideo.Name = "uiTabvideo";
-            this.uiTabvideo.Size = new System.Drawing.Size(1258, 468);
+            this.uiTabvideo.Size = new System.Drawing.Size(954, 468);
             this.uiTabvideo.TabStop = true;
             this.uiTabvideo.Text = "Thông tin video";
             // 
@@ -759,12 +785,13 @@
             // 
             this.uiTabPage2.Location = new System.Drawing.Point(1, 23);
             this.uiTabPage2.Name = "uiTabPage2";
-            this.uiTabPage2.Size = new System.Drawing.Size(1258, 468);
+            this.uiTabPage2.Size = new System.Drawing.Size(954, 468);
             this.uiTabPage2.TabStop = true;
             this.uiTabPage2.Text = "Thông tin File ";
             // 
             // grpChiDinhCLS
             // 
+            this.grpChiDinhCLS.Controls.Add(this.lnkGetImagesFromFTP);
             this.grpChiDinhCLS.Controls.Add(this.txtnguoithuchien);
             this.grpChiDinhCLS.Controls.Add(this.cmdLuuNgayBatDau);
             this.grpChiDinhCLS.Controls.Add(this.dtpNgayThucHien);
@@ -1008,7 +1035,6 @@
             this.txtmaysieuam.txtMyName = null;
             this.txtmaysieuam.txtMyName_Edit = null;
             this.txtmaysieuam.txtNext = null;
-            this.txtmaysieuam.Visible = false;
             // 
             // txtMauchuan
             // 
@@ -1280,18 +1306,6 @@
             this.txtDiachiBHYT.TabStop = false;
             this.txtDiachiBHYT.Visible = false;
             this.txtDiachiBHYT.VisualStyle = Janus.Windows.GridEX.VisualStyle.Office2003;
-            // 
-            // lnkGetImagesFromFTP
-            // 
-            this.lnkGetImagesFromFTP.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
-            this.lnkGetImagesFromFTP.Font = new System.Drawing.Font("Arial", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lnkGetImagesFromFTP.Location = new System.Drawing.Point(1151, 0);
-            this.lnkGetImagesFromFTP.Name = "lnkGetImagesFromFTP";
-            this.lnkGetImagesFromFTP.Size = new System.Drawing.Size(104, 23);
-            this.lnkGetImagesFromFTP.TabIndex = 508;
-            this.lnkGetImagesFromFTP.TabStop = true;
-            this.lnkGetImagesFromFTP.Text = "Lấy ảnh từ FTP";
-            this.lnkGetImagesFromFTP.Visible = false;
             // 
             // lnkAutoCorrect
             // 
@@ -2491,27 +2505,27 @@
             // 
             this.cboPatientSex.DropListFont = new System.Drawing.Font("Arial", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.cboPatientSex.Font = new System.Drawing.Font("Arial", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            uiComboBoxItem1.FormatStyle.Alpha = 0;
-            uiComboBoxItem1.IsSeparator = false;
-            uiComboBoxItem1.Text = "Giới tính";
-            uiComboBoxItem1.Value = -1;
-            uiComboBoxItem2.FormatStyle.Alpha = 0;
-            uiComboBoxItem2.IsSeparator = false;
-            uiComboBoxItem2.Text = "Nam(Male)";
-            uiComboBoxItem2.Value = 0;
-            uiComboBoxItem3.FormatStyle.Alpha = 0;
-            uiComboBoxItem3.IsSeparator = false;
-            uiComboBoxItem3.Text = "Nữ(Female)";
-            uiComboBoxItem3.Value = 1;
-            uiComboBoxItem4.FormatStyle.Alpha = 0;
-            uiComboBoxItem4.IsSeparator = false;
-            uiComboBoxItem4.Text = "Khác";
-            uiComboBoxItem4.Value = 2;
+            uiComboBoxItem5.FormatStyle.Alpha = 0;
+            uiComboBoxItem5.IsSeparator = false;
+            uiComboBoxItem5.Text = "Giới tính";
+            uiComboBoxItem5.Value = -1;
+            uiComboBoxItem6.FormatStyle.Alpha = 0;
+            uiComboBoxItem6.IsSeparator = false;
+            uiComboBoxItem6.Text = "Nam(Male)";
+            uiComboBoxItem6.Value = 0;
+            uiComboBoxItem7.FormatStyle.Alpha = 0;
+            uiComboBoxItem7.IsSeparator = false;
+            uiComboBoxItem7.Text = "Nữ(Female)";
+            uiComboBoxItem7.Value = 1;
+            uiComboBoxItem8.FormatStyle.Alpha = 0;
+            uiComboBoxItem8.IsSeparator = false;
+            uiComboBoxItem8.Text = "Khác";
+            uiComboBoxItem8.Value = 2;
             this.cboPatientSex.Items.AddRange(new Janus.Windows.EditControls.UIComboBoxItem[] {
-            uiComboBoxItem1,
-            uiComboBoxItem2,
-            uiComboBoxItem3,
-            uiComboBoxItem4});
+            uiComboBoxItem5,
+            uiComboBoxItem6,
+            uiComboBoxItem7,
+            uiComboBoxItem8});
             this.cboPatientSex.Location = new System.Drawing.Point(473, 51);
             this.cboPatientSex.Name = "cboPatientSex";
             this.cboPatientSex.SelectedIndex = 0;
@@ -2692,10 +2706,10 @@
             this.webBrowser1.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
             | System.Windows.Forms.AnchorStyles.Left) 
             | System.Windows.Forms.AnchorStyles.Right)));
-            this.webBrowser1.Location = new System.Drawing.Point(110, 190);
+            this.webBrowser1.Location = new System.Drawing.Point(106, 0);
             this.webBrowser1.MinimumSize = new System.Drawing.Size(20, 20);
             this.webBrowser1.Name = "webBrowser1";
-            this.webBrowser1.Size = new System.Drawing.Size(842, 432);
+            this.webBrowser1.Size = new System.Drawing.Size(538, 432);
             this.webBrowser1.TabIndex = 0;
             this.webBrowser1.Visible = false;
             // 
@@ -2722,11 +2736,115 @@
             // 
             this.timer2.Tick += new System.EventHandler(this.timer2_Tick);
             // 
+            // flowThumbs
+            // 
+            this.flowThumbs.AutoScroll = true;
+            this.flowThumbs.BackColor = System.Drawing.SystemColors.ControlLight;
+            this.flowThumbs.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.flowThumbs.Location = new System.Drawing.Point(0, 0);
+            this.flowThumbs.Name = "flowThumbs";
+            this.flowThumbs.Padding = new System.Windows.Forms.Padding(6);
+            this.flowThumbs.Size = new System.Drawing.Size(954, 468);
+            this.flowThumbs.TabIndex = 0;
+            // 
+            // uiTabCauhinh
+            // 
+            this.uiTabCauhinh.Controls.Add(this.panel1);
+            this.uiTabCauhinh.Location = new System.Drawing.Point(1, 23);
+            this.uiTabCauhinh.Name = "uiTabCauhinh";
+            this.uiTabCauhinh.Size = new System.Drawing.Size(954, 468);
+            this.uiTabCauhinh.TabStop = true;
+            this.uiTabCauhinh.Text = "Cấu hình";
+            // 
+            // panel1
+            // 
+            this.panel1.Controls.Add(this.cboScreenCapture);
+            this.panel1.Controls.Add(this.cmdOpenFolder);
+            this.panel1.Controls.Add(this.cmdPath);
+            this.panel1.Controls.Add(this.txtPath);
+            this.panel1.Controls.Add(this.label37);
+            this.panel1.Controls.Add(this.label36);
+            this.panel1.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.panel1.Location = new System.Drawing.Point(0, 0);
+            this.panel1.Name = "panel1";
+            this.panel1.Size = new System.Drawing.Size(954, 468);
+            this.panel1.TabIndex = 0;
+            // 
+            // cmdOpenFolder
+            // 
+            this.cmdOpenFolder.Font = new System.Drawing.Font("Arial", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.cmdOpenFolder.Image = ((System.Drawing.Image)(resources.GetObject("cmdOpenFolder.Image")));
+            this.cmdOpenFolder.ImageSize = new System.Drawing.Size(23, 23);
+            this.cmdOpenFolder.Location = new System.Drawing.Point(608, 16);
+            this.cmdOpenFolder.Name = "cmdOpenFolder";
+            this.cmdOpenFolder.Office2007ColorScheme = Janus.Windows.UI.Office2007ColorScheme.Custom;
+            this.cmdOpenFolder.Office2007CustomColor = System.Drawing.Color.DodgerBlue;
+            this.cmdOpenFolder.Size = new System.Drawing.Size(30, 26);
+            this.cmdOpenFolder.TabIndex = 385;
+            this.cmdOpenFolder.VisualStyle = Janus.Windows.UI.VisualStyle.Office2003;
+            this.cmdOpenFolder.Click += new System.EventHandler(this.cmdOpenFolder_Click);
+            // 
+            // cmdPath
+            // 
+            this.cmdPath.Font = new System.Drawing.Font("Arial", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.cmdPath.ImageSize = new System.Drawing.Size(23, 23);
+            this.cmdPath.Location = new System.Drawing.Point(571, 16);
+            this.cmdPath.Name = "cmdPath";
+            this.cmdPath.Office2007ColorScheme = Janus.Windows.UI.Office2007ColorScheme.Custom;
+            this.cmdPath.Office2007CustomColor = System.Drawing.Color.DodgerBlue;
+            this.cmdPath.Size = new System.Drawing.Size(31, 26);
+            this.cmdPath.TabIndex = 384;
+            this.cmdPath.Text = "..........";
+            this.cmdPath.VisualStyle = Janus.Windows.UI.VisualStyle.Office2003;
+            this.cmdPath.Click += new System.EventHandler(this.cmdPath_Click);
+            // 
+            // label36
+            // 
+            this.label36.Font = new System.Drawing.Font("Arial", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.label36.Location = new System.Drawing.Point(11, 21);
+            this.label36.Name = "label36";
+            this.label36.Size = new System.Drawing.Size(128, 19);
+            this.label36.TabIndex = 383;
+            this.label36.Text = "Đường dẫn:";
+            this.label36.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
+            // 
+            // txtPath
+            // 
+            this.txtPath.Font = new System.Drawing.Font("Arial", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.txtPath.Location = new System.Drawing.Point(137, 16);
+            this.txtPath.Name = "txtPath";
+            this.txtPath.ReadOnly = true;
+            this.txtPath.Size = new System.Drawing.Size(465, 26);
+            this.txtPath.TabIndex = 382;
+            this.txtPath.VisualStyle = Janus.Windows.GridEX.VisualStyle.Office2003;
+            // 
+            // cboScreenCapture
+            // 
+            this.cboScreenCapture.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
+            this.cboScreenCapture.ComboStyle = Janus.Windows.EditControls.ComboStyle.DropDownList;
+            this.cboScreenCapture.Font = new System.Drawing.Font("Arial", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.cboScreenCapture.Location = new System.Drawing.Point(137, 48);
+            this.cboScreenCapture.Name = "cboScreenCapture";
+            this.cboScreenCapture.Size = new System.Drawing.Size(465, 21);
+            this.cboScreenCapture.TabIndex = 386;
+            this.cboScreenCapture.Text = "Máy in";
+            this.cboScreenCapture.VisualStyle = Janus.Windows.UI.VisualStyle.Office2003;
+            this.cboScreenCapture.SelectedIndexChanged += new System.EventHandler(this.cboScreenCapture_SelectedIndexChanged);
+            // 
+            // label37
+            // 
+            this.label37.Font = new System.Drawing.Font("Arial", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.label37.Location = new System.Drawing.Point(11, 50);
+            this.label37.Name = "label37";
+            this.label37.Size = new System.Drawing.Size(128, 19);
+            this.label37.TabIndex = 383;
+            this.label37.Text = "Screens capture: ";
+            this.label37.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
+            // 
             // frm_quanlycacphongchucnang_html
             // 
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.None;
             this.ClientSize = new System.Drawing.Size(1264, 727);
-            this.Controls.Add(this.webBrowser1);
             this.Controls.Add(this.TabInfo);
             this.Controls.Add(this.statusStrip1);
             this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.FixedSingle;
@@ -2779,6 +2897,9 @@
             this.pnlDonthuoc.ResumeLayout(false);
             this.uiTabPage1.ResumeLayout(false);
             ((System.ComponentModel.ISupportInitialize)(this.uiGroupBox13)).EndInit();
+            this.uiTabCauhinh.ResumeLayout(false);
+            this.panel1.ResumeLayout(false);
+            this.panel1.PerformLayout();
             this.ResumeLayout(false);
             this.PerformLayout();
 
@@ -2964,5 +3085,15 @@
         private System.Windows.Forms.FlowLayoutPanel flowhinhanh;
         private WPF.UCs.ImgBox imgBox2;
         private System.Windows.Forms.WebBrowser webBrowser1;
+        private System.Windows.Forms.FlowLayoutPanel flowThumbs;
+        private Janus.Windows.UI.Tab.UITabPage uiTabCauhinh;
+        private System.Windows.Forms.Panel panel1;
+        private Janus.Windows.EditControls.UIButton cmdOpenFolder;
+        private Janus.Windows.EditControls.UIButton cmdPath;
+        private System.Windows.Forms.Label label36;
+        private Janus.Windows.GridEX.EditControls.EditBox txtPath;
+        private System.Windows.Forms.FolderBrowserDialog folderBrowserDialog1;
+        private Janus.Windows.EditControls.UIComboBox cboScreenCapture;
+        private System.Windows.Forms.Label label37;
     }
 }

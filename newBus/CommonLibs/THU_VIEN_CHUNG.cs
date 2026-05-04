@@ -1116,7 +1116,6 @@ namespace VNS.Libs
             {
                 globalVariables.gv_strTenNhanvien = globalVariablesPrivate.objNhanvien.TenNhanvien;
                 globalVariables.gv_intIDNhanvien = globalVariablesPrivate.objNhanvien.IdNhanvien; 
-                globalVariables.
             }
             else
             {

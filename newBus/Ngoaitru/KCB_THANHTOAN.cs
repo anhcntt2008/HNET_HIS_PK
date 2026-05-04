@@ -708,6 +708,8 @@ namespace VNS.HIS.BusRule.Classes
                 {
                     using (var dbscope = new SharedDbConnectionScope())
                     {
+                        log.Trace(" -------------------------------------------- " );
+                        log.Trace("Bắt đầu ghi nhận thanh toán: " + objLuotkham.MaLuotkham);
                         if (Utility.Byte2Bool(objThanhtoan.NoiTru))
                         {
                             if (
@@ -761,13 +763,17 @@ namespace VNS.HIS.BusRule.Classes
                             select p).Sum(c => Utility.DecimaltoDbnull(c.SoLuong)*c.DonGia*Utility.DecimaltoDbnull(c.TyleTt,0)/100);
 
                         //Tính toán lại phần trăm BHYT chủ yếu liên quan đến phần lương cơ bản. 
-                        //Phần trăm này có thể bị biến đổi và khác với % trong các bảng dịch vụ
+                        //Phần trăm này có thể bị biến đổi và khác với % trong các bảng dịch vụ 
+                        log.Trace("Bắt đầu tính toán % bảo hiểm" + objLuotkham.MaLuotkham);
                         LayThongtinPtramBhyt(v_dblTongtienDCT + v_TotalPaymentDetail, objLuotkham, ref ptramBhyt);
+                        log.Trace("Kết thúc tính toán % bảo hiểm" + objLuotkham.MaLuotkham);
                         objThanhtoan.MaThanhtoan = THU_VIEN_CHUNG.TaoMathanhtoan(Convert.ToDateTime(objThanhtoan.NgayThanhtoan));
+                        log.Trace("Kết thúc Lấy mã thanh toán cho lần thanh toán này" + objThanhtoan.MaThanhtoan);
                         objThanhtoan.PtramBhyt = Utility.Int16Dbnull(ptramBhyt, 0);
                         objThanhtoan.IdLoaidoituongKcb = objLuotkham.IdLoaidoituongKcb;
                         objThanhtoan.MaCoso = globalVariables.MA_COSO;
-                      StoredProcedure sp =   SPs.SpKcbThanhtoanInsert(objThanhtoan.IdThanhtoan,objThanhtoan.MaLuotkham, objThanhtoan.IdBenhnhan,
+                        log.Trace("Bắt đầu insert thanh toán" + objThanhtoan.MaThanhtoan);
+                        StoredProcedure sp =   SPs.SpKcbThanhtoanInsert(objThanhtoan.IdThanhtoan,objThanhtoan.MaLuotkham, objThanhtoan.IdBenhnhan,
                             objThanhtoan.MaDoituongKcb, objThanhtoan.IdDoituongKcb, objThanhtoan.IdLoaidoituongKcb,
                             objThanhtoan.NgayThanhtoan, objThanhtoan.IdNhanvienThanhtoan, objThanhtoan.MaThanhtoan
                             , objThanhtoan.KieuThanhtoan, objThanhtoan.TrangthaiIn, objThanhtoan.NgayIn,
@@ -786,6 +792,7 @@ namespace VNS.HIS.BusRule.Classes
                             objThanhtoan.MaLydoHuy,globalVariables.MA_COSO);
                         sp.Execute();
                         objThanhtoan.IdThanhtoan = Utility.Int64Dbnull(sp.OutputValues[0], -1);
+                        log.Trace("Kết thúc insert thanh toán với ID: " + objThanhtoan.IdThanhtoan.ToString() );
                         //objThanhtoan.IsNew = true;
                         //objThanhtoan.Save();
                         //Tính lại Bnhan chi trả và BHYT chi trả theo % BHYT mới
@@ -923,6 +930,7 @@ namespace VNS.HIS.BusRule.Classes
                                 }
                                 
                             }
+                            log.Trace("Bắt đầu insert chi tiết thanh toán với  dịch vụ: " + objChitietThanhtoan.TenChitietdichvu);
                             objChitietThanhtoan.IdThanhtoan = Utility.Int32Dbnull(objThanhtoan.IdThanhtoan, -1);
 
                             StoredProcedure spchitiet = SPs.SpKcbThanhtoanChitietInsert(objChitietThanhtoan.IdChitiet,
@@ -948,7 +956,9 @@ namespace VNS.HIS.BusRule.Classes
                                 );
                             spchitiet.Execute();
                             objChitietThanhtoan.IdChitiet = Utility.Int64Dbnull(sp.OutputValues[0], -1);
+                            log.Trace("kết thúc insert chi tiết thanh toán với  dịch vụ: " + objChitietThanhtoan.TenChitietdichvu);
                             reval = UpdatePaymentStatus(objThanhtoan, objChitietThanhtoan);
+                            log.Trace("kết thúc update status chi tiết thanh toán với  dịch vụ: " + objChitietThanhtoan.TenChitietdichvu);
                             if (reval <= 0)
                             {
                                 errMsg =
@@ -1024,7 +1034,7 @@ namespace VNS.HIS.BusRule.Classes
                         }
 
                         #endregion
-
+                        log.Trace("Bắt đầu insert phiếu thu với id thanh toán:  " + objThanhtoan.IdThanhtoan);
                         SPs.SpKcbPhieuThuInsert(THU_VIEN_CHUNG.GetMaPhieuThu(globalVariables.SysDate, 0),
                             objThanhtoan.IdThanhtoan, objThanhtoan.IdBenhnhan, objThanhtoan.MaLuotkham
                             , globalVariables.SysDate, globalVariables.UserName, "Thu tiền bệnh nhân",
@@ -1032,6 +1042,8 @@ namespace VNS.HIS.BusRule.Classes
                             , objThanhtoan.TongtienChietkhau, objThanhtoan.TongtienChietkhau - ttChietkhauChitiet, 1,
                             "", "", Convert.ToByte(0), globalVariables.gv_intIDNhanvien, globalVariables.idKhoatheoMay
                             ,objThanhtoan.NoiTru, "", globalVariables.UserName, globalVariables.SysDate, "", globalVariables.SysDate,globalVariables.MA_COSO).Execute();
+
+                        log.Trace("kết thúc insert phiếu thu với id thanh toán:  " + objThanhtoan.IdThanhtoan);
                         #region PhieuThuOld
                         //KcbPhieuthu objPhieuthu = new KcbPhieuthu();
                         //objPhieuthu.IdBenhnhan = objThanhtoan.IdBenhnhan;
@@ -1056,7 +1068,8 @@ namespace VNS.HIS.BusRule.Classes
                         //objPhieuthu.IdNhanvien = globalVariables.gv_intIDNhanvien;
                         //objPhieuthu.IsNew = true;
                         //objPhieuthu.Save();
-                        #endregion
+                        #endregion 
+
                         new Update(KcbThanhtoan.Schema)
                             .Set(KcbThanhtoan.Columns.TongTien).EqualTo(objThanhtoan.TongTien)
                             .Set(KcbThanhtoan.Columns.BnhanChitra).EqualTo(ttBnct)

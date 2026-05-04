@@ -363,7 +363,7 @@ namespace VNS.HIS.DAL
 				TableSchema.TableColumn colvarSignUser = new TableSchema.TableColumn(schema);
 				colvarSignUser.ColumnName = "sign_user";
 				colvarSignUser.DataType = DbType.String;
-				colvarSignUser.MaxLength = 20;
+				colvarSignUser.MaxLength = -1;
 				colvarSignUser.AutoIncrement = false;
 				colvarSignUser.IsNullable = true;
 				colvarSignUser.IsPrimaryKey = false;
@@ -376,7 +376,7 @@ namespace VNS.HIS.DAL
 				TableSchema.TableColumn colvarSignPass = new TableSchema.TableColumn(schema);
 				colvarSignPass.ColumnName = "sign_pass";
 				colvarSignPass.DataType = DbType.String;
-				colvarSignPass.MaxLength = 20;
+				colvarSignPass.MaxLength = -1;
 				colvarSignPass.AutoIncrement = false;
 				colvarSignPass.IsNullable = true;
 				colvarSignPass.IsPrimaryKey = false;

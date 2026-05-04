@@ -1340,7 +1340,7 @@
             this.lnkSize.AutoSize = true;
             this.lnkSize.Dock = System.Windows.Forms.DockStyle.Bottom;
             this.lnkSize.Font = new System.Drawing.Font("Arial", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lnkSize.Location = new System.Drawing.Point(0, 375);
+            this.lnkSize.Location = new System.Drawing.Point(0, 394);
             this.lnkSize.Name = "lnkSize";
             this.lnkSize.Size = new System.Drawing.Size(127, 16);
             this.lnkSize.TabIndex = 502;
@@ -3426,7 +3426,7 @@
             this.tabketquahinhanh.Controls.Add(this.pnlXQ);
             this.tabketquahinhanh.Location = new System.Drawing.Point(1, 24);
             this.tabketquahinhanh.Name = "tabketquahinhanh";
-            this.tabketquahinhanh.Size = new System.Drawing.Size(455, 391);
+            this.tabketquahinhanh.Size = new System.Drawing.Size(455, 410);
             this.tabketquahinhanh.TabStop = true;
             this.tabketquahinhanh.Text = "Kết quả hình ảnh";
             // 
@@ -3438,7 +3438,7 @@
             this.pnlXQ.Dock = System.Windows.Forms.DockStyle.Fill;
             this.pnlXQ.Location = new System.Drawing.Point(0, 0);
             this.pnlXQ.Name = "pnlXQ";
-            this.pnlXQ.Size = new System.Drawing.Size(455, 391);
+            this.pnlXQ.Size = new System.Drawing.Size(455, 410);
             this.pnlXQ.TabIndex = 23;
             // 
             // panel1
@@ -3448,7 +3448,7 @@
             this.panel1.Controls.Add(this.txtMauKQ);
             this.panel1.Controls.Add(this.label8);
             this.panel1.Dock = System.Windows.Forms.DockStyle.Bottom;
-            this.panel1.Location = new System.Drawing.Point(0, 299);
+            this.panel1.Location = new System.Drawing.Point(0, 318);
             this.panel1.Name = "panel1";
             this.panel1.Size = new System.Drawing.Size(455, 76);
             this.panel1.TabIndex = 509;
@@ -3537,7 +3537,7 @@
             this.pnlDynamicValues.Dock = System.Windows.Forms.DockStyle.Fill;
             this.pnlDynamicValues.Location = new System.Drawing.Point(0, 0);
             this.pnlDynamicValues.Name = "pnlDynamicValues";
-            this.pnlDynamicValues.Size = new System.Drawing.Size(455, 391);
+            this.pnlDynamicValues.Size = new System.Drawing.Size(455, 410);
             this.pnlDynamicValues.TabIndex = 510;
             this.pnlDynamicValues.TabStop = true;
             // 
@@ -3621,8 +3621,9 @@
             this.tabPageChidinhThuoc.Font = new System.Drawing.Font("Arial", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.tabPageChidinhThuoc.Location = new System.Drawing.Point(1, 24);
             this.tabPageChidinhThuoc.Name = "tabPageChidinhThuoc";
-            this.tabPageChidinhThuoc.Size = new System.Drawing.Size(919, 463);
+            this.tabPageChidinhThuoc.Size = new System.Drawing.Size(919, 482);
             this.tabPageChidinhThuoc.TabStop = true;
+            this.tabPageChidinhThuoc.TabVisible = false;
             this.tabPageChidinhThuoc.Text = "Đơn thuốc (F3)";
             // 
             // pnltabkedon
@@ -3632,7 +3633,7 @@
             this.pnltabkedon.Dock = System.Windows.Forms.DockStyle.Fill;
             this.pnltabkedon.Location = new System.Drawing.Point(0, 0);
             this.pnltabkedon.Name = "pnltabkedon";
-            this.pnltabkedon.Size = new System.Drawing.Size(919, 463);
+            this.pnltabkedon.Size = new System.Drawing.Size(919, 482);
             this.pnltabkedon.TabIndex = 21;
             // 
             // grdPresDetail
@@ -3658,7 +3659,7 @@
             this.grdPresDetail.RowHeaders = Janus.Windows.GridEX.InheritableBoolean.True;
             this.grdPresDetail.SelectedFormatStyle.BackColor = System.Drawing.SystemColors.Control;
             this.grdPresDetail.SelectedInactiveFormatStyle.BackColor = System.Drawing.SystemColors.Control;
-            this.grdPresDetail.Size = new System.Drawing.Size(919, 431);
+            this.grdPresDetail.Size = new System.Drawing.Size(919, 450);
             this.grdPresDetail.TabIndex = 2;
             this.grdPresDetail.TotalRow = Janus.Windows.GridEX.InheritableBoolean.True;
             this.grdPresDetail.TotalRowFormatStyle.BackColor = System.Drawing.SystemColors.Info;
@@ -3677,7 +3678,7 @@
             this.pnlDonthuoc.Controls.Add(this.cmdUpdatePres);
             this.pnlDonthuoc.Controls.Add(this.cmdCreateNewPres);
             this.pnlDonthuoc.Dock = System.Windows.Forms.DockStyle.Bottom;
-            this.pnlDonthuoc.Location = new System.Drawing.Point(0, 431);
+            this.pnlDonthuoc.Location = new System.Drawing.Point(0, 450);
             this.pnlDonthuoc.Name = "pnlDonthuoc";
             this.pnlDonthuoc.Size = new System.Drawing.Size(919, 32);
             this.pnlDonthuoc.TabIndex = 1;
@@ -3702,7 +3703,7 @@
             this.tabdonthuocngoai.Controls.Add(this.splitContainer2);
             this.tabdonthuocngoai.Location = new System.Drawing.Point(1, 24);
             this.tabdonthuocngoai.Name = "tabdonthuocngoai";
-            this.tabdonthuocngoai.Size = new System.Drawing.Size(919, 463);
+            this.tabdonthuocngoai.Size = new System.Drawing.Size(919, 482);
             this.tabdonthuocngoai.TabStop = true;
             this.tabdonthuocngoai.Text = "Đơn thuốc ngoài (Ctrl+F3)";
             // 
@@ -3723,8 +3724,8 @@
             this.splitContainer2.Panel2.Controls.Add(this.cmdXoaDonNgoai);
             this.splitContainer2.Panel2.Controls.Add(this.cmdThemDonNgoai);
             this.splitContainer2.Panel2.Controls.Add(this.cmdSuaDonNgoai);
-            this.splitContainer2.Size = new System.Drawing.Size(919, 463);
-            this.splitContainer2.SplitterDistance = 419;
+            this.splitContainer2.Size = new System.Drawing.Size(919, 482);
+            this.splitContainer2.SplitterDistance = 436;
             this.splitContainer2.TabIndex = 0;
             // 
             // grdDonThuocgoai
@@ -3747,7 +3748,7 @@
             this.grdDonThuocgoai.RowFormatStyle.Font = new System.Drawing.Font("Arial", 9F);
             this.grdDonThuocgoai.RowHeaders = Janus.Windows.GridEX.InheritableBoolean.True;
             this.grdDonThuocgoai.SelectedFormatStyle.BackColor = System.Drawing.Color.SteelBlue;
-            this.grdDonThuocgoai.Size = new System.Drawing.Size(919, 419);
+            this.grdDonThuocgoai.Size = new System.Drawing.Size(919, 436);
             this.grdDonThuocgoai.TabIndex = 22;
             this.grdDonThuocgoai.TabStop = false;
             this.grdDonThuocgoai.TotalRow = Janus.Windows.GridEX.InheritableBoolean.True;
@@ -3764,7 +3765,7 @@
             // 
             this.tablichsukcb.Location = new System.Drawing.Point(1, 24);
             this.tablichsukcb.Name = "tablichsukcb";
-            this.tablichsukcb.Size = new System.Drawing.Size(919, 463);
+            this.tablichsukcb.Size = new System.Drawing.Size(919, 482);
             this.tablichsukcb.TabStop = true;
             this.tablichsukcb.Text = "Lịch sử khám chữa bệnh (Ctrl+H)";
             // 

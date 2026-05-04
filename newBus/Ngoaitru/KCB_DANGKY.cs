@@ -1743,7 +1743,8 @@ namespace VNS.HIS.BusRule.Classes
                             objLuotkham.MadtuongSinhsong, objLuotkham.IpMaytao, objLuotkham.TenMaytao
                             , objLuotkham.IdLichsuDoituongKcb, objLuotkham.CachTao, objLuotkham.KieuKham,
                             objLuotkham.MotaThem, objLuotkham.NgayTao, objLuotkham.NguoiTao, objLuotkham.LastActionName,
-                            objLuotkham.SoBenhAn, objLuotkham.MaLoaiKcb, objLuotkham.MaLydoVv, objLuotkham.Canhbao, objLuotkham.LoaiDoituongKcb, objLuotkham.MaCoso, objLuotkham.SoChuyentuyen);
+                            objLuotkham.SoBenhAn, objLuotkham.MaLoaiKcb, objLuotkham.MaLydoVv, objLuotkham.Canhbao, objLuotkham.LoaiDoituongKcb, 
+                            objLuotkham.MaCoso, objLuotkham.SoChuyentuyen, objLuotkham.LydoKham);
 
                         sp.Execute();
                         log.Trace("3. Đã thêm mới Lượt khám Bệnh nhân");
@@ -2265,7 +2266,8 @@ namespace VNS.HIS.BusRule.Classes
                             objLuotkham.MadtuongSinhsong, objLuotkham.IpMaytao, objLuotkham.TenMaytao
                             , objLuotkham.IdLichsuDoituongKcb, objLuotkham.CachTao, objLuotkham.KieuKham,
                             objLuotkham.MotaThem, objLuotkham.NgayTao, objLuotkham.NguoiTao, objLuotkham.LastActionName,
-                            objLuotkham.SoBenhAn, objLuotkham.MaLoaiKcb, objLuotkham.MaLydoVv, objLuotkham.Canhbao, objLuotkham.LoaiDoituongKcb, objLuotkham.MaCoso, objLuotkham.SoChuyentuyen);
+                            objLuotkham.SoBenhAn, objLuotkham.MaLoaiKcb, objLuotkham.MaLydoVv, objLuotkham.Canhbao, objLuotkham.LoaiDoituongKcb,
+                            objLuotkham.MaCoso, objLuotkham.SoChuyentuyen, objLuotkham.LydoKham);
                         sp.Execute();
                       
                         if (objSoKCB != null)
@@ -2640,7 +2642,8 @@ namespace VNS.HIS.BusRule.Classes
                             objLuotkham.MadtuongSinhsong, objLuotkham.IpMaysua, objLuotkham.TenMaysua
                             , objLuotkham.IdLichsuDoituongKcb, objLuotkham.KieuKham
                          , objLuotkham.MotaThem, objLuotkham.NgaySua, objLuotkham.NguoiSua,
-                            objLuotkham.SoBenhAn, objLuotkham.MaLoaiKcb, objLuotkham.MaLydoVv, objLuotkham.Canhbao, objLuotkham.LoaiDoituongKcb, objLuotkham.MaCoso, objLuotkham.SoChuyentuyen).Execute();
+                            objLuotkham.SoBenhAn, objLuotkham.MaLoaiKcb, objLuotkham.MaLydoVv, objLuotkham.Canhbao,
+                            objLuotkham.LoaiDoituongKcb, objLuotkham.MaCoso, objLuotkham.SoChuyentuyen, objLuotkham.LydoKham).Execute();
                         log.Trace("3. Đã cập nhật thông tin Lượt khám của Bệnh nhân");
                         if (objSoKCB != null)
                         {

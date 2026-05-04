@@ -5,3 +5,10 @@ D:\Personal\SEAM.HIS\HISLink\newBus\obj\Debug\VNS.Bus.pdb
 D:\Personal\SEAM.HIS\HISLink\newBus\obj\Debug\newBus.csproj.CoreCompileInputs.cache
 D:\Personal\SEAM.HIS\HISLink\newBus\obj\Debug\newBus.csproj.CopyComplete
 D:\Personal\SEAM.HIS\HISLink\newBus\obj\Debug\newBus.csproj.AssemblyReference.cache
+D:\Personal\HNET.HIS\HISLink\HNET_HIS_PK\newBus\obj\Debug\newBus.csproj.CoreCompileInputs.cache
+D:\Personal\HNET.HIS\HISLink\HNET_HIS_PK\newBus\obj\Debug\VNS.Bus.dll
+D:\Personal\HNET.HIS\HISLink\HNET_HIS_PK\newBus\obj\Debug\VNS.Bus.pdb
+D:\Personal\HNET.HIS\HISLink\Running\VNS.Bus.dll
+D:\Personal\HNET.HIS\HISLink\Running\VNS.Bus.pdb
+D:\Personal\HNET.HIS\HISLink\HNET_HIS_PK\newBus\obj\Debug\newBus.csproj.CopyComplete
+D:\Personal\HNET.HIS\HISLink\HNET_HIS_PK\newBus\obj\Debug\newBus.csproj.AssemblyReference.cache

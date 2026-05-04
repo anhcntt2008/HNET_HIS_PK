@@ -237,6 +237,8 @@
     <Compile Include="Generated\KcbPhieuhenTiemchungChitiet.cs" />
     <Compile Include="Generated\KcbPhieuhenTiemchungChitietController.cs" />
     <Compile Include="Generated\KcbPhieuhenTiemchungController.cs" />
+    <Compile Include="Generated\KcbPhieukhamDinhduong.cs" />
+    <Compile Include="Generated\KcbPhieukhamDinhduongController.cs" />
     <Compile Include="Generated\KcbPhieukhamPhukhoa.cs" />
     <Compile Include="Generated\KcbPhieukhamPhukhoaController.cs" />
     <Compile Include="Generated\KcbPhieukhamThai.cs" />

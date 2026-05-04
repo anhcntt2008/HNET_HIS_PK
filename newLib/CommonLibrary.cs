@@ -42,6 +42,11 @@ using NLog;
 
 namespace VNS.Libs
 {
+    public class AppConfig
+    {
+        public string SelectedScreen { get; set; }
+        public string PathCDHA { get; set; }
+    }
     public class HamDungChung
     {
 
