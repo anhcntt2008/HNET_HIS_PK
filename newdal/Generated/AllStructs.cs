@@ -106,6 +106,24 @@ namespace VNS.HIS.DAL
         
 		public static readonly string DynamicValue = @"DynamicValues";
         
+		public static readonly string EmrChiaseBenhan = @"emr_chiase_benhan";
+        
+		public static readonly string EmrDocument = @"emr_document";
+        
+		public static readonly string EmrDocumentHi = @"emr_document_his";
+        
+		public static readonly string EmrDocumentInfo = @"emr_document_info";
+        
+		public static readonly string EmrPatientHi = @"emr_patient_his";
+        
+		public static readonly string EmrServicesLog = @"emr_services_log";
+        
+		public static readonly string EmrTongketBenhan = @"emr_tongket_benhan";
+        
+		public static readonly string EmrTrichlucChitiet = @"emr_trichluc_chitiet";
+        
+		public static readonly string EmrTrichlucHoso = @"emr_trichluc_hoso";
+        
 		public static readonly string ExportExcelStruct = @"export_excel_struct";
         
 		public static readonly string ExportExcelStructDetail = @"export_excel_struct_detail";
@@ -797,6 +815,51 @@ namespace VNS.HIS.DAL
 		public static TableSchema.Table DynamicValue
 		{
             get { return DataService.GetSchema("DynamicValues", "ORM"); }
+		}
+        
+		public static TableSchema.Table EmrChiaseBenhan
+		{
+            get { return DataService.GetSchema("emr_chiase_benhan", "ORM"); }
+		}
+        
+		public static TableSchema.Table EmrDocument
+		{
+            get { return DataService.GetSchema("emr_document", "ORM"); }
+		}
+        
+		public static TableSchema.Table EmrDocumentHi
+		{
+            get { return DataService.GetSchema("emr_document_his", "ORM"); }
+		}
+        
+		public static TableSchema.Table EmrDocumentInfo
+		{
+            get { return DataService.GetSchema("emr_document_info", "ORM"); }
+		}
+        
+		public static TableSchema.Table EmrPatientHi
+		{
+            get { return DataService.GetSchema("emr_patient_his", "ORM"); }
+		}
+        
+		public static TableSchema.Table EmrServicesLog
+		{
+            get { return DataService.GetSchema("emr_services_log", "ORM"); }
+		}
+        
+		public static TableSchema.Table EmrTongketBenhan
+		{
+            get { return DataService.GetSchema("emr_tongket_benhan", "ORM"); }
+		}
+        
+		public static TableSchema.Table EmrTrichlucChitiet
+		{
+            get { return DataService.GetSchema("emr_trichluc_chitiet", "ORM"); }
+		}
+        
+		public static TableSchema.Table EmrTrichlucHoso
+		{
+            get { return DataService.GetSchema("emr_trichluc_hoso", "ORM"); }
 		}
         
 		public static TableSchema.Table ExportExcelStruct

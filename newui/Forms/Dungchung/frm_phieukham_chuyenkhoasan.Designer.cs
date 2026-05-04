@@ -256,6 +256,8 @@
             this.cmdExit = new Janus.Windows.EditControls.UIButton();
             this.cmdInPhieu = new Janus.Windows.EditControls.UIButton();
             this.cmdSave = new Janus.Windows.EditControls.UIButton();
+            this.txtPK_Soicotucung = new VNS.HIS.UCs.AutoCompleteTextbox_Danhmucchung();
+            this.label90 = new System.Windows.Forms.Label();
             ((System.ComponentModel.ISupportInitialize)(this.splitContainer1)).BeginInit();
             this.splitContainer1.Panel1.SuspendLayout();
             this.splitContainer1.Panel2.SuspendLayout();
@@ -492,7 +494,7 @@
             this.splitContainer2.Panel2.Controls.Add(this.cmdInPhieu);
             this.splitContainer2.Panel2.Controls.Add(this.cmdSave);
             this.splitContainer2.Size = new System.Drawing.Size(870, 566);
-            this.splitContainer2.SplitterDistance = 510;
+            this.splitContainer2.SplitterDistance = 492;
             this.splitContainer2.TabIndex = 1;
             this.splitContainer2.TabStop = false;
             // 
@@ -502,7 +504,7 @@
             this.uiTab1.Font = new System.Drawing.Font("Arial", 9F);
             this.uiTab1.Location = new System.Drawing.Point(0, 0);
             this.uiTab1.Name = "uiTab1";
-            this.uiTab1.Size = new System.Drawing.Size(870, 510);
+            this.uiTab1.Size = new System.Drawing.Size(870, 492);
             this.uiTab1.TabIndex = 0;
             this.uiTab1.TabPages.AddRange(new Janus.Windows.UI.Tab.UITabPage[] {
             this.tabkhamthai,
@@ -682,7 +684,7 @@
             this.txtketqua_dusinh.RaiseEventEnter = false;
             this.txtketqua_dusinh.RaiseEventEnterWhenEmpty = false;
             this.txtketqua_dusinh.SelectedIndex = -1;
-            this.txtketqua_dusinh.Size = new System.Drawing.Size(139, 21);
+            this.txtketqua_dusinh.Size = new System.Drawing.Size(122, 21);
             this.txtketqua_dusinh.splitChar = '@';
             this.txtketqua_dusinh.splitCharIDAndCode = '#';
             this.txtketqua_dusinh.TabIndex = 522;
@@ -725,7 +727,7 @@
             this.txtbenhsu.RaiseEventEnter = false;
             this.txtbenhsu.RaiseEventEnterWhenEmpty = false;
             this.txtbenhsu.SelectedIndex = -1;
-            this.txtbenhsu.Size = new System.Drawing.Size(730, 43);
+            this.txtbenhsu.Size = new System.Drawing.Size(713, 43);
             this.txtbenhsu.splitChar = '@';
             this.txtbenhsu.splitCharIDAndCode = '#';
             this.txtbenhsu.TabIndex = 521;
@@ -776,7 +778,7 @@
             this.txtkhamphu.RaiseEventEnter = false;
             this.txtkhamphu.RaiseEventEnterWhenEmpty = false;
             this.txtkhamphu.SelectedIndex = -1;
-            this.txtkhamphu.Size = new System.Drawing.Size(278, 21);
+            this.txtkhamphu.Size = new System.Drawing.Size(261, 21);
             this.txtkhamphu.splitChar = '@';
             this.txtkhamphu.splitCharIDAndCode = '#';
             this.txtkhamphu.TabIndex = 21;
@@ -840,7 +842,7 @@
             this.dtpngaydusinh.Name = "dtpngaydusinh";
             this.dtpngaydusinh.SecondIncrement = 1;
             this.dtpngaydusinh.ShowUpDown = true;
-            this.dtpngaydusinh.Size = new System.Drawing.Size(146, 21);
+            this.dtpngaydusinh.Size = new System.Drawing.Size(129, 21);
             this.dtpngaydusinh.TabIndex = 2;
             this.dtpngaydusinh.TabStop = false;
             this.dtpngaydusinh.Value = new System.DateTime(2024, 3, 6, 0, 0, 0, 0);
@@ -896,7 +898,7 @@
             this.txtbenhbanthan.RaiseEventEnter = false;
             this.txtbenhbanthan.RaiseEventEnterWhenEmpty = false;
             this.txtbenhbanthan.SelectedIndex = -1;
-            this.txtbenhbanthan.Size = new System.Drawing.Size(491, 21);
+            this.txtbenhbanthan.Size = new System.Drawing.Size(474, 21);
             this.txtbenhbanthan.splitChar = '@';
             this.txtbenhbanthan.splitCharIDAndCode = '#';
             this.txtbenhbanthan.TabIndex = 4;
@@ -988,7 +990,7 @@
             this.txtketluan_loikhuyen.RaiseEventEnter = false;
             this.txtketluan_loikhuyen.RaiseEventEnterWhenEmpty = false;
             this.txtketluan_loikhuyen.SelectedIndex = -1;
-            this.txtketluan_loikhuyen.Size = new System.Drawing.Size(730, 21);
+            this.txtketluan_loikhuyen.Size = new System.Drawing.Size(713, 21);
             this.txtketluan_loikhuyen.splitChar = '@';
             this.txtketluan_loikhuyen.splitCharIDAndCode = '#';
             this.txtketluan_loikhuyen.TabIndex = 33;
@@ -1061,7 +1063,7 @@
             this.txtketluan.RaiseEventEnter = false;
             this.txtketluan.RaiseEventEnterWhenEmpty = false;
             this.txtketluan.SelectedIndex = -1;
-            this.txtketluan.Size = new System.Drawing.Size(730, 21);
+            this.txtketluan.Size = new System.Drawing.Size(713, 21);
             this.txtketluan.splitChar = '@';
             this.txtketluan.splitCharIDAndCode = '#';
             this.txtketluan.TabIndex = 31;
@@ -1103,7 +1105,7 @@
             this.txtketqua_tamsoat.RaiseEventEnter = false;
             this.txtketqua_tamsoat.RaiseEventEnterWhenEmpty = false;
             this.txtketqua_tamsoat.SelectedIndex = -1;
-            this.txtketqua_tamsoat.Size = new System.Drawing.Size(730, 21);
+            this.txtketqua_tamsoat.Size = new System.Drawing.Size(713, 21);
             this.txtketqua_tamsoat.splitChar = '@';
             this.txtketqua_tamsoat.splitCharIDAndCode = '#';
             this.txtketqua_tamsoat.TabIndex = 30;
@@ -1145,7 +1147,7 @@
             this.txtketqua_xetnghiem.RaiseEventEnter = false;
             this.txtketqua_xetnghiem.RaiseEventEnterWhenEmpty = false;
             this.txtketqua_xetnghiem.SelectedIndex = -1;
-            this.txtketqua_xetnghiem.Size = new System.Drawing.Size(730, 21);
+            this.txtketqua_xetnghiem.Size = new System.Drawing.Size(713, 21);
             this.txtketqua_xetnghiem.splitChar = '@';
             this.txtketqua_xetnghiem.splitCharIDAndCode = '#';
             this.txtketqua_xetnghiem.TabIndex = 29;
@@ -1237,7 +1239,7 @@
             this.txtkham_coquankhac.RaiseEventEnter = false;
             this.txtkham_coquankhac.RaiseEventEnterWhenEmpty = false;
             this.txtkham_coquankhac.SelectedIndex = -1;
-            this.txtkham_coquankhac.Size = new System.Drawing.Size(729, 21);
+            this.txtkham_coquankhac.Size = new System.Drawing.Size(712, 21);
             this.txtkham_coquankhac.splitChar = '@';
             this.txtkham_coquankhac.splitCharIDAndCode = '#';
             this.txtkham_coquankhac.TabIndex = 26;
@@ -1279,7 +1281,7 @@
             this.txtkham_ngoithai.RaiseEventEnter = false;
             this.txtkham_ngoithai.RaiseEventEnterWhenEmpty = false;
             this.txtkham_ngoithai.SelectedIndex = -1;
-            this.txtkham_ngoithai.Size = new System.Drawing.Size(139, 21);
+            this.txtkham_ngoithai.Size = new System.Drawing.Size(122, 21);
             this.txtkham_ngoithai.splitChar = '@';
             this.txtkham_ngoithai.splitCharIDAndCode = '#';
             this.txtkham_ngoithai.TabIndex = 25;
@@ -1554,7 +1556,7 @@
             this.txtkham_toanthan.RaiseEventEnter = false;
             this.txtkham_toanthan.RaiseEventEnterWhenEmpty = false;
             this.txtkham_toanthan.SelectedIndex = -1;
-            this.txtkham_toanthan.Size = new System.Drawing.Size(732, 42);
+            this.txtkham_toanthan.Size = new System.Drawing.Size(715, 42);
             this.txtkham_toanthan.splitChar = '@';
             this.txtkham_toanthan.splitCharIDAndCode = '#';
             this.txtkham_toanthan.TabIndex = 12;
@@ -1586,7 +1588,7 @@
             this.grdtiensusankhoa.Name = "grdtiensusankhoa";
             this.grdtiensusankhoa.RowHeaders = Janus.Windows.GridEX.InheritableBoolean.True;
             this.grdtiensusankhoa.SelectedFormatStyle.BackColor = System.Drawing.Color.SteelBlue;
-            this.grdtiensusankhoa.Size = new System.Drawing.Size(362, 101);
+            this.grdtiensusankhoa.Size = new System.Drawing.Size(345, 101);
             this.grdtiensusankhoa.TabIndex = 474;
             this.grdtiensusankhoa.TotalRowFormatStyle.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(255)))), ((int)(((byte)(224)))), ((int)(((byte)(192)))));
             this.grdtiensusankhoa.TotalRowFormatStyle.FontBold = Janus.Windows.GridEX.TriState.True;
@@ -1794,7 +1796,7 @@
             this.txttiensugiadinh.RaiseEventEnter = false;
             this.txttiensugiadinh.RaiseEventEnterWhenEmpty = false;
             this.txttiensugiadinh.SelectedIndex = -1;
-            this.txttiensugiadinh.Size = new System.Drawing.Size(730, 21);
+            this.txttiensugiadinh.Size = new System.Drawing.Size(713, 21);
             this.txttiensugiadinh.splitChar = '@';
             this.txttiensugiadinh.splitCharIDAndCode = '#';
             this.txttiensugiadinh.TabIndex = 5;
@@ -1953,7 +1955,7 @@
             this.txtlydodenkham.RaiseEventEnter = false;
             this.txtlydodenkham.RaiseEventEnterWhenEmpty = false;
             this.txtlydodenkham.SelectedIndex = -1;
-            this.txtlydodenkham.Size = new System.Drawing.Size(730, 43);
+            this.txtlydodenkham.Size = new System.Drawing.Size(713, 43);
             this.txtlydodenkham.splitChar = '@';
             this.txtlydodenkham.splitCharIDAndCode = '#';
             this.txtlydodenkham.TabIndex = 0;
@@ -1978,7 +1980,7 @@
             this.vbLine6.Location = new System.Drawing.Point(3, 642);
             this.vbLine6.Margin = new System.Windows.Forms.Padding(4);
             this.vbLine6.Name = "vbLine6";
-            this.vbLine6.Size = new System.Drawing.Size(585, 22);
+            this.vbLine6.Size = new System.Drawing.Size(568, 22);
             this.vbLine6.TabIndex = 16;
             this.vbLine6.TabStop = false;
             this.vbLine6.YourText = "Kết luận";
@@ -1995,7 +1997,7 @@
             this.vbLine5.Location = new System.Drawing.Point(6, 545);
             this.vbLine5.Margin = new System.Windows.Forms.Padding(4);
             this.vbLine5.Name = "vbLine5";
-            this.vbLine5.Size = new System.Drawing.Size(585, 22);
+            this.vbLine5.Size = new System.Drawing.Size(568, 22);
             this.vbLine5.TabIndex = 15;
             this.vbLine5.TabStop = false;
             this.vbLine5.YourText = "Kết quả CLS";
@@ -2012,7 +2014,7 @@
             this.vbLine4.Location = new System.Drawing.Point(5, 342);
             this.vbLine4.Margin = new System.Windows.Forms.Padding(4);
             this.vbLine4.Name = "vbLine4";
-            this.vbLine4.Size = new System.Drawing.Size(588, 22);
+            this.vbLine4.Size = new System.Drawing.Size(571, 22);
             this.vbLine4.TabIndex = 14;
             this.vbLine4.TabStop = false;
             this.vbLine4.YourText = "Phần thăm khám";
@@ -2029,7 +2031,7 @@
             this.vbLine3.Location = new System.Drawing.Point(4, 156);
             this.vbLine3.Margin = new System.Windows.Forms.Padding(4);
             this.vbLine3.Name = "vbLine3";
-            this.vbLine3.Size = new System.Drawing.Size(827, 22);
+            this.vbLine3.Size = new System.Drawing.Size(810, 22);
             this.vbLine3.TabIndex = 13;
             this.vbLine3.TabStop = false;
             this.vbLine3.YourText = "Tiền sử bản thân";
@@ -2046,7 +2048,7 @@
             this.vbLine1.Location = new System.Drawing.Point(0, 62);
             this.vbLine1.Margin = new System.Windows.Forms.Padding(4);
             this.vbLine1.Name = "vbLine1";
-            this.vbLine1.Size = new System.Drawing.Size(646, 22);
+            this.vbLine1.Size = new System.Drawing.Size(629, 22);
             this.vbLine1.TabIndex = 12;
             this.vbLine1.TabStop = false;
             this.vbLine1.YourText = "Bệnh sử";
@@ -2063,7 +2065,7 @@
             this.vbLine2.Location = new System.Drawing.Point(7, 6);
             this.vbLine2.Margin = new System.Windows.Forms.Padding(4);
             this.vbLine2.Name = "vbLine2";
-            this.vbLine2.Size = new System.Drawing.Size(586, 22);
+            this.vbLine2.Size = new System.Drawing.Size(569, 22);
             this.vbLine2.TabIndex = 11;
             this.vbLine2.TabStop = false;
             this.vbLine2.YourText = "Lý do đến khám";
@@ -2075,7 +2077,7 @@
             this.txtHa.Location = new System.Drawing.Point(692, 443);
             this.txtHa.MaxLength = 10;
             this.txtHa.Name = "txtHa";
-            this.txtHa.Size = new System.Drawing.Size(139, 21);
+            this.txtHa.Size = new System.Drawing.Size(122, 21);
             this.txtHa.TabIndex = 19;
             this.txtHa.TextAlignment = Janus.Windows.GridEX.TextAlignment.Center;
             this.txtHa.VisualStyle = Janus.Windows.GridEX.VisualStyle.Office2003;
@@ -2227,7 +2229,7 @@
             this.tabkhamphukhoa.Controls.Add(this.panel2);
             this.tabkhamphukhoa.Location = new System.Drawing.Point(1, 23);
             this.tabkhamphukhoa.Name = "tabkhamphukhoa";
-            this.tabkhamphukhoa.Size = new System.Drawing.Size(866, 484);
+            this.tabkhamphukhoa.Size = new System.Drawing.Size(866, 466);
             this.tabkhamphukhoa.TabStop = true;
             this.tabkhamphukhoa.Text = "Phiếu khám phụ khoa";
             // 
@@ -2235,6 +2237,7 @@
             // 
             this.panel2.AutoScroll = true;
             this.panel2.AutoSize = true;
+            this.panel2.Controls.Add(this.txtPK_Soicotucung);
             this.panel2.Controls.Add(this.label89);
             this.panel2.Controls.Add(this.txtPK_khamnhietdo);
             this.panel2.Controls.Add(this.label70);
@@ -2296,10 +2299,11 @@
             this.panel2.Controls.Add(this.vbLine9);
             this.panel2.Controls.Add(this.vbLine11);
             this.panel2.Controls.Add(this.vbLine12);
+            this.panel2.Controls.Add(this.label90);
             this.panel2.Dock = System.Windows.Forms.DockStyle.Fill;
             this.panel2.Location = new System.Drawing.Point(0, 0);
             this.panel2.Name = "panel2";
-            this.panel2.Size = new System.Drawing.Size(866, 484);
+            this.panel2.Size = new System.Drawing.Size(866, 466);
             this.panel2.TabIndex = 0;
             // 
             // label89
@@ -2358,7 +2362,7 @@
             // label58
             // 
             this.label58.Font = new System.Drawing.Font("Arial", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label58.Location = new System.Drawing.Point(0, 654);
+            this.label58.Location = new System.Drawing.Point(0, 679);
             this.label58.Name = "label58";
             this.label58.Size = new System.Drawing.Size(101, 21);
             this.label58.TabIndex = 547;
@@ -2376,7 +2380,7 @@
             this.txtPK_ngayhen.DropDownCalendar.Name = "";
             this.txtPK_ngayhen.DropDownCalendar.VisualStyle = Janus.Windows.CalendarCombo.VisualStyle.Office2003;
             this.txtPK_ngayhen.Font = new System.Drawing.Font("Arial", 9F);
-            this.txtPK_ngayhen.Location = new System.Drawing.Point(101, 654);
+            this.txtPK_ngayhen.Location = new System.Drawing.Point(101, 679);
             this.txtPK_ngayhen.Name = "txtPK_ngayhen";
             this.txtPK_ngayhen.SecondIncrement = 1;
             this.txtPK_ngayhen.ShowUpDown = true;
@@ -2405,7 +2409,7 @@
             this.txtPK_loikhuyen.FillValueAfterSelect = false;
             this.txtPK_loikhuyen.Font = new System.Drawing.Font("Arial", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.txtPK_loikhuyen.LOAI_DANHMUC = "PPK_KETLUAN_LOIKHUYEN";
-            this.txtPK_loikhuyen.Location = new System.Drawing.Point(101, 627);
+            this.txtPK_loikhuyen.Location = new System.Drawing.Point(101, 652);
             this.txtPK_loikhuyen.MaxHeight = 200;
             this.txtPK_loikhuyen.MinTypedCharacters = 2;
             this.txtPK_loikhuyen.MyCode = "-1";
@@ -2447,7 +2451,7 @@
             this.txtPK_ketluan.FillValueAfterSelect = false;
             this.txtPK_ketluan.Font = new System.Drawing.Font("Arial", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.txtPK_ketluan.LOAI_DANHMUC = "PPK_KETLUAN";
-            this.txtPK_ketluan.Location = new System.Drawing.Point(101, 601);
+            this.txtPK_ketluan.Location = new System.Drawing.Point(101, 626);
             this.txtPK_ketluan.MaxHeight = 200;
             this.txtPK_ketluan.MinTypedCharacters = 2;
             this.txtPK_ketluan.MyCode = "-1";
@@ -2474,7 +2478,7 @@
             // 
             this.label59.Font = new System.Drawing.Font("Arial", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.label59.ForeColor = System.Drawing.Color.Blue;
-            this.label59.Location = new System.Drawing.Point(2, 627);
+            this.label59.Location = new System.Drawing.Point(2, 652);
             this.label59.Name = "label59";
             this.label59.Size = new System.Drawing.Size(97, 21);
             this.label59.TabIndex = 542;
@@ -2485,7 +2489,7 @@
             // 
             this.label60.Font = new System.Drawing.Font("Arial", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.label60.ForeColor = System.Drawing.Color.Blue;
-            this.label60.Location = new System.Drawing.Point(2, 601);
+            this.label60.Location = new System.Drawing.Point(2, 626);
             this.label60.Name = "label60";
             this.label60.Size = new System.Drawing.Size(97, 21);
             this.label60.TabIndex = 543;
@@ -4702,7 +4706,7 @@
             this.cmdlamsach.Font = new System.Drawing.Font("Arial", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.cmdlamsach.Image = ((System.Drawing.Image)(resources.GetObject("cmdlamsach.Image")));
             this.cmdlamsach.ImageSize = new System.Drawing.Size(18, 18);
-            this.cmdlamsach.Location = new System.Drawing.Point(450, 13);
+            this.cmdlamsach.Location = new System.Drawing.Point(450, 28);
             this.cmdlamsach.Name = "cmdlamsach";
             this.cmdlamsach.Size = new System.Drawing.Size(97, 34);
             this.cmdlamsach.TabIndex = 2;
@@ -4716,7 +4720,7 @@
             this.cmdExit.Font = new System.Drawing.Font("Arial", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.cmdExit.Image = ((System.Drawing.Image)(resources.GetObject("cmdExit.Image")));
             this.cmdExit.ImageSize = new System.Drawing.Size(24, 24);
-            this.cmdExit.Location = new System.Drawing.Point(556, 13);
+            this.cmdExit.Location = new System.Drawing.Point(556, 28);
             this.cmdExit.Name = "cmdExit";
             this.cmdExit.Size = new System.Drawing.Size(97, 34);
             this.cmdExit.TabIndex = 3;
@@ -4731,7 +4735,7 @@
             this.cmdInPhieu.Font = new System.Drawing.Font("Arial", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.cmdInPhieu.Image = ((System.Drawing.Image)(resources.GetObject("cmdInPhieu.Image")));
             this.cmdInPhieu.ImageSize = new System.Drawing.Size(20, 20);
-            this.cmdInPhieu.Location = new System.Drawing.Point(238, 13);
+            this.cmdInPhieu.Location = new System.Drawing.Point(238, 28);
             this.cmdInPhieu.Name = "cmdInPhieu";
             this.cmdInPhieu.Size = new System.Drawing.Size(97, 34);
             this.cmdInPhieu.TabIndex = 1;
@@ -4746,7 +4750,7 @@
             this.cmdSave.Font = new System.Drawing.Font("Arial", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.cmdSave.Image = ((System.Drawing.Image)(resources.GetObject("cmdSave.Image")));
             this.cmdSave.ImageSize = new System.Drawing.Size(20, 20);
-            this.cmdSave.Location = new System.Drawing.Point(344, 13);
+            this.cmdSave.Location = new System.Drawing.Point(344, 28);
             this.cmdSave.Name = "cmdSave";
             this.cmdSave.Size = new System.Drawing.Size(97, 34);
             this.cmdSave.TabIndex = 0;
@@ -4754,6 +4758,59 @@
             this.cmdSave.ToolTipText = "Lưu lại thông tin trên lưới thông tin dịch vụ";
             this.cmdSave.VisualStyle = Janus.Windows.UI.VisualStyle.Office2003;
             this.cmdSave.Click += new System.EventHandler(this.cmdSave_Click);
+            // 
+            // txtPK_Soicotucung
+            // 
+            this.txtPK_Soicotucung._backcolor = System.Drawing.Color.WhiteSmoke;
+            this.txtPK_Soicotucung._Font = new System.Drawing.Font("Arial", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.txtPK_Soicotucung._TextAlign = System.Windows.Forms.HorizontalAlignment.Left;
+            this.txtPK_Soicotucung.AddValues = true;
+            this.txtPK_Soicotucung.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
+            | System.Windows.Forms.AnchorStyles.Right)));
+            this.txtPK_Soicotucung.AutoCompleteList = ((System.Collections.Generic.List<string>)(resources.GetObject("txtPK_Soicotucung.AutoCompleteList")));
+            this.txtPK_Soicotucung.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.txtPK_Soicotucung.CaseSensitive = false;
+            this.txtPK_Soicotucung.CompareNoID = true;
+            this.txtPK_Soicotucung.DefaultCode = "-1";
+            this.txtPK_Soicotucung.DefaultID = "-1";
+            this.txtPK_Soicotucung.Drug_ID = null;
+            this.txtPK_Soicotucung.ExtraWidth = 0;
+            this.txtPK_Soicotucung.FillValueAfterSelect = false;
+            this.txtPK_Soicotucung.Font = new System.Drawing.Font("Arial", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.txtPK_Soicotucung.LOAI_DANHMUC = "PPK_KETQUA_SOICTC";
+            this.txtPK_Soicotucung.Location = new System.Drawing.Point(101, 600);
+            this.txtPK_Soicotucung.MaxHeight = 200;
+            this.txtPK_Soicotucung.MinTypedCharacters = 2;
+            this.txtPK_Soicotucung.MyCode = "-1";
+            this.txtPK_Soicotucung.MyID = "-1";
+            this.txtPK_Soicotucung.Name = "txtPK_Soicotucung";
+            this.txtPK_Soicotucung.RaiseEvent = false;
+            this.txtPK_Soicotucung.RaiseEventEnter = false;
+            this.txtPK_Soicotucung.RaiseEventEnterWhenEmpty = false;
+            this.txtPK_Soicotucung.SelectedIndex = -1;
+            this.txtPK_Soicotucung.Size = new System.Drawing.Size(728, 21);
+            this.txtPK_Soicotucung.splitChar = '@';
+            this.txtPK_Soicotucung.splitCharIDAndCode = '#';
+            this.txtPK_Soicotucung.TabIndex = 553;
+            this.txtPK_Soicotucung.TakeCode = false;
+            this.txtPK_Soicotucung.txtMyCode = null;
+            this.txtPK_Soicotucung.txtMyCode_Edit = null;
+            this.txtPK_Soicotucung.txtMyID = null;
+            this.txtPK_Soicotucung.txtMyID_Edit = null;
+            this.txtPK_Soicotucung.txtMyName = null;
+            this.txtPK_Soicotucung.txtMyName_Edit = null;
+            this.txtPK_Soicotucung.txtNext = null;
+            // 
+            // label90
+            // 
+            this.label90.Font = new System.Drawing.Font("Arial", 9F);
+            this.label90.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(64)))), ((int)(((byte)(0)))), ((int)(((byte)(64)))));
+            this.label90.Location = new System.Drawing.Point(-8, 600);
+            this.label90.Name = "label90";
+            this.label90.Size = new System.Drawing.Size(110, 21);
+            this.label90.TabIndex = 554;
+            this.label90.Text = "3.Soi cổ tử cung:";
+            this.label90.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
             // 
             // frm_phieukham_chuyenkhoasan
             // 
@@ -5022,5 +5079,7 @@
         private HIS.UCs.AutoCompleteTextbox_Danhmucchung txttiensusankhoa_nam;
         private HIS.UCs.AutoCompleteTextbox_Danhmucchung txtPK_kinhcuoicung;
         private System.Windows.Forms.Label label89;
+        private HIS.UCs.AutoCompleteTextbox_Danhmucchung txtPK_Soicotucung;
+        private System.Windows.Forms.Label label90;
     }
 }

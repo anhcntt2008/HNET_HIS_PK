@@ -171,7 +171,8 @@ D:\Personal\SEAM.HIS\HISLink\newLib\obj\Debug\VNS.Libs.dll
 D:\Personal\SEAM.HIS\HISLink\newLib\obj\Debug\VNS.Libs.pdb
 D:\Personal\SEAM.HIS\HISLink\newLib\obj\Debug\newLib.Frm_Language_Control.resources
 D:\Personal\SEAM.HIS\HISLink\newLib\obj\Debug\newLib.csproj.AssemblyReference.cache
-D:\Personal\HNET.HIS\HISLink\HNET_HIS_PK\newLib\obj\Debug\newLib.csproj.AssemblyReference.cache
+D:\Personal\HNET.HIS\HISLink\Running\VNS.Libs.dll
+D:\Personal\HNET.HIS\HISLink\Running\VNS.Libs.pdb
 D:\Personal\HNET.HIS\HISLink\HNET_HIS_PK\newLib\obj\Debug\VNS.Libs.frmPrintPreview.resources
 D:\Personal\HNET.HIS\HISLink\HNET_HIS_PK\newLib\obj\Debug\newLib.Frm_Language_Control.resources
 D:\Personal\HNET.HIS\HISLink\HNET_HIS_PK\newLib\obj\Debug\VNS.Libs.ReportTitle.resources
@@ -182,9 +183,8 @@ D:\Personal\HNET.HIS\HISLink\HNET_HIS_PK\newLib\obj\Debug\VNS.Libs.frm_SysUsers.
 D:\Personal\HNET.HIS\HISLink\HNET_HIS_PK\newLib\obj\Debug\newLib.Properties.Resources.resources
 D:\Personal\HNET.HIS\HISLink\HNET_HIS_PK\newLib\obj\Debug\newLib.csproj.GenerateResource.cache
 D:\Personal\HNET.HIS\HISLink\HNET_HIS_PK\newLib\obj\Debug\VNS.Libs.dll.licenses
+D:\Personal\HNET.HIS\HISLink\HNET_HIS_PK\newLib\obj\Debug\newLib.csproj.CoreCompileInputs.cache
+D:\Personal\HNET.HIS\HISLink\HNET_HIS_PK\newLib\obj\Debug\newLib.csproj.CopyComplete
 D:\Personal\HNET.HIS\HISLink\HNET_HIS_PK\newLib\obj\Debug\VNS.Libs.dll
 D:\Personal\HNET.HIS\HISLink\HNET_HIS_PK\newLib\obj\Debug\VNS.Libs.pdb
-D:\Personal\HNET.HIS\HISLink\HNET_HIS_PK\newLib\obj\Debug\newLib.csproj.CoreCompileInputs.cache
-D:\Personal\HNET.HIS\HISLink\Running\VNS.Libs.dll
-D:\Personal\HNET.HIS\HISLink\Running\VNS.Libs.pdb
-D:\Personal\HNET.HIS\HISLink\HNET_HIS_PK\newLib\obj\Debug\newLib.csproj.CopyComplete
+D:\Personal\HNET.HIS\HISLink\HNET_HIS_PK\newLib\obj\Debug\newLib.csproj.AssemblyReference.cache

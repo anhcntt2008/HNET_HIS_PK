@@ -108,6 +108,14 @@
       <SpecificVersion>False</SpecificVersion>
       <HintPath>..\Running\NLog.dll</HintPath>
     </Reference>
+    <Reference Include="PdfSharp, Version=1.50.5147.0, Culture=neutral, PublicKeyToken=f94615aa0424f9eb, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\Running\PdfSharp.dll</HintPath>
+    </Reference>
+    <Reference Include="PdfSharp.Charting, Version=1.50.5147.0, Culture=neutral, PublicKeyToken=f94615aa0424f9eb, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\Running\PdfSharp.Charting.dll</HintPath>
+    </Reference>
     <Reference Include="PresentationCore" />
     <Reference Include="PresentationFramework" />
     <Reference Include="RicherTextBox, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
@@ -1074,6 +1082,18 @@
     </Compile>
     <Compile Include="Forms\Dungchung\frm_QlyLsuthaydoiDoituongKCB.Designer.cs">
       <DependentUpon>frm_QlyLsuthaydoiDoituongKCB.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\Dungchung\frm_themmoi_phieu.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\Dungchung\frm_themmoi_phieu.Designer.cs">
+      <DependentUpon>frm_themmoi_phieu.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\Dungchung\UCs\Uc_ThongtinFile.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Forms\Dungchung\UCs\Uc_ThongtinFile.Designer.cs">
+      <DependentUpon>Uc_ThongtinFile.cs</DependentUpon>
     </Compile>
     <Compile Include="Forms\Dungchung\UCs\Uc_phieukham_chuyenkhoasan.cs">
       <SubType>UserControl</SubType>
@@ -2587,6 +2607,12 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Forms\Dungchung\frm_QlyLsuthaydoiDoituongKCB.resx">
       <DependentUpon>frm_QlyLsuthaydoiDoituongKCB.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Forms\Dungchung\frm_themmoi_phieu.resx">
+      <DependentUpon>frm_themmoi_phieu.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Forms\Dungchung\UCs\Uc_ThongtinFile.resx">
+      <DependentUpon>Uc_ThongtinFile.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="Forms\Dungchung\UCs\Uc_phieukham_chuyenkhoasan.resx">
       <DependentUpon>Uc_phieukham_chuyenkhoasan.cs</DependentUpon>

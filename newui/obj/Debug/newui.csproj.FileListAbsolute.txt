@@ -674,7 +674,6 @@ D:\Personal\HNET.HIS\HISLink\newui\obj\Debug\newui.csproj.CoreCompileInputs.cach
 D:\Personal\HNET.HIS\HISLink\newui\obj\Debug\newui.csproj.CopyComplete
 D:\Personal\HNET.HIS\HISLink\newui\obj\Debug\VNS.HIS.UI.dll
 D:\Personal\HNET.HIS\HISLink\newui\obj\Debug\VNS.HIS.UI.pdb
-D:\Personal\HNET.HIS\HISLink\HNET_HIS_PK\newui\obj\Debug\newui.csproj.AssemblyReference.cache
 D:\Personal\HNET.HIS\HISLink\HNET_HIS_PK\newui\obj\Debug\VNS.HIS.UI.Baocao.frm_baocaohuytien.resources
 D:\Personal\HNET.HIS\HISLink\HNET_HIS_PK\newui\obj\Debug\VNS.HIS.UI.Baocao.frm_baocaotonghop_chiphibenhvien.resources
 D:\Personal\HNET.HIS\HISLink\HNET_HIS_PK\newui\obj\Debug\VNS.HIS.UI.Baocao.frm_baocaotamung_hoanung.resources
@@ -1013,3 +1012,5 @@ D:\Personal\HNET.HIS\HISLink\Running\VNS.HIS.UI.dll
 D:\Personal\HNET.HIS\HISLink\Running\VNS.HIS.UI.pdb
 D:\Personal\HNET.HIS\HISLink\HNET_HIS_PK\newui\obj\Debug\newui.csproj.CopyComplete
 D:\Personal\HNET.HIS\HISLink\HNET_HIS_PK\newui\obj\Debug\VNS.HIS.UI.HinhAnh.ucThumbFile.resources
+D:\Personal\HNET.HIS\HISLink\HNET_HIS_PK\newui\obj\Debug\VNS.HIS.UI.Forms.Dungchung.UCs.Uc_ThongtinFile.resources
+D:\Personal\HNET.HIS\HISLink\HNET_HIS_PK\newui\obj\Debug\VNS.HIS.UI.Forms.Dungchung.frm_themmoi_phieu.resources

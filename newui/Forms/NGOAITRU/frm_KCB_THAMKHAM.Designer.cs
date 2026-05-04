@@ -356,6 +356,7 @@
             this.ctxDelVTTH = new System.Windows.Forms.ContextMenuStrip(this.components);
             this.mnuDelVTTH = new System.Windows.Forms.ToolStripMenuItem();
             this.timer1 = new System.Windows.Forms.Timer(this.components);
+            this.uiTabThongtinFile = new Janus.Windows.UI.Tab.UITabPage();
             ((System.ComponentModel.ISupportInitialize)(this.grpSearch)).BeginInit();
             this.grpSearch.SuspendLayout();
             this.ctxDelCLS.SuspendLayout();
@@ -2210,7 +2211,8 @@
             this.tabthongtinkham.TabPages.AddRange(new Janus.Windows.UI.Tab.UITabPage[] {
             this.uiTabPage3,
             this.tabthongtindiung,
-            this.uiTabPage6});
+            this.uiTabPage6,
+            this.uiTabThongtinFile});
             this.tabthongtinkham.VisualStyle = Janus.Windows.UI.Tab.TabVisualStyle.Office2007;
             this.tabthongtinkham.SelectedTabChanged += new Janus.Windows.UI.Tab.TabEventHandler(this.tabthongtinkham_SelectedTabChanged);
             // 
@@ -3327,7 +3329,7 @@
             // 
             this.tabthongtindiung.Location = new System.Drawing.Point(1, 23);
             this.tabthongtindiung.Name = "tabthongtindiung";
-            this.tabthongtindiung.Size = new System.Drawing.Size(917, 506);
+            this.tabthongtindiung.Size = new System.Drawing.Size(917, 458);
             this.tabthongtindiung.TabStop = true;
             this.tabthongtindiung.Text = "Thông tin tiền sử dị ứng thuốc";
             // 
@@ -3335,7 +3337,7 @@
             // 
             this.uiTabPage6.Location = new System.Drawing.Point(1, 23);
             this.uiTabPage6.Name = "uiTabPage6";
-            this.uiTabPage6.Size = new System.Drawing.Size(917, 506);
+            this.uiTabPage6.Size = new System.Drawing.Size(917, 458);
             this.uiTabPage6.TabStop = true;
             this.uiTabPage6.Text = "Thông tin khám chuyên khoa";
             // 
@@ -3829,7 +3831,7 @@
             this.uiTabPage1.Controls.Add(this.panel2);
             this.uiTabPage1.Location = new System.Drawing.Point(1, 24);
             this.uiTabPage1.Name = "uiTabPage1";
-            this.uiTabPage1.Size = new System.Drawing.Size(919, 463);
+            this.uiTabPage1.Size = new System.Drawing.Size(919, 482);
             this.uiTabPage1.TabStop = true;
             this.uiTabPage1.Text = "Cấu hình";
             // 
@@ -3854,7 +3856,7 @@
             this.panel2.Dock = System.Windows.Forms.DockStyle.Fill;
             this.panel2.Location = new System.Drawing.Point(0, 0);
             this.panel2.Name = "panel2";
-            this.panel2.Size = new System.Drawing.Size(919, 463);
+            this.panel2.Size = new System.Drawing.Size(919, 482);
             this.panel2.TabIndex = 25;
             // 
             // cboLaserPrinters
@@ -4776,6 +4778,14 @@
             // 
             this.timer1.Interval = 500;
             // 
+            // uiTabThongtinFile
+            // 
+            this.uiTabThongtinFile.Location = new System.Drawing.Point(1, 23);
+            this.uiTabThongtinFile.Name = "uiTabThongtinFile";
+            this.uiTabThongtinFile.Size = new System.Drawing.Size(917, 458);
+            this.uiTabThongtinFile.TabStop = true;
+            this.uiTabThongtinFile.Text = "Thông tin File ";
+            // 
             // frm_KCB_THAMKHAM
             // 
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.None;
@@ -5158,5 +5168,6 @@
         internal System.Windows.Forms.Label label25;
         private System.Windows.Forms.Label label5;
         private VNS.UCs.VBLine vbLine4;
+        private Janus.Windows.UI.Tab.UITabPage uiTabThongtinFile;
     }
 }

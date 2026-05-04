@@ -3474,6 +3474,18 @@ namespace VNS.HIS.DAL{
         }
         
         /// <summary>
+        /// Creates an object wrapper for the emr_laydanhsachphieu_theoloaibaocao Procedure
+        /// </summary>
+        public static StoredProcedure EmrLaydanhsachphieuTheoloaibaocao(string manhom)
+        {
+            SubSonic.StoredProcedure sp = new SubSonic.StoredProcedure("emr_laydanhsachphieu_theoloaibaocao", DataService.GetInstance("ORM"), "dbo");
+        	
+            sp.Command.AddParameter("@ma_nhom", manhom, DbType.String, null, null);
+        	
+            return sp;
+        }
+        
+        /// <summary>
         /// Creates an object wrapper for the file_laythongtin_file Procedure
         /// </summary>
         public static StoredProcedure FileLaythongtinFile(string maluotkham, string reportcode, string reportname, string sophieu)
@@ -9495,6 +9507,28 @@ namespace VNS.HIS.DAL{
             SubSonic.StoredProcedure sp = new SubSonic.StoredProcedure("sp_KCB_Laydulieu_ChitietDonthuoc", DataService.GetInstance("ORM"), "dbo");
         	
             sp.Command.AddParameter("@id_chitietdonthuoc", idchitietdonthuoc, DbType.Int64, 0, 19);
+        	
+            return sp;
+        }
+        
+        /// <summary>
+        /// Creates an object wrapper for the sp_KCB_laythongtin_file Procedure
+        /// </summary>
+        public static StoredProcedure SpKcbLaythongtinFile(string maluotkham, int? idbenhnhan, int? idfile, int? daky, int? trangthai, string loaiphieu)
+        {
+            SubSonic.StoredProcedure sp = new SubSonic.StoredProcedure("sp_KCB_laythongtin_file", DataService.GetInstance("ORM"), "dbo");
+        	
+            sp.Command.AddParameter("@ma_luotkham", maluotkham, DbType.String, null, null);
+        	
+            sp.Command.AddParameter("@id_benhnhan", idbenhnhan, DbType.Int32, 0, 10);
+        	
+            sp.Command.AddParameter("@id_file", idfile, DbType.Int32, 0, 10);
+        	
+            sp.Command.AddParameter("@da_ky", daky, DbType.Int32, 0, 10);
+        	
+            sp.Command.AddParameter("@trang_thai", trangthai, DbType.Int32, 0, 10);
+        	
+            sp.Command.AddParameter("@loai_phieu", loaiphieu, DbType.String, null, null);
         	
             return sp;
         }

@@ -128,6 +128,7 @@ namespace VNS.HIS.UI.Forms.Dungchung
             txtPK_loikhuyen._OnShowData+=txtPK_loikhuyen__OnShowData; 
             txtPK_ketquasieuam._OnShowData+=txtPK_ketquasieuam__OnShowData;
             txtPK_ketquaxetnghiem._OnShowData+=txtPK_ketquaxetnghiem__OnShowData;
+            txtPK_Soicotucung._OnShowData += txtPK_Soicotucung__OnShowData;
 
 
             txtTQ_lydo._OnShowData+=txtTQ_lydo__OnShowData;
@@ -235,6 +236,18 @@ namespace VNS.HIS.UI.Forms.Dungchung
                 txtPK_ketquaxetnghiem.Init();
                 txtPK_ketquaxetnghiem.SetCode(oldCode);
                 txtPK_ketquaxetnghiem.Focus();
+            }
+        }
+        void txtPK_Soicotucung__OnShowData()
+        {
+            DMUC_DCHUNG dmucDchung = new DMUC_DCHUNG(txtPK_Soicotucung.LOAI_DANHMUC);
+            dmucDchung.ShowDialog();
+            if (!dmucDchung.m_blnCancel)
+            {
+                string oldCode = txtPK_Soicotucung.myCode;
+                txtPK_Soicotucung.Init();
+                txtPK_Soicotucung.SetCode(oldCode);
+                txtPK_Soicotucung.Focus();
             }
         }
 
@@ -1035,6 +1048,7 @@ namespace VNS.HIS.UI.Forms.Dungchung
                     txtPK_khamcoquankhac._Text = Utility.sDbnull(objPhieukham.KhamCoquankhac);
                     txtPK_ketquasieuam._Text = Utility.sDbnull(objPhieukham.KetquaSieuam);
                     txtPK_ketquaxetnghiem._Text = Utility.sDbnull(objPhieukham.KetquaXetnghiem);
+                    txtPK_Soicotucung._Text = Utility.sDbnull(objPhieukham.KetquaSoicotucung);
                     txtPK_ketluan._Text = Utility.sDbnull(objPhieukham.KetLuan);
                     txtPK_loikhuyen._Text = Utility.sDbnull(objPhieukham.KetluanLoikhuyen);
                     txtPK_ngayhen.Value = Convert.ToDateTime(objPhieukham.KetluanNgaytaikham);
@@ -1066,6 +1080,7 @@ namespace VNS.HIS.UI.Forms.Dungchung
                     txtPK_khamcoquankhac.Init();
                     txtPK_ketquasieuam.Init();
                     txtPK_ketquaxetnghiem.Init();
+                    txtPK_Soicotucung.Init();
                     txtPK_ketluan.Init();
                     txtPK_loikhuyen.Init();
                     txtPK_ngayhen.Value = globalVariables.SysDate;
@@ -1130,6 +1145,7 @@ namespace VNS.HIS.UI.Forms.Dungchung
             txtPK_khamcoquankhac.Init();
             txtPK_ketquasieuam.Init();
             txtPK_ketquaxetnghiem.Init();
+            txtPK_Soicotucung.Init();
             txtPK_ketluan.Init();
             txtPK_loikhuyen.Init();
   
@@ -1230,7 +1246,8 @@ namespace VNS.HIS.UI.Forms.Dungchung
             objPhieukham.KhamTimthai = txtkham_timthai.Text;
             objPhieukham.KhamTuoithai = txtkham_tuoithai.Text;
             objPhieukham.KhamNgoithai = txtkham_ngoithai.Text;
-            objPhieukham.KhamCoquankhac = txtkham_coquankhac.Text;
+            objPhieukham.KhamCoquankhac = txtkham_coquankhac.Text; 
+
             objPhieukham.KetquaSieuam = txtketqua_sieuam.Text;
             objPhieukham.KetquaDusinh = txtketqua_dusinh.Text;
             objPhieukham.KetquaXetnghiem = txtketqua_xetnghiem.Text;
@@ -1293,6 +1310,7 @@ namespace VNS.HIS.UI.Forms.Dungchung
             objPhieukham.KhamCoquankhac = txtPK_khamcoquankhac.Text;
             objPhieukham.KetquaSieuam = txtPK_ketquasieuam.Text;
             objPhieukham.KetquaXetnghiem = txtPK_ketquaxetnghiem.Text;
+            objPhieukham.KetquaSoicotucung = txtPK_Soicotucung.Text;
             objPhieukham.KetLuan = txtPK_ketluan.Text;
             objPhieukham.KetluanLoikhuyen = txtPK_loikhuyen.Text;
             objPhieukham.KetluanNgaytaikham = txtPK_ngayhen.Value;

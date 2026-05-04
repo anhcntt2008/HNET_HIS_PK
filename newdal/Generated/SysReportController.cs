@@ -80,7 +80,7 @@ namespace VNS.HIS.DAL
 	    /// Inserts a record, can be used with the Object Data Source
 	    /// </summary>
         [DataObjectMethod(DataObjectMethodType.Insert, true)]
-	    public void Insert(string MaBaocao,string MaNhom,string TieuDe,string FileRieng,string FileChuan,string MoTa,short? PrintNumber,string NguoiTao,DateTime? NgayTao,string NguoiSua,DateTime? NgaySua,byte? IsSign)
+	    public void Insert(string MaBaocao,string MaNhom,string TieuDe,string FileRieng,string FileChuan,string MoTa,short? PrintNumber,string NguoiTao,DateTime? NgayTao,string NguoiSua,DateTime? NgaySua,byte? IsSign,byte? IsEMR,byte? LoaiBaocao,byte? IsSigntoEmr)
 	    {
 		    SysReport item = new SysReport();
 		    
@@ -108,6 +108,12 @@ namespace VNS.HIS.DAL
             
             item.IsSign = IsSign;
             
+            item.IsEMR = IsEMR;
+            
+            item.LoaiBaocao = LoaiBaocao;
+            
+            item.IsSigntoEmr = IsSigntoEmr;
+            
 	    
 		    item.Save(UserName);
 	    }
@@ -116,7 +122,7 @@ namespace VNS.HIS.DAL
 	    /// Updates a record, can be used with the Object Data Source
 	    /// </summary>
         [DataObjectMethod(DataObjectMethodType.Update, true)]
-	    public void Update(string MaBaocao,string MaNhom,string TieuDe,string FileRieng,string FileChuan,string MoTa,short? PrintNumber,string NguoiTao,DateTime? NgayTao,string NguoiSua,DateTime? NgaySua,byte? IsSign)
+	    public void Update(string MaBaocao,string MaNhom,string TieuDe,string FileRieng,string FileChuan,string MoTa,short? PrintNumber,string NguoiTao,DateTime? NgayTao,string NguoiSua,DateTime? NgaySua,byte? IsSign,byte? IsEMR,byte? LoaiBaocao,byte? IsSigntoEmr)
 	    {
 		    SysReport item = new SysReport();
 	        item.MarkOld();
@@ -145,6 +151,12 @@ namespace VNS.HIS.DAL
 			item.NgaySua = NgaySua;
 				
 			item.IsSign = IsSign;
+				
+			item.IsEMR = IsEMR;
+				
+			item.LoaiBaocao = LoaiBaocao;
+				
+			item.IsSigntoEmr = IsSigntoEmr;
 				
 	        item.Save(UserName);
 	    }

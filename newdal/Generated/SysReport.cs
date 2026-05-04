@@ -284,6 +284,48 @@ namespace VNS.HIS.DAL
 				colvarIsSign.ForeignKeyTableName = "";
 				schema.Columns.Add(colvarIsSign);
 				
+				TableSchema.TableColumn colvarIsEMR = new TableSchema.TableColumn(schema);
+				colvarIsEMR.ColumnName = "isEMR";
+				colvarIsEMR.DataType = DbType.Byte;
+				colvarIsEMR.MaxLength = 0;
+				colvarIsEMR.AutoIncrement = false;
+				colvarIsEMR.IsNullable = true;
+				colvarIsEMR.IsPrimaryKey = false;
+				colvarIsEMR.IsForeignKey = false;
+				colvarIsEMR.IsReadOnly = false;
+				
+						colvarIsEMR.DefaultSetting = @"((0))";
+				colvarIsEMR.ForeignKeyTableName = "";
+				schema.Columns.Add(colvarIsEMR);
+				
+				TableSchema.TableColumn colvarLoaiBaocao = new TableSchema.TableColumn(schema);
+				colvarLoaiBaocao.ColumnName = "loai_baocao";
+				colvarLoaiBaocao.DataType = DbType.Byte;
+				colvarLoaiBaocao.MaxLength = 0;
+				colvarLoaiBaocao.AutoIncrement = false;
+				colvarLoaiBaocao.IsNullable = true;
+				colvarLoaiBaocao.IsPrimaryKey = false;
+				colvarLoaiBaocao.IsForeignKey = false;
+				colvarLoaiBaocao.IsReadOnly = false;
+				
+						colvarLoaiBaocao.DefaultSetting = @"((0))";
+				colvarLoaiBaocao.ForeignKeyTableName = "";
+				schema.Columns.Add(colvarLoaiBaocao);
+				
+				TableSchema.TableColumn colvarIsSigntoEmr = new TableSchema.TableColumn(schema);
+				colvarIsSigntoEmr.ColumnName = "isSigntoEmr";
+				colvarIsSigntoEmr.DataType = DbType.Byte;
+				colvarIsSigntoEmr.MaxLength = 0;
+				colvarIsSigntoEmr.AutoIncrement = false;
+				colvarIsSigntoEmr.IsNullable = true;
+				colvarIsSigntoEmr.IsPrimaryKey = false;
+				colvarIsSigntoEmr.IsForeignKey = false;
+				colvarIsSigntoEmr.IsReadOnly = false;
+				
+						colvarIsSigntoEmr.DefaultSetting = @"((0))";
+				colvarIsSigntoEmr.ForeignKeyTableName = "";
+				schema.Columns.Add(colvarIsSigntoEmr);
+				
 				BaseSchema = schema;
 				//add this schema to the provider
 				//so we can query it later
@@ -389,6 +431,30 @@ namespace VNS.HIS.DAL
 			get { return GetColumnValue<byte?>(Columns.IsSign); }
 			set { SetColumnValue(Columns.IsSign, value); }
 		}
+		  
+		[XmlAttribute("IsEMR")]
+		[Bindable(true)]
+		public byte? IsEMR 
+		{
+			get { return GetColumnValue<byte?>(Columns.IsEMR); }
+			set { SetColumnValue(Columns.IsEMR, value); }
+		}
+		  
+		[XmlAttribute("LoaiBaocao")]
+		[Bindable(true)]
+		public byte? LoaiBaocao 
+		{
+			get { return GetColumnValue<byte?>(Columns.LoaiBaocao); }
+			set { SetColumnValue(Columns.LoaiBaocao, value); }
+		}
+		  
+		[XmlAttribute("IsSigntoEmr")]
+		[Bindable(true)]
+		public byte? IsSigntoEmr 
+		{
+			get { return GetColumnValue<byte?>(Columns.IsSigntoEmr); }
+			set { SetColumnValue(Columns.IsSigntoEmr, value); }
+		}
 		
 		#endregion
 		
@@ -409,7 +475,7 @@ namespace VNS.HIS.DAL
 		/// <summary>
 		/// Inserts a record, can be used with the Object Data Source
 		/// </summary>
-		public static void Insert(string varMaBaocao,string varMaNhom,string varTieuDe,string varFileRieng,string varFileChuan,string varMoTa,short? varPrintNumber,string varNguoiTao,DateTime? varNgayTao,string varNguoiSua,DateTime? varNgaySua,byte? varIsSign)
+		public static void Insert(string varMaBaocao,string varMaNhom,string varTieuDe,string varFileRieng,string varFileChuan,string varMoTa,short? varPrintNumber,string varNguoiTao,DateTime? varNgayTao,string varNguoiSua,DateTime? varNgaySua,byte? varIsSign,byte? varIsEMR,byte? varLoaiBaocao,byte? varIsSigntoEmr)
 		{
 			SysReport item = new SysReport();
 			
@@ -437,6 +503,12 @@ namespace VNS.HIS.DAL
 			
 			item.IsSign = varIsSign;
 			
+			item.IsEMR = varIsEMR;
+			
+			item.LoaiBaocao = varLoaiBaocao;
+			
+			item.IsSigntoEmr = varIsSigntoEmr;
+			
 		
 			if (System.Web.HttpContext.Current != null)
 				item.Save(System.Web.HttpContext.Current.User.Identity.Name);
@@ -447,7 +519,7 @@ namespace VNS.HIS.DAL
 		/// <summary>
 		/// Updates a record, can be used with the Object Data Source
 		/// </summary>
-		public static void Update(string varMaBaocao,string varMaNhom,string varTieuDe,string varFileRieng,string varFileChuan,string varMoTa,short? varPrintNumber,string varNguoiTao,DateTime? varNgayTao,string varNguoiSua,DateTime? varNgaySua,byte? varIsSign)
+		public static void Update(string varMaBaocao,string varMaNhom,string varTieuDe,string varFileRieng,string varFileChuan,string varMoTa,short? varPrintNumber,string varNguoiTao,DateTime? varNgayTao,string varNguoiSua,DateTime? varNgaySua,byte? varIsSign,byte? varIsEMR,byte? varLoaiBaocao,byte? varIsSigntoEmr)
 		{
 			SysReport item = new SysReport();
 			
@@ -474,6 +546,12 @@ namespace VNS.HIS.DAL
 				item.NgaySua = varNgaySua;
 			
 				item.IsSign = varIsSign;
+			
+				item.IsEMR = varIsEMR;
+			
+				item.LoaiBaocao = varLoaiBaocao;
+			
+				item.IsSigntoEmr = varIsSigntoEmr;
 			
 			item.IsNew = false;
 			if (System.Web.HttpContext.Current != null)
@@ -572,6 +650,27 @@ namespace VNS.HIS.DAL
         
         
         
+        public static TableSchema.TableColumn IsEMRColumn
+        {
+            get { return Schema.Columns[12]; }
+        }
+        
+        
+        
+        public static TableSchema.TableColumn LoaiBaocaoColumn
+        {
+            get { return Schema.Columns[13]; }
+        }
+        
+        
+        
+        public static TableSchema.TableColumn IsSigntoEmrColumn
+        {
+            get { return Schema.Columns[14]; }
+        }
+        
+        
+        
         #endregion
 		#region Columns Struct
 		public struct Columns
@@ -588,6 +687,9 @@ namespace VNS.HIS.DAL
 			 public static string NguoiSua = @"nguoi_sua";
 			 public static string NgaySua = @"ngay_sua";
 			 public static string IsSign = @"isSign";
+			 public static string IsEMR = @"isEMR";
+			 public static string LoaiBaocao = @"loai_baocao";
+			 public static string IsSigntoEmr = @"isSigntoEmr";
 						
 		}
 		#endregion

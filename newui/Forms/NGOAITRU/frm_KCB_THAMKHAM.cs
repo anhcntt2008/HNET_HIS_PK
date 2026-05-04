@@ -2255,11 +2255,14 @@ namespace VNS.HIS.UI.NGOAITRU
                 {
                     Utility.ShowMsg(eMessage, "Cảnh báo", MessageBoxIcon.Warning);
                 }
-                if (objBenhnhan != null)
+                if (objBenhnhan != null && objLuotkham != null)
                 {
                     Uc_thongtin_diung ucDiUng = new Uc_thongtin_diung(objBenhnhan) { Dock = DockStyle.Fill, Visible = true, };
                     tabthongtindiung.Controls.Clear();
-                    tabthongtindiung.Controls.Add(ucDiUng);  
+                    tabthongtindiung.Controls.Add(ucDiUng);
+                    Uc_ThongtinFile ucFile = new Uc_ThongtinFile(objLuotkham) { Dock = DockStyle.Fill, Visible = true, };
+                    uiTabThongtinFile.Controls.Clear();
+                    uiTabThongtinFile.Controls.Add(ucFile);
                 }
                 GetThongtinNgayYlenh();
             }

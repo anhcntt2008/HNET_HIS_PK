@@ -1731,29 +1731,54 @@ namespace VNS.Libs
                     string realName = "";
 
                     DataRow[] arrXaPhuong = dtData.Select("ma_cha='" + Utility.sDbnull(dr[DmucDiachinh.Columns.MaDiachinh], "") + "'");
-                    foreach (DataRow drXP in arrXaPhuong)
+                    if (arrXaPhuong.Any())
                     {
+                        foreach (DataRow drXP in arrXaPhuong)
+                        {
+                            drShortcut = globalVariables.dtAutocompleteAddress.NewRow();
+                            realName = "";
+                            _Value = drXP[DmucDiachinh.Columns.TenDiachinh] + ", ";
+                            _ComparedValue = drXP[DmucDiachinh.Columns.TenDiachinh] + ", ";
+                            _ComparedValue += Utility.Bodau(Utility.sDbnull(drXP[DmucDiachinh.Columns.TenDiachinh], "")) + ", ";
+                            drShortcut["ShortCutXP"] = drXP["mota_them"].ToString().Trim();
+
+                            _Value += dr[DmucDiachinh.Columns.TenDiachinh].ToString();
+                            _ComparedValue = dr[DmucDiachinh.Columns.TenDiachinh] + ", ";
+                            _ComparedValue += Utility.Bodau(Utility.sDbnull(dr[DmucDiachinh.Columns.TenDiachinh], "")) + ", ";
+                            drShortcut["ShortCutTP"] = dr["mota_them"].ToString().Trim();
+                            //Ghép chuỗi
+
+                            drShortcut["ComparedValue"] = _ComparedValue.Replace("Không Xác định,", "");
+                            drShortcut["Value"] = _Value.Replace("Không Xác định,", "");
+                            drShortcut["ma_tinh"] = dr["ma_code"].ToString().Trim();
+                            drShortcut["ma_huyen"] = "";
+                            drShortcut["ma_xa"] = drXP["ma_code"].ToString().Trim();
+                            globalVariables.dtAutocompleteAddress.Rows.Add(drShortcut);
+
+                        }
+                    } 
+                    else
+                    {
+
+
                         drShortcut = globalVariables.dtAutocompleteAddress.NewRow();
                         realName = "";
-                        _Value = drXP[DmucDiachinh.Columns.TenDiachinh] + ", ";
-                        _ComparedValue = drXP[DmucDiachinh.Columns.TenDiachinh] + ", ";
-                        _ComparedValue += Utility.Bodau(Utility.sDbnull(drXP[DmucDiachinh.Columns.TenDiachinh], "")) + ", ";
-                        drShortcut["ShortCutXP"] = drXP["mota_them"].ToString().Trim();
-
-                        _Value += dr[DmucDiachinh.Columns.TenDiachinh].ToString();
-                        _ComparedValue = dr[DmucDiachinh.Columns.TenDiachinh] + ", ";
-                        _ComparedValue += Utility.Bodau(Utility.sDbnull(dr[DmucDiachinh.Columns.TenDiachinh], "")) + ", ";
+                        drShortcut["ShortCutXP"] = "kx";
+                        drShortcut["ShortCutQH"] = "kx";
                         drShortcut["ShortCutTP"] = dr["mota_them"].ToString().Trim();
-                        //Ghép chuỗi
+                        _Value = dr[DmucDiachinh.Columns.TenDiachinh].ToString();
+                        _ComparedValue = dr[DmucDiachinh.Columns.TenDiachinh] + ", ";
 
                         drShortcut["ComparedValue"] = _ComparedValue.Replace("Không Xác định,", "");
                         drShortcut["Value"] = _Value.Replace("Không Xác định,", "");
+                        drShortcut["ma_diachinh"] = _Value.Replace("Không Xác định,", "");
                         drShortcut["ma_tinh"] = dr["ma_code"].ToString().Trim();
                         drShortcut["ma_huyen"] = "";
-                        drShortcut["ma_xa"] = drXP["ma_code"].ToString().Trim();
+                        drShortcut["ma_xa"] = "";
                         globalVariables.dtAutocompleteAddress.Rows.Add(drShortcut);
-
                     }
+
+
 
                     //foreach (DataRow drQH in arrQuanHuyen)
                     //{

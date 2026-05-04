@@ -80,7 +80,7 @@ namespace VNS.HIS.DAL
 	    /// Inserts a record, can be used with the Object Data Source
 	    /// </summary>
         [DataObjectMethod(DataObjectMethodType.Insert, true)]
-	    public void Insert(string MaLuotkham,int? IdBenhnhan,string LydoDenkham,string BenhSu,string TiensuBanthan,string TiensuBenh,string TiensuGiadinh,string TiensuSankhoa,string KhamToanthan,string KhamMach,string KhamNhietdo,string KhamNhiptho,string KhamHuyetap,string KhamCannang,string KhamChieucao,string KhamBmi,string KhamAmho,string KhamCotucung,string KhamAmdao,string KhamTucung,string KhamKichthuoc,string KhamPhanphutrai,string KhamPhanphuphai,string KhamCoquankhac,string KetquaSieuam,string KetquaXetnghiem,string KetLuan,string KetluanLoikhuyen,DateTime? KetluanNgaytaikham,string NguoiTao,DateTime? NgayTao,string NguoiSua,DateTime? NgaySua,string IdMaytao,string IpMaysua,string TiensuKinhcuoicung)
+	    public void Insert(string MaLuotkham,int? IdBenhnhan,string LydoDenkham,string BenhSu,string TiensuBanthan,string TiensuBenh,string TiensuGiadinh,string TiensuSankhoa,string KhamToanthan,string KhamMach,string KhamNhietdo,string KhamNhiptho,string KhamHuyetap,string KhamCannang,string KhamChieucao,string KhamBmi,string KhamAmho,string KhamCotucung,string KhamAmdao,string KhamTucung,string KhamKichthuoc,string KhamPhanphutrai,string KhamPhanphuphai,string KhamCoquankhac,string KetquaSieuam,string KetquaXetnghiem,string KetLuan,string KetluanLoikhuyen,DateTime? KetluanNgaytaikham,string NguoiTao,DateTime? NgayTao,string NguoiSua,DateTime? NgaySua,string IdMaytao,string IpMaysua,string TiensuKinhcuoicung,string KetquaSoicotucung)
 	    {
 		    KcbPhieukhamPhukhoa item = new KcbPhieukhamPhukhoa();
 		    
@@ -156,6 +156,8 @@ namespace VNS.HIS.DAL
             
             item.TiensuKinhcuoicung = TiensuKinhcuoicung;
             
+            item.KetquaSoicotucung = KetquaSoicotucung;
+            
 	    
 		    item.Save(UserName);
 	    }
@@ -164,7 +166,7 @@ namespace VNS.HIS.DAL
 	    /// Updates a record, can be used with the Object Data Source
 	    /// </summary>
         [DataObjectMethod(DataObjectMethodType.Update, true)]
-	    public void Update(int IdPhieukham,string MaLuotkham,int? IdBenhnhan,string LydoDenkham,string BenhSu,string TiensuBanthan,string TiensuBenh,string TiensuGiadinh,string TiensuSankhoa,string KhamToanthan,string KhamMach,string KhamNhietdo,string KhamNhiptho,string KhamHuyetap,string KhamCannang,string KhamChieucao,string KhamBmi,string KhamAmho,string KhamCotucung,string KhamAmdao,string KhamTucung,string KhamKichthuoc,string KhamPhanphutrai,string KhamPhanphuphai,string KhamCoquankhac,string KetquaSieuam,string KetquaXetnghiem,string KetLuan,string KetluanLoikhuyen,DateTime? KetluanNgaytaikham,string NguoiTao,DateTime? NgayTao,string NguoiSua,DateTime? NgaySua,string IdMaytao,string IpMaysua,string TiensuKinhcuoicung)
+	    public void Update(int IdPhieukham,string MaLuotkham,int? IdBenhnhan,string LydoDenkham,string BenhSu,string TiensuBanthan,string TiensuBenh,string TiensuGiadinh,string TiensuSankhoa,string KhamToanthan,string KhamMach,string KhamNhietdo,string KhamNhiptho,string KhamHuyetap,string KhamCannang,string KhamChieucao,string KhamBmi,string KhamAmho,string KhamCotucung,string KhamAmdao,string KhamTucung,string KhamKichthuoc,string KhamPhanphutrai,string KhamPhanphuphai,string KhamCoquankhac,string KetquaSieuam,string KetquaXetnghiem,string KetLuan,string KetluanLoikhuyen,DateTime? KetluanNgaytaikham,string NguoiTao,DateTime? NgayTao,string NguoiSua,DateTime? NgaySua,string IdMaytao,string IpMaysua,string TiensuKinhcuoicung,string KetquaSoicotucung)
 	    {
 		    KcbPhieukhamPhukhoa item = new KcbPhieukhamPhukhoa();
 	        item.MarkOld();
@@ -243,6 +245,8 @@ namespace VNS.HIS.DAL
 			item.IpMaysua = IpMaysua;
 				
 			item.TiensuKinhcuoicung = TiensuKinhcuoicung;
+				
+			item.KetquaSoicotucung = KetquaSoicotucung;
 				
 	        item.Save(UserName);
 	    }

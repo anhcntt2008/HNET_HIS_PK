@@ -607,6 +607,19 @@ namespace VNS.HIS.DAL
 				colvarTiensuKinhcuoicung.ForeignKeyTableName = "";
 				schema.Columns.Add(colvarTiensuKinhcuoicung);
 				
+				TableSchema.TableColumn colvarKetquaSoicotucung = new TableSchema.TableColumn(schema);
+				colvarKetquaSoicotucung.ColumnName = "ketqua_soicotucung";
+				colvarKetquaSoicotucung.DataType = DbType.String;
+				colvarKetquaSoicotucung.MaxLength = 255;
+				colvarKetquaSoicotucung.AutoIncrement = false;
+				colvarKetquaSoicotucung.IsNullable = true;
+				colvarKetquaSoicotucung.IsPrimaryKey = false;
+				colvarKetquaSoicotucung.IsForeignKey = false;
+				colvarKetquaSoicotucung.IsReadOnly = false;
+				colvarKetquaSoicotucung.DefaultSetting = @"";
+				colvarKetquaSoicotucung.ForeignKeyTableName = "";
+				schema.Columns.Add(colvarKetquaSoicotucung);
+				
 				BaseSchema = schema;
 				//add this schema to the provider
 				//so we can query it later
@@ -912,6 +925,14 @@ namespace VNS.HIS.DAL
 			get { return GetColumnValue<string>(Columns.TiensuKinhcuoicung); }
 			set { SetColumnValue(Columns.TiensuKinhcuoicung, value); }
 		}
+		  
+		[XmlAttribute("KetquaSoicotucung")]
+		[Bindable(true)]
+		public string KetquaSoicotucung 
+		{
+			get { return GetColumnValue<string>(Columns.KetquaSoicotucung); }
+			set { SetColumnValue(Columns.KetquaSoicotucung, value); }
+		}
 		
 		#endregion
 		
@@ -932,7 +953,7 @@ namespace VNS.HIS.DAL
 		/// <summary>
 		/// Inserts a record, can be used with the Object Data Source
 		/// </summary>
-		public static void Insert(string varMaLuotkham,int? varIdBenhnhan,string varLydoDenkham,string varBenhSu,string varTiensuBanthan,string varTiensuBenh,string varTiensuGiadinh,string varTiensuSankhoa,string varKhamToanthan,string varKhamMach,string varKhamNhietdo,string varKhamNhiptho,string varKhamHuyetap,string varKhamCannang,string varKhamChieucao,string varKhamBmi,string varKhamAmho,string varKhamCotucung,string varKhamAmdao,string varKhamTucung,string varKhamKichthuoc,string varKhamPhanphutrai,string varKhamPhanphuphai,string varKhamCoquankhac,string varKetquaSieuam,string varKetquaXetnghiem,string varKetLuan,string varKetluanLoikhuyen,DateTime? varKetluanNgaytaikham,string varNguoiTao,DateTime? varNgayTao,string varNguoiSua,DateTime? varNgaySua,string varIdMaytao,string varIpMaysua,string varTiensuKinhcuoicung)
+		public static void Insert(string varMaLuotkham,int? varIdBenhnhan,string varLydoDenkham,string varBenhSu,string varTiensuBanthan,string varTiensuBenh,string varTiensuGiadinh,string varTiensuSankhoa,string varKhamToanthan,string varKhamMach,string varKhamNhietdo,string varKhamNhiptho,string varKhamHuyetap,string varKhamCannang,string varKhamChieucao,string varKhamBmi,string varKhamAmho,string varKhamCotucung,string varKhamAmdao,string varKhamTucung,string varKhamKichthuoc,string varKhamPhanphutrai,string varKhamPhanphuphai,string varKhamCoquankhac,string varKetquaSieuam,string varKetquaXetnghiem,string varKetLuan,string varKetluanLoikhuyen,DateTime? varKetluanNgaytaikham,string varNguoiTao,DateTime? varNgayTao,string varNguoiSua,DateTime? varNgaySua,string varIdMaytao,string varIpMaysua,string varTiensuKinhcuoicung,string varKetquaSoicotucung)
 		{
 			KcbPhieukhamPhukhoa item = new KcbPhieukhamPhukhoa();
 			
@@ -1008,6 +1029,8 @@ namespace VNS.HIS.DAL
 			
 			item.TiensuKinhcuoicung = varTiensuKinhcuoicung;
 			
+			item.KetquaSoicotucung = varKetquaSoicotucung;
+			
 		
 			if (System.Web.HttpContext.Current != null)
 				item.Save(System.Web.HttpContext.Current.User.Identity.Name);
@@ -1018,7 +1041,7 @@ namespace VNS.HIS.DAL
 		/// <summary>
 		/// Updates a record, can be used with the Object Data Source
 		/// </summary>
-		public static void Update(int varIdPhieukham,string varMaLuotkham,int? varIdBenhnhan,string varLydoDenkham,string varBenhSu,string varTiensuBanthan,string varTiensuBenh,string varTiensuGiadinh,string varTiensuSankhoa,string varKhamToanthan,string varKhamMach,string varKhamNhietdo,string varKhamNhiptho,string varKhamHuyetap,string varKhamCannang,string varKhamChieucao,string varKhamBmi,string varKhamAmho,string varKhamCotucung,string varKhamAmdao,string varKhamTucung,string varKhamKichthuoc,string varKhamPhanphutrai,string varKhamPhanphuphai,string varKhamCoquankhac,string varKetquaSieuam,string varKetquaXetnghiem,string varKetLuan,string varKetluanLoikhuyen,DateTime? varKetluanNgaytaikham,string varNguoiTao,DateTime? varNgayTao,string varNguoiSua,DateTime? varNgaySua,string varIdMaytao,string varIpMaysua,string varTiensuKinhcuoicung)
+		public static void Update(int varIdPhieukham,string varMaLuotkham,int? varIdBenhnhan,string varLydoDenkham,string varBenhSu,string varTiensuBanthan,string varTiensuBenh,string varTiensuGiadinh,string varTiensuSankhoa,string varKhamToanthan,string varKhamMach,string varKhamNhietdo,string varKhamNhiptho,string varKhamHuyetap,string varKhamCannang,string varKhamChieucao,string varKhamBmi,string varKhamAmho,string varKhamCotucung,string varKhamAmdao,string varKhamTucung,string varKhamKichthuoc,string varKhamPhanphutrai,string varKhamPhanphuphai,string varKhamCoquankhac,string varKetquaSieuam,string varKetquaXetnghiem,string varKetLuan,string varKetluanLoikhuyen,DateTime? varKetluanNgaytaikham,string varNguoiTao,DateTime? varNgayTao,string varNguoiSua,DateTime? varNgaySua,string varIdMaytao,string varIpMaysua,string varTiensuKinhcuoicung,string varKetquaSoicotucung)
 		{
 			KcbPhieukhamPhukhoa item = new KcbPhieukhamPhukhoa();
 			
@@ -1095,6 +1118,8 @@ namespace VNS.HIS.DAL
 				item.IpMaysua = varIpMaysua;
 			
 				item.TiensuKinhcuoicung = varTiensuKinhcuoicung;
+			
+				item.KetquaSoicotucung = varKetquaSoicotucung;
 			
 			item.IsNew = false;
 			if (System.Web.HttpContext.Current != null)
@@ -1368,6 +1393,13 @@ namespace VNS.HIS.DAL
         
         
         
+        public static TableSchema.TableColumn KetquaSoicotucungColumn
+        {
+            get { return Schema.Columns[37]; }
+        }
+        
+        
+        
         #endregion
 		#region Columns Struct
 		public struct Columns
@@ -1409,6 +1441,7 @@ namespace VNS.HIS.DAL
 			 public static string IdMaytao = @"id_maytao";
 			 public static string IpMaysua = @"ip_maysua";
 			 public static string TiensuKinhcuoicung = @"tiensu_kinhcuoicung";
+			 public static string KetquaSoicotucung = @"ketqua_soicotucung";
 						
 		}
 		#endregion
